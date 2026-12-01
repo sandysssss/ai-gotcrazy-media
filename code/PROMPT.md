@@ -1,4 +1,4 @@
-Here's the prompt I start with. Paste it into Claude (free plan works), swap [TOPIC], save the reply as explainer.html and open it in Chrome.
+Here's the prompt I start with. Paste it into Claude, swap [TOPIC], save the reply as explainer.html and open it in Chrome.
 
 ---
 Build ONE self-contained HTML file with three.js (import from https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js) that shows how [TOPIC, e.g. a GPU] is made, step by step, in 3D.
