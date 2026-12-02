@@ -4,37 +4,37 @@
  "facts": [
   {
    "claim": "Ergo is Amazon's first open-weight model",
-   "url": "https://techcrunch.com/2026/12/02/ambanis-jio-takes-aim-at-the-u-s-enterprise-ai-market-in-480m-venture-with-accenture/",
+   "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/",
    "source": "TechCrunch",
    "quote": "kip to content TechCrunch Mobile Logo Site Search Toggle Mega Menu Toggle Latest Startups Venture Apple Security AI Apps Disrupt 2026 Events Podcasts Newsletters Topics Latest AI Amazon Apps Biotech & Health Climate Cloud Computing Commerce Crypto Enterprise EVs Fintech Fundraising Gadgets Gaming Google Government & Policy Hardware Instagram Layoffs Media & Entertainment Meta Microsoft Privacy Robotics Security Social Space Startups TikTok Transportation Venture More from TechCrunch Staff Events Startup Battlefield StrictlyVC Newsletters Podcasts Videos Partner Content TechCrunch Brand Studio Contact Us ENTERPRISE Amazon releases its first open-weight model, Ergo, to protect enterprise ‘exhaust’ Julie Bort 9:45 AM PST · December 1, 2026 IMAGE CREDITS: TECHCRUNCH, AI GENERATED Amazon on Tuesday announced Ergo, its first internally developed open-weight AI model."
   },
   {
    "claim": "1.1 trillion parameters",
-   "url": "https://techcrunch.com/2026/12/02/ambanis-jio-takes-aim-at-the-u-s-enterprise-ai-market-in-480m-venture-with-accenture/",
+   "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/",
    "source": "TechCrunch",
    "quote": "Ergo is a 1.1 trillion-parameter model specifically designed for long-horizon tasks, making it particularly suited for use with AI agents."
   },
   {
    "claim": "Downloadable, run on own infrastructure",
-   "url": "https://techcrunch.com/2026/12/02/ambanis-jio-takes-aim-at-the-u-s-enterprise-ai-market-in-480m-venture-with-accenture/",
+   "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/",
    "source": "TechCrunch",
    "quote": "As an open-weight model, Ergo can be downloaded and run on an enterprise’s own infrastructure or served via SGLang and vLLM, the most popular tools for running open-weight models, the company said."
   },
   {
    "claim": "Built for agents / long tasks, coding",
-   "url": "https://techcrunch.com/2026/12/02/ambanis-jio-takes-aim-at-the-u-s-enterprise-ai-market-in-480m-venture-with-accenture/",
+   "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/",
    "source": "TechCrunch",
    "quote": "Ergo is a 1.1 trillion-parameter model specifically designed for long-horizon tasks, making it particularly suited for use with AI agents."
   },
   {
    "claim": "Optimized for Amazon hardware (needs specialized hardware)",
-   "url": "https://techcrunch.com/2026/12/02/ambanis-jio-takes-aim-at-the-u-s-enterprise-ai-market-in-480m-venture-with-accenture/",
+   "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/",
    "source": "TechCrunch",
    "quote": "Ergo has, perhaps unsurprisingly, been optimized to run on Amazon’s homegrown chips and AI systems."
   },
   {
    "claim": "Protect prompts and data",
-   "url": "https://techcrunch.com/2026/12/02/ambanis-jio-takes-aim-at-the-u-s-enterprise-ai-market-in-480m-venture-with-accenture/",
+   "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/",
    "source": "TechCrunch",
    "quote": "More importantly, Amazon designed its first open-weight model to address the need for a U.S.-made model that allows enterprises to protect their prompts and data, otherwise known as “context exhaust.” Interestingly, enterprises were first warned not to trust proprietary model makers with their prompts and data last summer by Amazon’s arch cloud rival, Microsoft CEO Satya Nadella."
   },

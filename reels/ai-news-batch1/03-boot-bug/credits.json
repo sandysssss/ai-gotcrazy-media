@@ -3,7 +3,7 @@
  "screen_captures": [
   {
    "source": "The Hacker News",
-   "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html?m=1",
+   "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html",
    "what": "Proof card cropped from a screen capture of the public page (clean Edge profile, 360px wide at DSF 3, no sign-in): headline + one highlighted sentence"
   }
  ],
@@ -36,26 +36,26 @@
    "licence": "Pexels License (free to use, no attribution required)"
   },
   {
-   "clip": "38779095",
-   "title": "High-Tech Control Room with Multiple CCTV Monitors",
-   "author": "Kiwi",
-   "url": "https://www.pexels.com/video/high-tech-control-room-with-multiple-cctv-monitors-38779095/",
+   "clip": "9046257",
+   "title": "A Man Typing on Laptop",
+   "author": "mike-jones",
+   "url": "https://www.pexels.com/video/a-man-typing-on-laptop-9046257/",
    "site": "Pexels",
    "licence": "Pexels License (free to use, no attribution required)"
   },
   {
-   "clip": "6804656",
-   "title": "Man Checking the Computer Cables",
-   "author": "cottonbro",
-   "url": "https://www.pexels.com/video/man-checking-the-computer-cables-6804656/",
+   "clip": "7681386",
+   "title": "Woman Working and using her Laptop at the Cafe",
+   "author": "Mikhail-Nilov",
+   "url": "https://www.pexels.com/video/woman-working-and-using-her-laptop-at-the-cafe-7681386/",
    "site": "Pexels",
    "licence": "Pexels License (free to use, no attribution required)"
   },
   {
-   "clip": "6804109",
-   "title": "People Coding on Computer",
-   "author": "cottonbro",
-   "url": "https://www.pexels.com/video/people-coding-on-computer-6804109/",
+   "clip": "8134593",
+   "title": "People Using Laptops at Work",
+   "author": "karola-g",
+   "url": "https://www.pexels.com/video/people-using-laptops-at-work-8134593/",
    "site": "Pexels",
    "licence": "Pexels License (free to use, no attribution required)"
   },
@@ -68,10 +68,26 @@
    "licence": "Pexels License (free to use, no attribution required)"
   },
   {
-   "clip": "6803597",
-   "title": "A Man Typing on a Keyboard",
-   "author": "cottonbro",
-   "url": "https://www.pexels.com/video/a-man-typing-on-a-keyboard-6803597/",
+   "clip": "41386588",
+   "title": "Programmer Typing Code on Computer Keyboard",
+   "author": "shox",
+   "url": "https://www.pexels.com/video/programmer-typing-code-on-computer-keyboard-41386588/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "28886877",
+   "title": "Technician Operating Electrical Control Panel",
+   "author": "ranjeet",
+   "url": "https://www.pexels.com/video/technician-operating-electrical-control-panel-28886877/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "8472307",
+   "title": "A Close up of a Person Typing on a Laptop",
+   "author": "cup-of-couple",
+   "url": "https://www.pexels.com/video/a-close-up-of-a-person-typing-on-a-laptop-8472307/",
    "site": "Pexels",
    "licence": "Pexels License (free to use, no attribution required)"
   },
@@ -84,10 +100,26 @@
    "licence": "Pexels License (free to use, no attribution required)"
   },
   {
-   "clip": "38779107",
-   "title": "High-Tech Control Room Monitoring Operations",
-   "author": "Kiwi",
-   "url": "https://www.pexels.com/video/high-tech-control-room-monitoring-operations-38779107/",
+   "clip": "34124550",
+   "title": "Hands Typing Fast on a Laptop Keyboard",
+   "author": "Melquizedeque",
+   "url": "https://www.pexels.com/video/hands-typing-fast-on-a-laptop-keyboard-34124550/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "9198421",
+   "title": "Man using Laptop in Classroom",
+   "author": "Mikhail-Nilov",
+   "url": "https://www.pexels.com/video/man-using-laptop-in-classroom-9198421/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "5881538",
+   "title": "Teenage Girl Typing on Laptop ",
+   "author": "karola-g",
+   "url": "https://www.pexels.com/video/teenage-girl-typing-on-laptop-5881538/",
    "site": "Pexels",
    "licence": "Pexels License (free to use, no attribution required)"
   }

@@ -4,67 +4,67 @@
  "facts": [
   {
    "claim": "CVE-2026-97631; age stated as 18 years (Dec) vs 16 years (Oct) -> reel says \"over 15 years\"",
-   "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html?m=1",
+   "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html",
    "source": "The Hacker News",
    "quote": "That earlier coverage called the bug 16 years old, dating it to the November 2010 code that carried it into the IPv6 path."
   },
   {
    "claim": "18-year figure basis",
-   "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html?m=1",
+   "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html",
    "source": "The Hacker News",
    "quote": "The two companies trace the broken-length calculation further back to April 2008, which is the basis for the 18-year figure."
   },
   {
    "claim": "CVE id",
-   "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html?m=1",
+   "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html",
    "source": "The Hacker News",
    "quote": "The 18-year-old bug, tracked as CVE-2026-97631, allows an attacker who can reach a machine over the network while it boots to run code on it before the operating system loads."
   },
   {
    "claim": "Boot code most hardware makers use (EDK II)",
-   "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html?m=1",
+   "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html",
    "source": "The Hacker News",
    "quote": "EDK II is open-source code that most hardware makers use to build their UEFI firmware, the software that runs first when a computer switches on."
   },
   {
    "claim": "Rated 9.5 out of 10",
-   "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html?m=1",
+   "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html",
    "source": "The Hacker News",
    "quote": "TianoCore, the open-source project that maintains EDK II, published its advisory on October 22 and rated the flaw 9.5 out of 10."
   },
   {
    "claim": "Bypassed Secure Boot in testing",
-   "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html?m=1",
+   "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html",
    "source": "The Hacker News",
    "quote": "\"With Secure Boot still enabled, the firmware booted an unsigned OS image without complaint,\" staff engineer Dan Holmes-Mitra wrote."
   },
   {
    "claim": "Google found it in May",
-   "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html?m=1",
+   "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html",
    "source": "The Hacker News",
    "quote": "Google's firmware security team found the bug in May with a review pipeline built on its Gemini models, one that cross-checks candidate findings, filters duplicates, and tests reachability before an engineer sees them, the company wrote in a technical analysis last week."
   },
   {
    "claim": "Unreleased Claude model found it in September",
-   "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html?m=1",
+   "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html",
    "source": "The Hacker News",
    "quote": "Anthropic said in a research writeup on Monday that an unreleased internal research model, which it presents as Claude, found the same flaw in early September."
   },
   {
    "claim": "Attacker must reach machine during network boot",
-   "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html?m=1",
+   "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html",
    "source": "The Hacker News",
    "quote": "An attacker needs no password, but must reach the machine during the short window while it is network-booting, using oversized error messages that overflow a fixed memory buffer."
   },
   {
    "claim": "Fix exists, vendor firmware still arriving",
-   "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html?m=1",
+   "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html",
    "source": "The Hacker News",
    "quote": "The code fix already exists."
   },
   {
    "claim": "Turn off PXE where not needed",
-   "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html?m=1",
+   "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html",
    "source": "The Hacker News",
    "quote": "When a machine's firmware is not yet updated, the available steps are to turn off PXE where it is not needed, keep provisioning networks isolated, and filter oversized ICMP error messages directed to them."
   }

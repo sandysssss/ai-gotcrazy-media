@@ -1,8 +1,8 @@
-Amazon just gave away a 1-trillion-parameter AI 🔖 Save this.
+Amazon released a 1-trillion-parameter AI, free to download 🔖 Save this.
 
 Ergo: Amazon's first open-weight model, 1.1 trillion parameters, built for long agent tasks and coding.
 Downloadable, but it needs specialized hardware; the pitch is keeping prompts and data in-house.
 
-Source: https://techcrunch.com/2026/12/02/ambanis-jio-takes-aim-at-the-u-s-enterprise-ai-market-in-480m-venture-with-accenture/
+Source: https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/
 
 #ai #ainews #amazon #opensource #llm

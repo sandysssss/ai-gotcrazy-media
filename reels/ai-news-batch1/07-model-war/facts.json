@@ -3,34 +3,40 @@
  "verified": true,
  "facts": [
   {
-   "claim": "Three labs, ten days",
+   "claim": "Claude Fable 5.2 (Anthropic announcement; released 9 Nov per 9to5Mac 9 Nov)",
+   "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+   "source": "Anthropic",
+   "quote": "They generate outputs up to 30% faster than Claude Fable 5.1 and Claude Mythos 5.1, and they’re available at a lower price: $8 per million input tokens and $40 per million output tokens."
+  },
+  {
+   "claim": "GPT-6.2 Astra and Sol released (OpenAI page; dated 17 Nov by MarkTechPost)",
+   "url": "https://www.marktechpost.com/2026/11/17/openai-gpt-6-2-astra-sol-release/",
+   "source": "MarkTechPost",
+   "quote": "Book a demo → SOC 2 Type 2 · ISO 27001 · GDPR · EU-hosted Home Editors Pick Agentic AI OpenAI Releases GPT-6.2 Astra and Sol With a 20% Cheaper Astra API Editors PickAgentic AIAI AgentsArtificial IntelligenceAI InfrastructureTechnologyAI ShortsApplicationsLanguage ModelLarge Language ModelMachine LearningNew ReleasesStaffTech NewsUncategorized OpenAI Releases GPT-6.2 Astra and Sol With a 20% Cheaper Astra API By Asif Razzaq- November 17, 2026 OpenAI Releases GPT-6.2 Astra and Sol With a 20% Cheaper Astra API Add as a preferred source on Google OpenAI has released GPT-6.2 Astra and GPT-6.2 Sol, twp closed models aimed at professional and agentic work."
+  },
+  {
+   "claim": "OpenAI announcement page",
+   "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+   "source": "OpenAI",
+   "quote": "kip to main content Research Products Business Developers Company Foundation (opens in a new window) Try ChatGPT (opens in a new window) Login Introducing GPT-6.2 Astra and Sol | OpenAI Introducing GPT-6.2 Astra and Sol GPT-6.2 Astra Sol A new standard for professional work Try in ChatGPT Work (opens in a new window) Cybersecurity capabilities Introducing GPT-6.2 Astra and Sol We’re introducing GPT‑6.2 Astra, our new frontier model for your hardest projects, and GPT‑6.2 Sol, our efficient, versatile model for everyday work."
+  },
+  {
+   "claim": "Gemini 4 Neon, Google blog 18 Nov",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+   "source": "Google blog",
+   "quote": "Koray Kavukcuoglu SVP, Google DeepMind and Chief AI Architect, Google Listen to article 16:15 minutes In this article Last updated November 23, 2026 Today, we’re introducing Gemini 4 Neon — bringing frontier-level intelligence with fast end-to-end task completion across complex software engineering, knowledge work, and science workflows."
+  },
+  {
+   "claim": "Neon matches Carbon at 60% of the cost (Google)",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+   "source": "Google blog",
+   "quote": "In our early evaluations, it matched or exceeded Gemini 4 Carbon on overall quality at 3x the speed and 60% of the cost."
+  },
+  {
+   "claim": "Ten-day window (9-18 Nov) cross-check",
    "url": "https://tecadmin.net/november-2026-ai-model-releases/",
    "source": "TecAdmin",
    "quote": "In ten days, all three big US labs shipped new flagships."
-  },
-  {
-   "claim": "Claude Fable 5.2 on 9 Nov",
-   "url": "https://tecadmin.net/november-2026-ai-model-releases/",
-   "source": "TecAdmin",
-   "quote": "Anthropic released Claude Fable 5.2 and Mythos 5.2 on 9 November."
-  },
-  {
-   "claim": "Gemini 4 Carbon, Hydrogen, Neon",
-   "url": "https://tecadmin.net/november-2026-ai-model-releases/",
-   "source": "TecAdmin",
-   "quote": "Google finished its Gemini 4 line-up with Gemini 4 Carbon (10 November), Hydrogen (12 November) and Neon (18 November)."
-  },
-  {
-   "claim": "GPT-6.2 Astra and Sol on 17 Nov",
-   "url": "https://tecadmin.net/november-2026-ai-model-releases/",
-   "source": "TecAdmin",
-   "quote": "OpenAI answered with GPT-6.2 Astra and GPT-6.2 Sol on 17 November."
-  },
-  {
-   "claim": "Gemini 4 Carbon price doubles after 30 Nov ($2/$10 -> $4/$20)",
-   "url": "https://tecadmin.net/november-2026-ai-model-releases/",
-   "source": "TecAdmin",
-   "quote": "November 2026 AI Releases at a Glance DATE MODEL VENDOR API MODEL ID PRICE PER 1M TOKENS (INPUT / OUTPUT) 9 Nov Claude Fable 5.2 Anthropic claude-fable-5-2 $8 / $40 9 Nov Claude Mythos 5.2 Anthropic claude-mythos-5-2 $8 / $40 (verified organisations only) 10 Nov Gemini 4 Carbon Google gemini-4-carbon $2 / $10 until 30 Nov, then $4 / $20 12 Nov Gemini 4 Hydrogen Google gemini-4-hydrogen $1.50 / $7.50 (free tier available) 16 Nov Qwen4-Max Alibaba qwen4-max $1.50 / $4.50 17 Nov GPT-6.2 Astra OpenAI gpt-6.2-astra $8 / $40 17 Nov GPT-6.2 Sol OpenAI gpt-6.2-sol $2 / $10 18 Nov Gemini 4 Neon Google gemini-4-neon $3 / $15 All of these are API-only, closed-weight models."
   }
  ]
 }

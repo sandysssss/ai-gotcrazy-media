@@ -4,6 +4,6 @@ Search Services History can save searches and media (like Lens photos) and can b
 Fix: open Search Services History settings and uncheck the generative AI training boxes (and Save Media). Your history stays.
 Want a tutorial? Comment TUTORIAL.
 
-Source: https://support.google.com/websearch/answer/17025248?hl=en
+Source: https://techcrunch.com/2026/07/06/if-you-use-google-youre-training-its-ai-heres-how-to-opt-out/
 
 #ai #ainews #google #privacy #howto

@@ -3,7 +3,7 @@
  "screen_captures": [
   {
    "source": "OpenAI Help Center",
-   "url": "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits",
+   "url": "https://help.openai.com/en/articles/20001625",
    "what": "Proof card cropped from a screen capture of the public page (clean Edge profile, 360px wide at DSF 3, no sign-in): headline + one highlighted sentence"
   }
  ],
@@ -12,42 +12,42 @@
  "sfx": "Stable Audio 3 Small-SFX (Stability AI Community Licence) from project sfxlib",
  "footage": [
   {
-   "clip": "6803597",
-   "title": "A Man Typing on a Keyboard",
-   "author": "cottonbro",
-   "url": "https://www.pexels.com/video/a-man-typing-on-a-keyboard-6803597/",
-   "site": "Pexels",
-   "licence": "Pexels License (free to use, no attribution required)"
-  },
-  {
-   "clip": "6804109",
-   "title": "People Coding on Computer",
-   "author": "cottonbro",
-   "url": "https://www.pexels.com/video/people-coding-on-computer-6804109/",
-   "site": "Pexels",
-   "licence": "Pexels License (free to use, no attribution required)"
-  },
-  {
-   "clip": "8103052",
-   "title": "Man and Woman Looking at the Monitor",
+   "clip": "8682326",
+   "title": "A Person Typing on a Laptop",
    "author": "ron-lach",
-   "url": "https://www.pexels.com/video/man-and-woman-looking-at-the-monitor-8103052/",
+   "url": "https://www.pexels.com/video/a-person-typing-on-a-laptop-8682326/",
    "site": "Pexels",
    "licence": "Pexels License (free to use, no attribution required)"
   },
   {
-   "clip": "13929582",
-   "title": "A Woman Smiling While Using Smartphone ",
-   "author": "mizunokozuki",
-   "url": "https://www.pexels.com/video/a-woman-smiling-while-using-smartphone-13929582/",
+   "clip": "7596773",
+   "title": "Close-up Shot of a Person Using a Laptop",
+   "author": "cottonbro",
+   "url": "https://www.pexels.com/video/close-up-shot-of-a-person-using-a-laptop-7596773/",
    "site": "Pexels",
    "licence": "Pexels License (free to use, no attribution required)"
   },
   {
-   "clip": "6782216",
-   "title": "Running Out of Time",
-   "author": "artempodrez",
-   "url": "https://www.pexels.com/video/running-out-of-time-6782216/",
+   "clip": "7596777",
+   "title": "A Person Using a Laptop",
+   "author": "cottonbro",
+   "url": "https://www.pexels.com/video/a-person-using-a-laptop-7596777/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "8523655",
+   "title": "Close Up Video of a Person Using a Laptop",
+   "author": "olia-danilevich",
+   "url": "https://www.pexels.com/video/close-up-video-of-a-person-using-a-laptop-8523655/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "4928288",
+   "title": "A Man on the Phone Taking Notes",
+   "author": "tima-miroshnichenko",
+   "url": "https://www.pexels.com/video/a-man-on-the-phone-taking-notes-4928288/",
    "site": "Pexels",
    "licence": "Pexels License (free to use, no attribution required)"
   },
@@ -60,18 +60,42 @@
    "licence": "Pexels License (free to use, no attribution required)"
   },
   {
-   "clip": "32590007",
-   "title": "Woman Using Smartphone with Cityscape View",
-   "author": "zulfugarkarimov",
-   "url": "https://www.pexels.com/video/woman-using-smartphone-with-cityscape-view-32590007/",
+   "clip": "7707055",
+   "title": "Person Using a Laptop",
+   "author": "MART-PRODUCTION",
+   "url": "https://www.pexels.com/video/person-using-a-laptop-7707055/",
    "site": "Pexels",
    "licence": "Pexels License (free to use, no attribution required)"
   },
   {
-   "clip": "7100960",
-   "title": "Woman Using a Smartphone",
-   "author": "gustavo-fring",
-   "url": "https://www.pexels.com/video/woman-using-a-smartphone-7100960/",
+   "clip": "8347686",
+   "title": "Man Wearing Eyeglasses Talking on the Phone",
+   "author": "kampus",
+   "url": "https://www.pexels.com/video/man-wearing-eyeglasses-talking-on-the-phone-8347686/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "7147175",
+   "title": "A Man Talking on a Phone",
+   "author": "tiger-lily",
+   "url": "https://www.pexels.com/video/a-man-talking-on-a-phone-7147175/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "7680121",
+   "title": "A Person Using Laptop",
+   "author": "MART-PRODUCTION",
+   "url": "https://www.pexels.com/video/a-person-using-laptop-7680121/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "7579949",
+   "title": "Man Talking on the Phone",
+   "author": "tima-miroshnichenko",
+   "url": "https://www.pexels.com/video/man-talking-on-the-phone-7579949/",
    "site": "Pexels",
    "licence": "Pexels License (free to use, no attribution required)"
   }

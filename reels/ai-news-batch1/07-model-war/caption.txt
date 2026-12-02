@@ -1,9 +1,9 @@
 3 AI giants, new models, 10 days 🔖 Save this.
 
-9 Nov: Claude Fable 5.2. 10-18 Nov: Gemini 4 Carbon, Hydrogen, Neon. 17 Nov: GPT-6.2 Astra and Sol.
-Gemini 4 Carbon API price doubled on 1 Dec ($2/$10 -> $4/$20 per 1M tokens).
+9 Nov: Anthropic Claude Fable 5.2. 17 Nov: OpenAI GPT-6.2 Astra and Sol. 18 Nov: Google Gemini 4 Neon.
+Google says Neon matches Gemini 4 Carbon at 60% of the cost.
 Which do you use? 1, 2 or 3.
 
-Source: https://tecadmin.net/november-2026-ai-model-releases/
+Source: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/
 
 #ai #ainews #claude #gemini #chatgpt

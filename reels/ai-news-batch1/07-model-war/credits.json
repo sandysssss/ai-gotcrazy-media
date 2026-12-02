@@ -2,8 +2,18 @@
  "reel": "07-model-war",
  "screen_captures": [
   {
-   "source": "TecAdmin",
-   "url": "https://tecadmin.net/november-2026-ai-model-releases/",
+   "source": "Anthropic",
+   "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+   "what": "Proof card cropped from a screen capture of the public page (clean Edge profile, 360px wide at DSF 3, no sign-in): headline + one highlighted sentence"
+  },
+  {
+   "source": "MarkTechPost",
+   "url": "https://www.marktechpost.com/2026/11/17/openai-gpt-6-2-astra-sol-release/",
+   "what": "Proof card cropped from a screen capture of the public page (clean Edge profile, 360px wide at DSF 3, no sign-in): headline + one highlighted sentence"
+  },
+  {
+   "source": "Google blog",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
    "what": "Proof card cropped from a screen capture of the public page (clean Edge profile, 360px wide at DSF 3, no sign-in): headline + one highlighted sentence"
   }
  ],
@@ -12,58 +22,98 @@
  "sfx": "Stable Audio 3 Small-SFX (Stability AI Community Licence) from project sfxlib",
  "footage": [
   {
-   "clip": "9737951",
-   "title": "Lots of race cars on starting line",
-   "author": "kelly",
-   "url": "https://www.pexels.com/video/lots-of-race-cars-on-starting-line-9737951/",
-   "site": "Pexels",
-   "licence": "Pexels License (free to use, no attribution required)"
-  },
-  {
-   "clip": "8103052",
-   "title": "Man and Woman Looking at the Monitor",
+   "clip": "9908982",
+   "title": "A Woman Typing on Her Laptop",
    "author": "ron-lach",
-   "url": "https://www.pexels.com/video/man-and-woman-looking-at-the-monitor-8103052/",
+   "url": "https://www.pexels.com/video/a-woman-typing-on-her-laptop-9908982/",
    "site": "Pexels",
    "licence": "Pexels License (free to use, no attribution required)"
   },
   {
-   "clip": "6804109",
-   "title": "People Coding on Computer",
-   "author": "cottonbro",
-   "url": "https://www.pexels.com/video/people-coding-on-computer-6804109/",
+   "clip": "6325839",
+   "title": "Woman using Laptop",
+   "author": "olia-danilevich",
+   "url": "https://www.pexels.com/video/woman-using-laptop-6325839/",
    "site": "Pexels",
    "licence": "Pexels License (free to use, no attribution required)"
   },
   {
-   "clip": "6590464",
-   "title": "One Dollar Cash ",
-   "author": "Sejio402",
-   "url": "https://www.pexels.com/video/one-dollar-cash-6590464/",
+   "clip": "13358555",
+   "title": "Hands Scrolling on Cellphone",
+   "author": "edwinlopez",
+   "url": "https://www.pexels.com/video/hands-scrolling-on-cellphone-13358555/",
    "site": "Pexels",
    "licence": "Pexels License (free to use, no attribution required)"
   },
   {
-   "clip": "31000129",
-   "title": "Exciting Cycling Race Start Line Action",
-   "author": "trzaidi",
-   "url": "https://www.pexels.com/video/exciting-cycling-race-start-line-action-31000129/",
+   "clip": "12896409",
+   "title": "Businesswoman Working on a Laptop in an Office",
+   "author": "mizunokozuki",
+   "url": "https://www.pexels.com/video/businesswoman-working-on-a-laptop-in-an-office-12896409/",
    "site": "Pexels",
    "licence": "Pexels License (free to use, no attribution required)"
   },
   {
-   "clip": "7493532",
-   "title": "A Stopwatch",
-   "author": "manazir-ali",
-   "url": "https://www.pexels.com/video/a-stopwatch-7493532/",
+   "clip": "6962343",
+   "title": "A Man Looking at Computer Monitor",
+   "author": "Mikhail-Nilov",
+   "url": "https://www.pexels.com/video/a-man-looking-at-computer-monitor-6962343/",
    "site": "Pexels",
    "licence": "Pexels License (free to use, no attribution required)"
   },
   {
-   "clip": "7278622",
-   "title": "People Using Their Smartphones",
-   "author": "anastasia-shuraeva",
-   "url": "https://www.pexels.com/video/people-using-their-smartphones-7278622/",
+   "clip": "14314426",
+   "title": "Man Typing on Keyboard at Night",
+   "author": "Konsta",
+   "url": "https://www.pexels.com/video/man-typing-on-keyboard-at-night-14314426/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "7062412",
+   "title": "A Beautiful Woman Using Her Phone",
+   "author": "pnw-Prod",
+   "url": "https://www.pexels.com/video/a-beautiful-woman-using-her-phone-7062412/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "6414094",
+   "title": "A Man Walking While Talking on the Phone ",
+   "author": "rdne",
+   "url": "https://www.pexels.com/video/a-man-walking-while-talking-on-the-phone-6414094/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "15940565",
+   "title": "A laptop computer on a desk with a plant and cactus",
+   "author": "enrique",
+   "url": "https://www.pexels.com/video/a-laptop-computer-on-a-desk-with-a-plant-and-cactus-15940565/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "5520099",
+   "title": "A Man Texting With His Cellphone",
+   "author": "pavel-danilyuk",
+   "url": "https://www.pexels.com/video/a-man-texting-with-his-cellphone-5520099/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "10374892",
+   "title": "Close up on Man Hands Typing on Laptop",
+   "author": "rdne",
+   "url": "https://www.pexels.com/video/close-up-on-man-hands-typing-on-laptop-10374892/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "8347696",
+   "title": "Man Looking at a Monitor While Talking on the Phone",
+   "author": "kampus",
+   "url": "https://www.pexels.com/video/man-looking-at-a-monitor-while-talking-on-the-phone-8347696/",
    "site": "Pexels",
    "licence": "Pexels License (free to use, no attribution required)"
   }

@@ -3,7 +3,7 @@
  "screen_captures": [
   {
    "source": "TechCrunch",
-   "url": "https://techcrunch.com/2026/12/02/ambanis-jio-takes-aim-at-the-u-s-enterprise-ai-market-in-480m-venture-with-accenture/",
+   "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/",
    "what": "Proof card cropped from a screen capture of the public page (clean Edge profile, 360px wide at DSF 3, no sign-in): headline + one highlighted sentence"
   }
  ],
@@ -12,26 +12,10 @@
  "sfx": "Stable Audio 3 Small-SFX (Stability AI Community Licence) from project sfxlib",
  "footage": [
   {
-   "clip": "38496193",
-   "title": "Secure Data Storage with Metal Hard Drives",
-   "author": "Media Hopper",
-   "url": "https://www.pexels.com/video/secure-data-storage-with-metal-hard-drives-38496193/",
-   "site": "Pexels",
-   "licence": "Pexels License (free to use, no attribution required)"
-  },
-  {
    "clip": "38000679",
    "title": "Modern Data Center with Sustainable Architecture",
    "author": "jakubzerdzicki",
    "url": "https://www.pexels.com/video/modern-data-center-with-sustainable-architecture-38000679/",
-   "site": "Pexels",
-   "licence": "Pexels License (free to use, no attribution required)"
-  },
-  {
-   "clip": "35475314",
-   "title": "Downloading Python Packages on Terminal Screen",
-   "author": "shutterbreak",
-   "url": "https://www.pexels.com/video/downloading-python-packages-on-terminal-screen-35475314/",
    "site": "Pexels",
    "licence": "Pexels License (free to use, no attribution required)"
   },
@@ -44,10 +28,42 @@
    "licence": "Pexels License (free to use, no attribution required)"
   },
   {
-   "clip": "6804109",
-   "title": "People Coding on Computer",
+   "clip": "35475314",
+   "title": "Downloading Python Packages on Terminal Screen",
+   "author": "shutterbreak",
+   "url": "https://www.pexels.com/video/downloading-python-packages-on-terminal-screen-35475314/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "7439143",
+   "title": "Person Chatting on Laptop",
    "author": "cottonbro",
-   "url": "https://www.pexels.com/video/people-coding-on-computer-6804109/",
+   "url": "https://www.pexels.com/video/person-chatting-on-laptop-7439143/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "1085656",
+   "title": "Blue Colored Cables",
+   "author": "Dima",
+   "url": "https://www.pexels.com/video/blue-colored-cables-1085656/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "7706637",
+   "title": "People Working On Laptops",
+   "author": "MART-PRODUCTION",
+   "url": "https://www.pexels.com/video/people-working-on-laptops-7706637/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "7583601",
+   "title": "Man Talking using Laptop",
+   "author": "Mikhail-Nilov",
+   "url": "https://www.pexels.com/video/man-talking-using-laptop-7583601/",
    "site": "Pexels",
    "licence": "Pexels License (free to use, no attribution required)"
   },
@@ -60,18 +76,26 @@
    "licence": "Pexels License (free to use, no attribution required)"
   },
   {
-   "clip": "6804656",
-   "title": "Man Checking the Computer Cables",
-   "author": "cottonbro",
-   "url": "https://www.pexels.com/video/man-checking-the-computer-cables-6804656/",
+   "clip": "px377883",
+   "title": "Servers, computers (data centre)",
+   "author": "cipnt",
+   "url": "https://pixabay.com/videos/servers-computers-it-busines-377883/",
+   "site": "Pixabay",
+   "licence": "Pixabay Content License (free to use, no attribution required)"
+  },
+  {
+   "clip": "8141342",
+   "title": "Woman Using Laptop at Work",
+   "author": "a-darmel",
+   "url": "https://www.pexels.com/video/woman-using-laptop-at-work-8141342/",
    "site": "Pexels",
    "licence": "Pexels License (free to use, no attribution required)"
   },
   {
-   "clip": "38779107",
-   "title": "High-Tech Control Room Monitoring Operations",
-   "author": "Kiwi",
-   "url": "https://www.pexels.com/video/high-tech-control-room-monitoring-operations-38779107/",
+   "clip": "38496192",
+   "title": "Inserting Hard Drive into Storage Device",
+   "author": "Media Hopper",
+   "url": "https://www.pexels.com/video/inserting-hard-drive-into-storage-device-38496192/",
    "site": "Pexels",
    "licence": "Pexels License (free to use, no attribution required)"
   }
