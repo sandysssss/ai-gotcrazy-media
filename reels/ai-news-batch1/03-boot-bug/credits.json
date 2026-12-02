@@ -4,11 +4,117 @@
   {
    "source": "The Hacker News",
    "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html?m=1",
-   "what": "Screen capture of the public page (clean Edge profile, DSF 2, no sign-in), scrolled/zoomed with highlight boxes over the real text; third-party ads removed"
+   "what": "Proof card cropped from a screen capture of the public page (clean Edge profile, 360px wide at DSF 3, no sign-in): headline + one highlighted sentence"
   }
  ],
  "voice": "Chatterbox-Turbo (MIT), voice A (A3 standard)",
  "music": "Original instrumental, ACE-Step 1.5 (MIT), generated locally",
  "sfx": "Stable Audio 3 Small-SFX (Stability AI Community Licence) from project sfxlib",
- "footage": "None (screens only); no press photos used"
+ "footage": [
+  {
+   "clip": "6755170",
+   "title": "Close Up Shot of a Motherboard",
+   "author": "tima-miroshnichenko",
+   "url": "https://www.pexels.com/video/close-up-shot-of-a-motherboard-6755170/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "7609195",
+   "title": "Close-Up Video of a Circuit Board",
+   "author": "Steve",
+   "url": "https://www.pexels.com/video/close-up-video-of-a-circuit-board-7609195/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "11537353",
+   "title": "Installing a Processor in a Motherboard Socket  ",
+   "author": "Joshua",
+   "url": "https://www.pexels.com/video/installing-a-processor-in-a-motherboard-socket-11537353/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "6755158",
+   "title": "Close Up Shot of Electronic Chip",
+   "author": "tima-miroshnichenko",
+   "url": "https://www.pexels.com/video/close-up-shot-of-electronic-chip-6755158/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "6804121",
+   "title": "Running Codes on a Computer",
+   "author": "cottonbro",
+   "url": "https://www.pexels.com/video/running-codes-on-a-computer-6804121/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "10241357",
+   "title": "Padlock Against Black Background",
+   "author": "max",
+   "url": "https://www.pexels.com/video/padlock-against-black-background-10241357/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "33315117",
+   "title": "Blurred Code on Computer Monitor Display",
+   "author": "jakubzerdzicki",
+   "url": "https://www.pexels.com/video/blurred-code-on-computer-monitor-display-33315117/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "34268861",
+   "title": "Colorful Code on Dark Background",
+   "author": "jakubzerdzicki",
+   "url": "https://www.pexels.com/video/colorful-code-on-dark-background-34268861/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "px14900",
+   "title": "Network switch data lights",
+   "author": "tbit",
+   "url": "https://pixabay.com/videos/network-internet-data-switch-14900/",
+   "site": "Pixabay",
+   "licence": "Pixabay Content License (free to use, no attribution required)"
+  },
+  {
+   "clip": "39918565",
+   "title": "Close-up of Router with LED Indicators",
+   "author": "ian-panelo",
+   "url": "https://www.pexels.com/video/close-up-of-router-with-led-indicators-39918565/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "px377883",
+   "title": "Servers, computers (data centre)",
+   "author": "cipnt",
+   "url": "https://pixabay.com/videos/servers-computers-it-busines-377883/",
+   "site": "Pixabay",
+   "licence": "Pixabay Content License (free to use, no attribution required)"
+  },
+  {
+   "clip": "px377880",
+   "title": "Servers, computers (data centre)",
+   "author": "cipnt",
+   "url": "https://pixabay.com/videos/servers-computers-it-busines-377880/",
+   "site": "Pixabay",
+   "licence": "Pixabay Content License (free to use, no attribution required)"
+  },
+  {
+   "clip": "6755168",
+   "title": "Close Up Shot of a Electronic Motherboard",
+   "author": "tima-miroshnichenko",
+   "url": "https://www.pexels.com/video/close-up-shot-of-a-electronic-motherboard-6755168/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  }
+ ],
+ "press_images": "None used"
 }

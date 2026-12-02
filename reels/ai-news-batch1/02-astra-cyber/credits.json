@@ -4,11 +4,117 @@
   {
    "source": "UK AI Security Institute",
    "url": "https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
-   "what": "Screen capture of the public page (clean Edge profile, DSF 2, no sign-in), scrolled/zoomed with highlight boxes over the real text; third-party ads removed"
+   "what": "Proof card cropped from a screen capture of the public page (clean Edge profile, 360px wide at DSF 3, no sign-in): headline + one highlighted sentence"
   }
  ],
  "voice": "Chatterbox-Turbo (MIT), voice A (A3 standard)",
  "music": "Original instrumental, ACE-Step 1.5 (MIT), generated locally",
  "sfx": "Stable Audio 3 Small-SFX (Stability AI Community Licence) from project sfxlib",
- "footage": "None (screens only); no press photos used"
+ "footage": [
+  {
+   "clip": "5377683",
+   "title": "Hackers Typing on Computers",
+   "author": "tima-miroshnichenko",
+   "url": "https://www.pexels.com/video/hackers-typing-on-computers-5377683/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "34315065",
+   "title": "Iconic Big Ben in London Skyline View",
+   "author": "Steven",
+   "url": "https://www.pexels.com/video/iconic-big-ben-in-london-skyline-view-34315065/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "5028622",
+   "title": "Database Storage of a Server",
+   "author": "ALL IZ",
+   "url": "https://www.pexels.com/video/database-storage-of-a-server-5028622/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "px377880",
+   "title": "Servers, computers (data centre)",
+   "author": "cipnt",
+   "url": "https://pixabay.com/videos/servers-computers-it-busines-377880/",
+   "site": "Pixabay",
+   "licence": "Pixabay Content License (free to use, no attribution required)"
+  },
+  {
+   "clip": "1085656",
+   "title": "Blue Colored Cables",
+   "author": "Dima",
+   "url": "https://www.pexels.com/video/blue-colored-cables-1085656/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "33315117",
+   "title": "Blurred Code on Computer Monitor Display",
+   "author": "jakubzerdzicki",
+   "url": "https://www.pexels.com/video/blurred-code-on-computer-monitor-display-33315117/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "5466776",
+   "title": "A Close-Up Shot of a Pile of Money",
+   "author": "olia-danilevich",
+   "url": "https://www.pexels.com/video/a-close-up-shot-of-a-pile-of-money-5466776/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "px14900",
+   "title": "Network switch data lights",
+   "author": "tbit",
+   "url": "https://pixabay.com/videos/network-internet-data-switch-14900/",
+   "site": "Pixabay",
+   "licence": "Pixabay Content License (free to use, no attribution required)"
+  },
+  {
+   "clip": "39918565",
+   "title": "Close-up of Router with LED Indicators",
+   "author": "ian-panelo",
+   "url": "https://www.pexels.com/video/close-up-of-router-with-led-indicators-39918565/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "5281595",
+   "title": "Typing in the Dark",
+   "author": "faizan",
+   "url": "https://www.pexels.com/video/typing-in-the-dark-5281595/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "34268861",
+   "title": "Colorful Code on Dark Background",
+   "author": "jakubzerdzicki",
+   "url": "https://www.pexels.com/video/colorful-code-on-dark-background-34268861/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "10241357",
+   "title": "Padlock Against Black Background",
+   "author": "max",
+   "url": "https://www.pexels.com/video/padlock-against-black-background-10241357/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "32829410",
+   "title": "Hacker in Dark Room with Multiple Monitors",
+   "author": "matiasluge",
+   "url": "https://www.pexels.com/video/hacker-in-dark-room-with-multiple-monitors-32829410/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  }
+ ],
+ "press_images": "None used"
 }

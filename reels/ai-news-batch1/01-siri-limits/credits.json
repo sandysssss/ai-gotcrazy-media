@@ -4,16 +4,106 @@
   {
    "source": "MacRumors",
    "url": "https://www.macrumors.com/2026/11/16/apple-icloud-paid-siri-ai-upgrade/",
-   "what": "Screen capture of the public page (clean Edge profile, DSF 2, no sign-in), scrolled/zoomed with highlight boxes over the real text; third-party ads removed"
+   "what": "Proof card cropped from a screen capture of the public page (clean Edge profile, 360px wide at DSF 3, no sign-in): headline + one highlighted sentence"
   },
   {
    "source": "9to5Mac",
    "url": "https://9to5mac.com/2026/11/18/ios-27-3-adds-siri-ai-usage-limits-heres-what-counts-toward-your-limit/",
-   "what": "Screen capture of the public page (clean Edge profile, DSF 2, no sign-in), scrolled/zoomed with highlight boxes over the real text; third-party ads removed"
+   "what": "Proof card cropped from a screen capture of the public page (clean Edge profile, 360px wide at DSF 3, no sign-in): headline + one highlighted sentence"
   }
  ],
  "voice": "Chatterbox-Turbo (MIT), voice A (A3 standard)",
  "music": "Original instrumental, ACE-Step 1.5 (MIT), generated locally",
  "sfx": "Stable Audio 3 Small-SFX (Stability AI Community Licence) from project sfxlib",
- "footage": "None (screens only); no press photos used"
+ "footage": [
+  {
+   "clip": "7447927",
+   "title": "Man Talking on the Phone",
+   "author": "august-de-richelieu",
+   "url": "https://www.pexels.com/video/man-talking-on-the-phone-7447927/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "6278834",
+   "title": "Mobile Phone Being Held",
+   "author": "artempodrez",
+   "url": "https://www.pexels.com/video/mobile-phone-being-held-6278834/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "4122379",
+   "title": "Person Putting a Timer on a Phone",
+   "author": "anastasia-shuraeva",
+   "url": "https://www.pexels.com/video/person-putting-a-timer-on-a-phone-4122379/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "7822022",
+   "title": "Notification On a Phone",
+   "author": "rdne",
+   "url": "https://www.pexels.com/video/notification-on-a-phone-7822022/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "6611954",
+   "title": "Man Scrolling On Mobile Phone Screen",
+   "author": "tima-miroshnichenko",
+   "url": "https://www.pexels.com/video/man-scrolling-on-mobile-phone-screen-6611954/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "6611951",
+   "title": "High-Angle Shot of a Person Using a Smartphone",
+   "author": "tima-miroshnichenko",
+   "url": "https://www.pexels.com/video/high-angle-shot-of-a-person-using-a-smartphone-6611951/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "6612338",
+   "title": "A Person Touching a Mobile Phone",
+   "author": "tima-miroshnichenko",
+   "url": "https://www.pexels.com/video/a-person-touching-a-mobile-phone-6612338/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "853794",
+   "title": "Scrolling Through Inbox",
+   "author": "coverr",
+   "url": "https://www.pexels.com/video/scrolling-through-inbox-853794/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "11267667",
+   "title": "Close up on Clock Hands Moving",
+   "author": "Anton",
+   "url": "https://www.pexels.com/video/close-up-on-clock-hands-moving-11267667/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "6611941",
+   "title": "Person Holding a Smartphone",
+   "author": "tima-miroshnichenko",
+   "url": "https://www.pexels.com/video/person-holding-a-smartphone-6611941/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "6278828",
+   "title": "Person Touching Screen While Hold Mobile Phone",
+   "author": "artempodrez",
+   "url": "https://www.pexels.com/video/person-touching-screen-while-hold-mobile-phone-6278828/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  }
+ ],
+ "press_images": "None used"
 }
