@@ -2,7 +2,7 @@
  "reel": "glass",
  "clips": [
   {
-   "shot": "#1 (0.00-1.10s), #7 (7.01-8.40s), #8 (8.40-10.26s), #17 (21.60-23.60s)",
+   "shot": "#1 (0.00-1.10s), #7 (7.01-8.00s)",
    "clip_id": "30179238",
    "title": "Artisan Crafting Intricate Glass Sculpture",
    "url": "https://www.pexels.com/video/artisan-crafting-intricate-glass-sculpture-30179238/",
@@ -56,16 +56,7 @@
    "author": "distill"
   },
   {
-   "shot": "#9 (10.26-11.60s)",
-   "clip_id": "16695614",
-   "title": "Glass factory",
-   "url": "https://www.pexels.com/video/glass-factory-16695614/",
-   "site": "Pexels",
-   "licence": "Pexels License (free to use, modify and post on social media; no attribution required) https://www.pexels.com/license/",
-   "author": "Konsta"
-  },
-  {
-   "shot": "#10 (11.60-13.27s)",
+   "shot": "#8 (8.00-8.91s)",
    "clip_id": "30179239",
    "title": "Mastering the Art of Glassblowing in Workshop",
    "url": "https://www.pexels.com/video/mastering-the-art-of-glassblowing-in-workshop-30179239/",
@@ -74,7 +65,25 @@
    "author": "Magda-Ehlers-Pexels"
   },
   {
-   "shot": "#11 (13.27-14.90s)",
+   "shot": "#9 (8.91-10.40s), #16 (18.70-20.20s)",
+   "clip_id": "38190426",
+   "title": "Industrial Glass Production Process",
+   "url": "https://www.pexels.com/video/industrial-glass-production-process-38190426/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, modify and post on social media; no attribution required) https://www.pexels.com/license/",
+   "author": "Polina"
+  },
+  {
+   "shot": "#10 (10.40-11.62s)",
+   "clip_id": "10615247",
+   "title": "Empty Glass Jars Moving Through Conveyor Belt in Factory",
+   "url": "https://www.pexels.com/video/empty-glass-jars-moving-through-conveyor-belt-in-factory-10615247/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, modify and post on social media; no attribution required) https://www.pexels.com/license/",
+   "author": "Harry"
+  },
+  {
+   "shot": "#11 (11.62-13.40s)",
    "clip_id": "3765272",
    "title": "Flicker of Lights on a Glass Bottles",
    "url": "https://www.pexels.com/video/flicker-of-lights-on-a-glass-bottles-3765272/",
@@ -83,25 +92,16 @@
    "author": "Magda-Ehlers-Pexels"
   },
   {
-   "shot": "#12 (14.90-17.18s)",
-   "clip_id": "3755400",
-   "title": "Glasses Made of Wine Bottles",
-   "url": "https://www.pexels.com/video/glasses-made-of-wine-bottles-3755400/",
+   "shot": "#12 (13.40-15.53s), #17 (20.20-22.30s)",
+   "clip_id": "13023383",
+   "title": "An Isolated Green Glass Bottle ",
+   "url": "https://www.pexels.com/video/an-isolated-green-glass-bottle-13023383/",
    "site": "Pexels",
    "licence": "Pexels License (free to use, modify and post on social media; no attribution required) https://www.pexels.com/license/",
-   "author": "cottonbro"
+   "author": "Adonyi-foto"
   },
   {
-   "shot": "#13 (17.18-18.20s)",
-   "clip_id": "31637076",
-   "title": "High-Speed Shattering Glass Jar Impact",
-   "url": "https://www.pexels.com/video/high-speed-shattering-glass-jar-impact-31637076/",
-   "site": "Pexels",
-   "licence": "Pexels License (free to use, modify and post on social media; no attribution required) https://www.pexels.com/license/",
-   "author": "Mackeionesco"
-  },
-  {
-   "shot": "#14 (18.20-19.75s)",
+   "shot": "#13 (15.53-16.60s), #14 (16.60-17.91s)",
    "clip_id": "8106399",
    "title": "A Close-Up Video of a Broken Glass",
    "url": "https://www.pexels.com/video/a-close-up-video-of-a-broken-glass-8106399/",
@@ -110,22 +110,13 @@
    "author": "koolshooters"
   },
   {
-   "shot": "#15 (19.75-20.50s)",
+   "shot": "#15 (17.91-18.70s)",
    "clip_id": "6144406",
    "title": "Beach Waves Crashing to the Shore",
    "url": "https://www.pexels.com/video/beach-waves-crashing-to-the-shore-6144406/",
    "site": "Pexels",
    "licence": "Pexels License (free to use, modify and post on social media; no attribution required) https://www.pexels.com/license/",
    "author": "enginakyurt"
-  },
-  {
-   "shot": "#16 (20.50-21.60s)",
-   "clip_id": "8676998",
-   "title": "A Person Pouring Water in the Bottle",
-   "url": "https://www.pexels.com/video/a-person-pouring-water-in-the-bottle-8676998/",
-   "site": "Pexels",
-   "licence": "Pexels License (free to use, modify and post on social media; no attribution required) https://www.pexels.com/license/",
-   "author": "timur-weber"
   }
  ],
  "facts": [

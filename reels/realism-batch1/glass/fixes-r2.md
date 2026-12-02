@@ -1,0 +1,6 @@
+# Glass r2 fixes (QA 7.4 -> rebuilt)
+1. Studio-glassblowing-as-factory: **fixed.** I found a real bottle-production line on Pexels: 38190426 "Industrial Glass Production Process", an IS machine with red-hot bottles. Lines 4-5 are now the QA wording, "Glassblowers shape it by hand. / Factories do it with machines, hundreds a minute." Hand shots (30179238 shears, 30179239 blowing) run under "SHAPED BY HAND". The IS machine (zoomed on the glowing bottles) runs under "OR BY MACHINE", and the factory jar conveyor 10615247 under "HUNDREDS A MINUTE". "1 DROP = 1 BOTTLE" and "INTO A MOULD" are removed. I found no free gob-shear clip on Pexels, Pixabay, Mixkit or Wikimedia Commons.
+2. "IT EXPLODES" over a staged smash: **fixed.** The line is now "Cool it too fast, and it cracks." (Voice A3), and the screen says "IT CRACKS" over real cracked glass (8106399, two framings). The staged jar shatter (31637076) is removed.
+3. Frame 0: **fixed.** It opens full-frame on the glowing gob (30179238, crop zoom 2.2 on the gob), and the gob fills about 70% of the frame at t=0.
+4. Payoff: **fixed.** "BEACH IN / BOTTLE OUT" runs over waves, then hot bottles in the IS machine, and ends on a finished green bottle (13023383) for the last 2.1 s before the loop.
+Length 22.3 s, 17 shots, longest 2.1 s, -14.1 LUFS, -1.6 dBTP, no black frames. The final mix transcribes word-for-word.

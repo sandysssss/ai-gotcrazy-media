@@ -2,7 +2,7 @@
  "reel": "coffee",
  "clips": [
   {
-   "shot": "#1 (0.00-1.20s), #17 (21.01-21.90s), #19 (23.00-24.90s)",
+   "shot": "#1 (0.00-1.20s), #17 (18.57-19.60s)",
    "clip_id": "30690821",
    "title": "Harvesting Red Coffee Berries in Sunlit Garden",
    "url": "https://www.pexels.com/video/harvesting-red-coffee-berries-in-sunlit-garden-30690821/",
@@ -83,7 +83,7 @@
    "author": "olha-ruskykh"
   },
   {
-   "shot": "#10 (10.80-12.79s)",
+   "shot": "#10 (10.80-12.79s), #18 (19.60-21.00s)",
    "clip_id": "26885213",
    "title": "coffee beans cocoa",
    "url": "https://www.pexels.com/video/coffee-beans-cocoa-26885213/",
@@ -92,34 +92,34 @@
    "author": "aswin"
   },
   {
-   "shot": "#11 (12.79-14.60s)",
-   "clip_id": "35548152",
-   "title": "Coffee Bean Processing Machine in Action",
-   "url": "https://www.pexels.com/video/coffee-bean-processing-machine-in-action-35548152/",
-   "site": "Pexels",
-   "licence": "Pexels License (free to use, modify and post on social media; no attribution required) https://www.pexels.com/license/",
-   "author": "Diego"
-  },
-  {
-   "shot": "#12 (14.60-16.10s)",
-   "clip_id": "10692785",
-   "title": "Close up on Picking Leaves from Basket",
-   "url": "https://www.pexels.com/video/close-up-on-picking-leaves-from-basket-10692785/",
-   "site": "Pexels",
-   "licence": "Pexels License (free to use, modify and post on social media; no attribution required) https://www.pexels.com/license/",
-   "author": "khanhhoangminh"
-  },
-  {
-   "shot": "#13 (16.10-17.64s)",
-   "clip_id": "7116751",
-   "title": "Close up of a Person Picking Coffee Cherries",
-   "url": "https://www.pexels.com/video/close-up-of-a-person-picking-coffee-cherries-7116751/",
+   "shot": "#11 (12.79-13.80s)",
+   "clip_id": "7116752",
+   "title": "Fresh Coffee Fruits",
+   "url": "https://www.pexels.com/video/fresh-coffee-fruits-7116752/",
    "site": "Pexels",
    "licence": "Pexels License (free to use, modify and post on social media; no attribution required) https://www.pexels.com/license/",
    "author": "michael-burrows"
   },
   {
-   "shot": "#14 (17.64-18.90s)",
+   "shot": "#12 (13.80-14.50s)",
+   "clip_id": "35548139",
+   "title": "Efficient Cherry Pit Removal Process in Factory",
+   "url": "https://www.pexels.com/video/efficient-cherry-pit-removal-process-in-factory-35548139/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, modify and post on social media; no attribution required) https://www.pexels.com/license/",
+   "author": "Diego"
+  },
+  {
+   "shot": "#13 (14.50-15.20s)",
+   "clip_id": "7116760",
+   "title": "Person Rinsing Peeled Arabica Seeds",
+   "url": "https://www.pexels.com/video/person-rinsing-peeled-arabica-seeds-7116760/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, modify and post on social media; no attribution required) https://www.pexels.com/license/",
+   "author": "michael-burrows"
+  },
+  {
+   "shot": "#14 (15.20-16.50s)",
    "clip_id": "19428460",
    "title": "A coffee grinder with coffee beans in it",
    "url": "https://www.pexels.com/video/a-coffee-grinder-with-coffee-beans-in-it-19428460/",
@@ -128,7 +128,7 @@
    "author": "kelly"
   },
   {
-   "shot": "#15 (18.90-19.80s)",
+   "shot": "#15 (16.50-17.30s)",
    "clip_id": "39242895",
    "title": "Grind and Brew Coffee Beans in a Barista Setup",
    "url": "https://www.pexels.com/video/grind-and-brew-coffee-beans-in-a-barista-setup-39242895/",
@@ -137,7 +137,7 @@
    "author": "Kiwi"
   },
   {
-   "shot": "#16 (19.80-21.01s), #18 (21.90-23.00s)",
+   "shot": "#16 (17.30-18.57s), #19 (21.00-23.30s)",
    "clip_id": "7019759",
    "title": "Video of a Coffee Maker",
    "url": "https://www.pexels.com/video/video-of-a-coffee-maker-7019759/",
@@ -148,12 +148,8 @@
  ],
  "facts": [
   {
-   "fact": "Cascara (coffee cherry tea) is brewed from the dried skins of coffee cherries",
-   "url": "https://en.wikipedia.org/wiki/Coffee_cherry_tea"
-  },
-  {
-   "fact": "Cascara tea made from coffee waste (NPR)",
-   "url": "https://www.npr.org/sections/thesalt/2015/12/01/456796760/cascara-tea-a-tasty-infusion-made-from-coffee-waste"
+   "fact": "A coffee cherry usually holds two seeds (the beans) lying flat against each other; a single round seed is a peaberry",
+   "url": "https://en.wikipedia.org/wiki/Coffee_bean"
   },
   {
    "fact": "Coffee beans are the seeds of the coffee cherry; first crack at about 196-200 C",
