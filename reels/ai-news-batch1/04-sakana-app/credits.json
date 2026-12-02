@@ -1,9 +1,15 @@
 {
- "reel": "04-muse-charm",
+ "reel": "04-sakana-app",
+ "app_screenshots": "Google Play listing screenshots of the Sakana AI App by Sakana AI (developer store assets), shown as credited proof cards",
  "screen_captures": [
   {
-   "source": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/01/meta-muse-charm-ai-agent-hardware.html",
+   "source": "Sakana AI",
+   "url": "https://sakana.ai/sakana-ai-app/",
+   "what": "Proof card cropped from a screen capture of the public page (clean Edge profile, 360px wide at DSF 3, no sign-in): headline + one highlighted sentence"
+  },
+  {
+   "source": "Google Play",
+   "url": "https://play.google.com/store/apps/details?id=ai.sakana.app&hl=en_US&gl=JP",
    "what": "Proof card cropped from a screen capture of the public page (clean Edge profile, 360px wide at DSF 3, no sign-in): headline + one highlighted sentence"
   }
  ],
@@ -11,6 +17,30 @@
  "music": "Original instrumental, ACE-Step 1.5 (MIT), generated locally",
  "sfx": "Stable Audio 3 Small-SFX (Stability AI Community Licence) from project sfxlib",
  "footage": [
+  {
+   "clip": "31453316",
+   "title": "Vibrant Nightlife in Osaka's Dotonbori District",
+   "author": "guyjoben",
+   "url": "https://www.pexels.com/video/vibrant-nightlife-in-osaka-s-dotonbori-district-31453316/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "35291926",
+   "title": "Vibrant Nightlife in Tokyo's Shibuya Crossing",
+   "author": "yuki",
+   "url": "https://www.pexels.com/video/vibrant-nightlife-in-tokyo-s-shibuya-crossing-35291926/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "28869249",
+   "title": "Bustling Streets of Tokyo's Shopping District",
+   "author": "Bezaleel Fajar",
+   "url": "https://www.pexels.com/video/bustling-streets-of-tokyo-s-shopping-district-28869249/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
   {
    "clip": "10040744",
    "title": "Businesswoman Using Phone in City",
@@ -28,6 +58,14 @@
    "licence": "Pexels License (free to use, no attribution required)"
   },
   {
+   "clip": "31980659",
+   "title": "Bustling Osaka Street with Tsutenkaku Tower",
+   "author": "Liuuu",
+   "url": "https://www.pexels.com/video/bustling-osaka-street-with-tsutenkaku-tower-31980659/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
    "clip": "8829016",
    "title": "Hands Typing on a Smartphone ",
    "author": "gustavo-fring",
@@ -36,34 +74,10 @@
    "licence": "Pexels License (free to use, no attribution required)"
   },
   {
-   "clip": "5989770",
-   "title": "Man Wearing Eyeglasses While Talking on the Phone",
-   "author": "jack-sparrow",
-   "url": "https://www.pexels.com/video/man-wearing-eyeglasses-while-talking-on-the-phone-5989770/",
-   "site": "Pexels",
-   "licence": "Pexels License (free to use, no attribution required)"
-  },
-  {
-   "clip": "7299382",
-   "title": "Close-Up Shot of a Finger",
-   "author": "kindelmedia",
-   "url": "https://www.pexels.com/video/close-up-shot-of-a-finger-7299382/",
-   "site": "Pexels",
-   "licence": "Pexels License (free to use, no attribution required)"
-  },
-  {
    "clip": "13801240",
    "title": "A Smiling Woman Talking on the Phone while Sitting on a Street Bench ",
    "author": "mizunokozuki",
    "url": "https://www.pexels.com/video/a-smiling-woman-talking-on-the-phone-while-sitting-on-a-street-bench-13801240/",
-   "site": "Pexels",
-   "licence": "Pexels License (free to use, no attribution required)"
-  },
-  {
-   "clip": "31283204",
-   "title": "Cell Tower Against Blue Sky with Clouds",
-   "author": "𝐊𝐔𝐑𝐃𝐈𝐒𝐓𝐀𝐍",
-   "url": "https://www.pexels.com/video/cell-tower-against-blue-sky-with-clouds-31283204/",
    "site": "Pexels",
    "licence": "Pexels License (free to use, no attribution required)"
   },
@@ -84,6 +98,14 @@
    "licence": "Pexels License (free to use, no attribution required)"
   },
   {
+   "clip": "7299382",
+   "title": "Close-Up Shot of a Finger",
+   "author": "kindelmedia",
+   "url": "https://www.pexels.com/video/close-up-shot-of-a-finger-7299382/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
    "clip": "8202012",
    "title": "A Working Man Talking on the Phone",
    "author": "kampus",
@@ -96,14 +118,6 @@
    "title": "Woman Texting on her Phone",
    "author": "karola-g",
    "url": "https://www.pexels.com/video/woman-texting-on-her-phone-8142388/",
-   "site": "Pexels",
-   "licence": "Pexels License (free to use, no attribution required)"
-  },
-  {
-   "clip": "10374923",
-   "title": "Close up on Man Hands Typing Message on Phone",
-   "author": "rdne",
-   "url": "https://www.pexels.com/video/close-up-on-man-hands-typing-message-on-phone-10374923/",
    "site": "Pexels",
    "licence": "Pexels License (free to use, no attribution required)"
   }

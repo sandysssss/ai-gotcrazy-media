@@ -1,0 +1,48 @@
+{
+ "reel": "04-sakana-app",
+ "verified": true,
+ "facts": [
+  {
+   "claim": "Sakana AI app released 2 Dec 2026 on App Store and Google Play",
+   "url": "https://sakana.ai/sakana-ai-app/",
+   "source": "Sakana AI",
+   "quote": "akana AIアプリをリリースしました December 02, 2026 （English Announcement Below.） Sakana AIは本日、公式モバイルアプリ「Sakana AIアプリ」をApp StoreおよびGoogle Playで公開しました。日々の調べものからアイデアの壁打ちまで、これまでWebで提供してきた「Sakana Chat」を、手元のスマートフォンでご利用いただけます。ダウンロードは無料です。日本、米国、カナダ、オーストラリア、ニュージーランド、台湾、韓国、シンガポールでご利用いただけます。 なぜモバイルアプリなのか 3月に公開したSakana Chatは、様々な場面で利用されてきました。調べものやメール・資料の下書き、会話を通じた企画のブラッシュアップなど、さまざまな場面で活用されてきました。日々の利用が広がるにつれ、「移動中でも続きを読みたい」「思いついた瞬間にすぐ聞きたい」「もっと気軽に手元で使いたい」といった声をいただくようになりました。そうしたご要望にお応えするため、まずはブラウザ版と同じ機能を、そのままモバイルアプリとしてリリースしました。Web版のSakana Chatと同じアカウントで、そのままログインしてご利用いただけます。 使い方は3ステップ App StoreかGoogle Playからアプリをダウンロード Google、Apple、メールアドレスのいずれかでサインイン 聞きたいことを、そのまま入力 これから チャットから始まるSakana AIアプリは、これからも進化し続けます。アプリのダウンロードおよび現在の機能は、引き続き無料でお使いいただけます。さらにたっぷり使いたい方に向けて、今後は有料プランの提供も予定しています。 また、Sakana AIの研究から生まれた「Sakana Fugu」や「Sakana Namazu」、さらに今後発表予定の「Sakana Sawara」といった新しいモデルも、いち早くお試しいただけるよう搭載していく予定です。あわせて、より幅広い場面で役立つ機能も順次追加していきます。 Sakana AIアプリを始めよう まずは、今日の調べ物から、Sakana AIアプリを使ってみてください。今回のリリースでは、以下の国や地域でご利用いただけます。対象は今後広げていく予定です。 日本 米国 カナダ オーストラリア ニュージーランド 台湾 韓国 シンガポール ご意見やご要望は、アプリ内の「問題の報告・お問い合わせ」からお寄せください。 Sakana AIでは、Sakana AIアプリのようなプロダクトを、世界中の人の手元に届けていく仲間を募集しています。ご興味のある方は、ぜひ当社の募集要項をご覧ください。 English Announcement The Sakana AI app is here Sakana AI has today released its official mobile app, the Sakana AI app, on the App Store and Google Play."
+  },
+  {
+   "claim": "Free to download",
+   "url": "https://sakana.ai/sakana-ai-app/",
+   "source": "Sakana AI",
+   "quote": "It is free to download, and available in Japan, the United States, Canada, Australia, New Zealand, Taiwan, South Korea, and Singapore."
+  },
+  {
+   "claim": "Available in 8 countries/regions incl. US, Canada, Japan",
+   "url": "https://sakana.ai/sakana-ai-app/",
+   "source": "Sakana AI",
+   "quote": "It is free to download, and available in Japan, the United States, Canada, Australia, New Zealand, Taiwan, South Korea, and Singapore."
+  },
+  {
+   "claim": "Paid plans planned",
+   "url": "https://sakana.ai/sakana-ai-app/",
+   "source": "Sakana AI",
+   "quote": "For people who want to use it more, we plan to offer paid plans in the future."
+  },
+  {
+   "claim": "Current features free (Play listing)",
+   "url": "https://play.google.com/store/apps/details?id=ai.sakana.app&hl=en_US&gl=JP",
+   "source": "Google Play",
+   "quote": "GOOD TO KNOW Free to download, and the current features are free to use."
+  },
+  {
+   "claim": "Response styles incl. Osaka dialect",
+   "url": "https://play.google.com/store/apps/details?id=ai.sakana.app&hl=en_US&gl=JP",
+   "source": "Google Play",
+   "quote": "• Response styles Choose from Standard, Polite, and Osaka."
+  },
+  {
+   "claim": "User decides on training",
+   "url": "https://play.google.com/store/apps/details?id=ai.sakana.app&hl=en_US&gl=JP",
+   "source": "Google Play",
+   "quote": "ON YOUR OWN TERMS You decide whether your chats are used to train Sakana AI's models."
+  }
+ ]
+}
