@@ -1,0 +1,87 @@
+Claude responded: 1.
+Drafting the follow-up emails for each owner
+
+Drafting the follow-up emails for each owner
+1. Decisions
+The spring menu launches on 20 January. This was agreed last week and confirmed again today.
+The photo shoot is on the 8th. The month was never said.
+Omar books the photographer today, 9 Dec.
+The launch offer (2-for-1 or 15% off) will be decided by Friday, 12 Dec. Maya talks to Daniel first.
+Omar writes the first draft of the social captions. Priya sends him the dish list.
+2. Action table
+Task	Owner	Deadline	First step
+Book the photographer for the 8th	Omar	Today (9 Dec)	Call the photographer and confirm the month
+Send the dish list to Omar	Priya	Today, after lunch	Email the list to Omar
+Draft the social captions	Omar	The 14th (month: ASK)	Start once the dish list arrives
+Talk to Daniel and decide the launch offer	Maya	Friday 12 Dec	Book time with Daniel
+Chase Daniel (finance) for final prices	ASK	The 10th (month: ASK)	Assign an owner
+Update the app menu screen and submit for app store review (about 5 days)	Priya	ASK (must clear review before 20 Jan)	Wait for final prices
+Design the window posters	ASK	Files to the print shop by 6 Jan*	Assign a designer
+Final review and posting of social posts	ASK (Lena is out this week)	ASK	Confirm Lena’s return date
+
+*6 Jan is 20 Jan minus two weeks. This is the only date I worked out myself.
+
+3. Open questions
+Which month is the photo shoot? The meeting was on 9 Dec, so 8 Dec had already passed. That leaves 8 Jan, only 12 days before launch. Omar should answer.
+Does “prices by the 10th” mean 10 Dec (tomorrow) or 10 Jan? Priya should answer.
+Do prices depend on the offer? The offer decision is due 12 Dec. If the price deadline is 10 Dec, prices would be due before the offer is settled. Maya should answer.
+Who chases Daniel for prices? “Someone should” was all that was said. Maya should answer.
+Who designs the window posters? The meeting ended on “let’s sort that out.” Maya should answer.
+Do the captions need to be done on the 14th, and in which month? Maya said that would be “ideal.” 14 Dec is a Sunday. Maya should answer.
+Who finalises and posts the social posts? Lena owns them, but nobody said when she’s back or who takes over Omar’s draft. Maya should answer.
+Does the app menu screen need the new photos? If it does, the photo date affects the app deadline. Priya should answer.
+4. Emails
+
+To: Omar | Subject: Spring menu: your actions
+
+Hi Omar,
+Your actions from today’s spring menu meeting:
+
+Book the photographer for the 8th, today. Please confirm the month, because 8 Dec has already passed.
+Write the first draft of the social captions once Priya sends the dish list. Target: the 14th.
+Please reply once the shoot is booked.
+Thanks
+
+To: Priya | Subject: Spring menu: dish list + price deadline
+
+Hi Priya,
+Your action from today’s spring menu meeting:
+
+Send the dish list to Omar this afternoon so he can draft the captions.
+Could you also confirm whether your “final prices by the 10th” means 10 Dec or 10 Jan? We’re assigning someone to chase Daniel.
+Thanks
+
+To: Maya | Subject: Spring menu: your decision + two owners needed
+
+Hi Maya,
+Your action from today’s spring menu meeting:
+
+Talk to Daniel and decide between 2-for-1 and 15% off by Friday, 12 Dec.
+Two tasks still have no owner and need your call:
+Who chases Daniel for final prices (Priya needs them by the 10th)
+Who designs the window posters (files due to the print shop 6 Jan)
+Thanks
+
+The email to Maya includes the two unowned tasks because she led the meeting. If you want strictly her own tasks, cut those lines.
+
+5. Risk
+
+Final prices to Priya is the task most likely to slip:
+
+No one owns it.
+Its deadline may be tomorrow (10 Dec).
+The offer decision due 12 Dec may change the prices.
+It blocks the app update, which then needs about 5 days of app store review before the 20 Jan launch.
+
+If prices slip, the app shows the wrong menu at launch.
+
+Re-check done: every name, number and date above matches the transcript.
+
+
+Create a doc
+
+
+
+
+
+just now

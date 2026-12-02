@@ -1,0 +1,15 @@
+Act as my chief of staff. Below is a raw meeting transcript.
+Turn it into finished work, not a summary:
+
+1) DECISIONS: what was decided, one line each.
+2) ACTION TABLE: task | owner | deadline | first step. If an owner or deadline was never said, write ASK. Never guess.
+3) OPEN QUESTIONS: anything unclear or contradictory, and who should answer it.
+4) EMAILS: one ready-to-send follow-up per owner, under 80 words, only their tasks.
+5) RISK: the one task most likely to slip, and why.
+
+Before you answer, re-check every name, number and date against the transcript.
+
+Transcript:
+"""
+[PASTE HERE]
+"""

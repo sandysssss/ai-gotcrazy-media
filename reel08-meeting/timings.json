@@ -1,0 +1,49 @@
+{
+  "A": {
+    "t_rec_start": 1796205009.9127765,
+    "t_enter": 1796205016.1087148,
+    "t_done": 1796205027.7182853,
+    "t_rec_stop": 1796205032.9433546,
+    "enter_s": 6.196,
+    "done_s": 17.806,
+    "elapsed_enter_to_done": 11.61,
+    "frames": 586,
+    "model_ui": [
+      "|More options for Claude desktop app check|",
+      "model-selector-dropdown|Model: Opus 5.5 Medium|Opus 5.5\n Medium"
+    ],
+    "url": "https://claude.ai/chat/a08fdc09-ca86-4ec0-b5d7-122de66b0fce"
+  },
+  "B": {
+    "t_rec_start": 1796205054.7296827,
+    "t_enter": 1796205100.9151046,
+    "t_done": 1796205139.200889,
+    "t_rec_stop": 1796205165.1710792,
+    "enter_s": 46.185,
+    "done_s": 84.471,
+    "elapsed_enter_to_done": 38.286,
+    "frames": 2691,
+    "model_ui": [
+      "|More options for Claude desktop app check|",
+      "model-selector-dropdown|Model: Opus 5.5 Medium|Opus 5.5\n Medium"
+    ],
+    "url": "https://claude.ai/chat/45899cfd-0767-4ba9-b839-541f42a2193e",
+    "copy_clicked": true
+  },
+  "B2": {
+    "t_rec_start": 1796205314.184748,
+    "t_enter": 1796205360.2483666,
+    "t_done": 1796205414.217073,
+    "t_rec_stop": 1796205439.339031,
+    "enter_s": 46.064,
+    "done_s": 100.032,
+    "elapsed_enter_to_done": 53.969,
+    "frames": 3133,
+    "model_ui": [
+      "|More options for Claude desktop app check|",
+      "model-selector-dropdown|Model: Opus 5.5 Medium|Opus 5.5\n Medium"
+    ],
+    "url": "https://claude.ai/chat/27018f9f-ac89-416c-a69a-02443a37983e",
+    "copy_clicked": true
+  }
+}

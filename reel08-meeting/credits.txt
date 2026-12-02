@@ -1,0 +1,9 @@
+reel08 "MEETING" credits
+
+Hook clip (0.0-2.5 s): "A Person Closing a Laptop on a Desk", Pexels video 7431863
+  Page:  https://www.pexels.com/video/a-person-closing-a-laptop-on-a-desk-7431863/
+  File:  https://videos.pexels.com/video-files/7431863/7431863-uhd_4096_2160_30fps.mp4
+  License: Pexels License (free to use, no attribution required). Cropped to 9:16 and sped up 1.44x.
+
+Screen footage: real claude.ai screen capture (take B, 2 Dec 2026), fictional demo meeting with invented names.
+Voice: Chatterbox-Turbo (MIT), voice A. Music: ACE-Step 1.5 turbo (MIT), original. SFX: Stable Audio 3 Small-SFX (Stability AI Community License).
