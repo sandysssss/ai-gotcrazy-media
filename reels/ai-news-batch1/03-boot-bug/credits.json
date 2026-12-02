@@ -1,0 +1,14 @@
+{
+ "reel": "03-boot-bug",
+ "screen_captures": [
+  {
+   "source": "The Hacker News",
+   "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html?m=1",
+   "what": "Screen capture of the public page (clean Edge profile, DSF 2, no sign-in), scrolled/zoomed with highlight boxes over the real text; third-party ads removed"
+  }
+ ],
+ "voice": "Chatterbox-Turbo (MIT), voice A (A3 standard)",
+ "music": "Original instrumental, ACE-Step 1.5 (MIT), generated locally",
+ "sfx": "Stable Audio 3 Small-SFX (Stability AI Community Licence) from project sfxlib",
+ "footage": "None (screens only); no press photos used"
+}

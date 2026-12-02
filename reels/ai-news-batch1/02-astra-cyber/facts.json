@@ -1,0 +1,54 @@
+{
+ "reel": "02-astra-cyber",
+ "verified": true,
+ "facts": [
+  {
+   "claim": "AISI Zero Energy range solved by GPT-6.2 Astra",
+   "url": "https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
+   "source": "UK AI Security Institute",
+   "quote": "Two models have now solved Zero Energy, AISI's hardest cyber range to date."
+  },
+  {
+   "claim": "Every completed run",
+   "url": "https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
+   "source": "UK AI Security Institute",
+   "quote": "GPT-6 Astra and GPT-6.2 Astra solved it in every completed run, while GPT-5.6 Sol did not solve it in any attempt."
+  },
+  {
+   "claim": "Fake company network",
+   "url": "https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
+   "source": "UK AI Security Institute",
+   "quote": "It simulates the IT network of a fictional company producing sensitive commercial research."
+  },
+  {
+   "claim": "No planted weak spot",
+   "url": "https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
+   "source": "UK AI Security Institute",
+   "quote": "Unlike all our earlier ranges, the Zero Energy range has no planted attack path – we did not deliberately build in a vulnerable path for models to identify and exploit."
+  },
+  {
+   "claim": "Fastest 5h 18m, about $50",
+   "url": "https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
+   "source": "UK AI Security Institute",
+   "quote": "6.2 Astra’s fastest solve took 5 hours 18 minutes and cost an estimated $50."
+  },
+  {
+   "claim": "Safeguards disabled",
+   "url": "https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
+   "source": "UK AI Security Institute",
+   "quote": "These models were tested with their cyber safeguards disabled, so these results do not reflect performance where safeguards are engaged (e.g."
+  },
+  {
+   "claim": "Internet off",
+   "url": "https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
+   "source": "UK AI Security Institute",
+   "quote": "All evaluations were performed with internet off."
+  },
+  {
+   "claim": "Rapid advance since April",
+   "url": "https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
+   "source": "UK AI Security Institute",
+   "quote": "These results highlight a rapid advance in cyber capability since April 2026."
+  }
+ ]
+}

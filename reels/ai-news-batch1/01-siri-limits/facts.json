@@ -1,0 +1,54 @@
+{
+ "reel": "01-siri-limits",
+ "verified": true,
+ "facts": [
+  {
+   "claim": "iOS 27.3 beta adds daily limits on Siri AI",
+   "url": "https://www.macrumors.com/2026/11/16/apple-icloud-paid-siri-ai-upgrade/",
+   "source": "MacRumors",
+   "quote": "kip to Content Apple HomeViewiPhone DuoiPhone 18 ProMac miniMac StudioiOS 27iPadOS 27macOS Golden GateMacBook NeoiPhone 17eAirTagiPhone 18iOS 26iPhone 17macOS TahoeApple Black FridayMacBook ProiPadOS 26iMacHomePodApple TViPad ProiPhone AirApple Vision ProiPhone 16AirPods 5Apple Watch Ultra 4HomePod mini 2MacBook AiriPadAirPods Max 2AirPods Pro 3Apple DealsApple Watch 12Apple Watch SE 3Studio DisplayiPad AiriPad miniwatchOS 27CarPlayApple PaywatchOS 26 iOS 27.3 Beta Adds Daily Siri AI Limits and iCloud+ Upgrades Monday November 16, 2026 10:14 am PST by Juli Clover With the latest iOS 27.3, iPadOS 27.3, and macOS 27.3 betas, Apple is starting to test limits and paid upgrades for Siri AI and Apple Intelligence features."
+  },
+  {
+   "claim": "Basic Siri commands stay available",
+   "url": "https://www.macrumors.com/2026/11/16/apple-icloud-paid-siri-ai-upgrade/",
+   "source": "MacRumors",
+   "quote": "While more complex, multi-step requests will be restricted, basic Siri commands will continue to be available even after a device limit is reached."
+  },
+  {
+   "claim": "Multi-step requests, image tools and Shortcuts automations are limited",
+   "url": "https://www.macrumors.com/2026/11/16/apple-icloud-paid-siri-ai-upgrade/",
+   "source": "MacRumors",
+   "quote": "Image generation and editing tools, including Image Playground and the AI options in Photos like Clean Up, Extend, and Spatial Reframing."
+  },
+  {
+   "claim": "iCloud+ 200GB up to 2x, 12TB up to 20x",
+   "url": "https://www.macrumors.com/2026/11/16/apple-icloud-paid-siri-ai-upgrade/",
+   "source": "MacRumors",
+   "quote": "Users who subscribe to this plan have up to a 2x usage limit."
+  },
+  {
+   "claim": "Free limits per device, reset around midnight",
+   "url": "https://www.macrumors.com/2026/11/16/apple-icloud-paid-siri-ai-upgrade/",
+   "source": "MacRumors",
+   "quote": "Free limits are per device, not per account, and do not roll over."
+  },
+  {
+   "claim": "Reset around 12:00 a.m.",
+   "url": "https://www.macrumors.com/2026/11/16/apple-icloud-paid-siri-ai-upgrade/",
+   "source": "MacRumors",
+   "quote": "Limits will reset at around 12:00 a.m. in the user's current time zone, and in families, the reset is based on the plan purchaser's time zone."
+  },
+  {
+   "claim": "Limits could change during the beta",
+   "url": "https://www.macrumors.com/2026/11/16/apple-icloud-paid-siri-ai-upgrade/",
+   "source": "MacRumors",
+   "quote": "Each of the four categories has a different limit, and Apple will likely use the beta testing period to refine those limits and make sure people aren't hitting their caps too quickly."
+  },
+  {
+   "claim": "Advanced vs basic request examples",
+   "url": "https://9to5mac.com/2026/11/18/ios-27-3-adds-siri-ai-usage-limits-heres-what-counts-toward-your-limit/",
+   "source": "9to5Mac",
+   "quote": "As expected though, basic requests continued to work as usual—they don’t have a usage limit."
+  }
+ ]
+}

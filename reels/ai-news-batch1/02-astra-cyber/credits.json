@@ -1,0 +1,14 @@
+{
+ "reel": "02-astra-cyber",
+ "screen_captures": [
+  {
+   "source": "UK AI Security Institute",
+   "url": "https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
+   "what": "Screen capture of the public page (clean Edge profile, DSF 2, no sign-in), scrolled/zoomed with highlight boxes over the real text; third-party ads removed"
+  }
+ ],
+ "voice": "Chatterbox-Turbo (MIT), voice A (A3 standard)",
+ "music": "Original instrumental, ACE-Step 1.5 (MIT), generated locally",
+ "sfx": "Stable Audio 3 Small-SFX (Stability AI Community Licence) from project sfxlib",
+ "footage": "None (screens only); no press photos used"
+}
