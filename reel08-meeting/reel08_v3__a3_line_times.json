@@ -1,0 +1,42 @@
+[
+ {
+  "line": "Your meeting ended. Your work didn't.",
+  "start": 0.185,
+  "end": 2.072
+ },
+ {
+  "line": "Paste this one Claude prompt after any meeting.",
+  "start": 2.668,
+  "end": 4.928
+ },
+ {
+  "line": "Save it. You'll want it.",
+  "start": 6.143,
+  "end": 7.457
+ },
+ {
+  "line": "No owner said? It writes ASK instead of guessing.",
+  "start": 14.167,
+  "end": 16.903
+ },
+ {
+  "line": "It even caught dates that make no sense.",
+  "start": 18.633,
+  "end": 20.553
+ },
+ {
+  "line": "Plus every follow-up email, ready to send, in fifty-four seconds.",
+  "start": 22.628,
+  "end": 26.491
+ },
+ {
+  "line": "And it tells you what will slip.",
+  "start": 27.123,
+  "end": 28.668
+ },
+ {
+  "line": "Save this for your next meeting. Comment MEETING and I'll send it to you.",
+  "start": 30.026,
+  "end": 33.314
+ }
+]

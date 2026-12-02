@@ -1,0 +1,77 @@
+Claude responded: I've checked every name, number and date against the transcript.
+Drafting follow-up emails to each owner
+
+Drafting follow-up emails to each owner
+
+I’ve checked every name, number and date against the transcript. Two of my dates are worked out, not stated, and are marked “derived”: Friday = 12 Dec, and poster files due 6 Jan. Days given with no month are left with no month.
+
+1) Decisions
+The spring menu launches on 20 January. Agreed last week and confirmed today.
+The photoshoot is on the 8th. The other option was the 15th.
+The launch offer (2-for-1 or 15% off) will be decided by Friday. Maya will talk to Daniel.
+Priya sends the dish list to Omar, and Omar drafts the social captions.
+2) Action table
+Task	Owner	Deadline	First step
+Book photographer for the 8th	Omar	Today, Tue 9 Dec	Contact photographer and book the 8th
+Send dish list to Omar	Priya	Today, after lunch	Email the list to Omar
+Get final prices from finance (Daniel) to Priya	ASK	The 10th, “at the latest” (month not said)	Assign someone to chase Daniel
+Update app menu screen with final prices	Priya	ASK	Receive final prices
+Decide launch offer: 2-for-1 or 15% off	Maya	Friday (12 Dec, derived)	Talk to Daniel
+Draft social captions	Omar	The 14th, “would be ideal” (month not said)	Get dish list from Priya
+Final social posts	Lena	ASK	Brief Lena when she’s back (she’s out this week)
+Design window posters	ASK	Files to print shop 2 weeks before launch = 6 Jan (derived)	Name a designer
+3) Open questions
+Which month is the shoot on the 8th? 8 Dec had already passed at the meeting, so it’s probably 8 Jan. → Omar
+The shoot is after the poster deadline. Poster files are due 6 Jan and the shoot is probably 8 Jan, so the posters can’t use the new photos. → Maya
+Is Priya’s “prices by the 10th” 10 Dec (tomorrow) or 10 Jan? What date does she need to submit to the app store, given the review takes about 5 days? → Priya
+Who chases Daniel for the prices? → Maya
+The offer may come after the prices. The offer is decided Friday 12 Dec. If prices are due 10 Dec, the offer could change them after they’re sent. → Maya / Daniel
+Who designs the window posters? → Maya
+Captions: is the 14th in Dec or Jan? Who signs off while Lena is out, and when do the posts go live? → Maya / Lena
+4) Emails
+
+To Omar. Subject: Spring menu – your actions
+
+Hi Omar,
+Your actions from today’s spring menu meeting:
+
+Book the photographer for the 8th – today. Please confirm that’s 8 January.
+Draft the social captions, ideally by the 14th, once Priya sends the dish list.
+Let me know when the booking is confirmed.
+Thanks
+
+To Priya. Subject: Spring menu – your actions
+
+Hi Priya,
+Your actions from today’s spring menu meeting:
+
+Send the dish list to Omar this afternoon.
+Update the app menu screen once final prices arrive.
+Please confirm: is “prices by the 10th” 10 December or 10 January? And what’s your app store submission date, given the ~5-day review?
+Thanks
+
+To Maya. Subject: Spring menu – launch offer decision
+
+Hi Maya,
+Your action from today’s spring menu meeting: decide the launch offer, 2-for-1 or 15% off, by Friday 12 Dec, after talking to Daniel.
+Note: Priya needs final prices by the 10th, so the offer decision may affect them.
+Thanks
+
+To Lena (send when she’s back). Subject: Spring menu – social posts
+
+Hi Lena,
+From the 9 Dec spring menu meeting: social posts for the 20 Jan launch are yours. Omar is drafting first-pass captions (target: the 14th) from Priya’s dish list. No deadline was set for the final posts. Please confirm when you can have them ready.
+Thanks
+
+5) Risk
+
+Final prices to Priya. No one owns it (“someone should chase Daniel”). It has the earliest deadline, possibly tomorrow. The app needs about 5 days in review, so there’s no slack. Daniel is also part of the open offer decision due Friday, which could change the prices after they’re sent. If this slips, the app menu isn’t ready for 20 Jan.
+
+
+Create a spreadsheet
+
+
+
+
+
+just now
