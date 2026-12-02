@@ -1,0 +1,28 @@
+You are my study coach. Turn the notes I uploaded into ONE interactive quiz app, built as a single artifact (plain HTML + CSS + JavaScript in one file, no external libraries, no login, no saving to servers).
+
+STEP 1 - Read my notes
+- Use ONLY facts from my notes. If something is unclear or cut off, skip it. Never invent facts.
+- Before the app, list in 3-5 bullets the main topics you found, so I can check you read them right.
+
+STEP 2 - Write the questions
+- 10 questions total: 6 easy recall, 3 "understand why", 1 trick question on the most common exam mistake for this topic.
+- Mostly multiple choice (4 options), plus 2 true/false.
+- Wrong options must be believable, not silly. Shuffle where the right answer sits.
+- Each question gets a 1-line explanation that quotes or points to my notes.
+
+STEP 3 - Build the app
+- Start screen: topic title, number of questions, a big "Start" button.
+- One question at a time with a progress bar ("Question 3 of 10") and a live score.
+- On click: right answer turns green, wrong turns red, then show the explanation and a "Next" button.
+- Optional 30-second timer per question with an on/off switch.
+- End screen: score as % plus a message (under 50% "Review your notes", 50-80% "Almost there", over 80% "Exam ready").
+- List of every question I missed with the correct answer and explanation.
+- Buttons: "Retry missed only" and "Restart all (new order)".
+
+STEP 4 - Design
+- Mobile first: big tap targets, 18px+ text, high contrast, works in dark mode.
+- Clean card layout, no clutter.
+
+STEP 5 - After the app
+- Give me 3 short memory tips for the hardest facts in my notes.
+- Ask if I want a harder round.

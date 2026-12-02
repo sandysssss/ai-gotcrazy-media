@@ -1,0 +1,34 @@
+Claude responded: Main topics I found in your notes:
+Created a file, edited a file, and 3 more steps
+
+Created a file, edited a file, and 3 more steps
+
+Photosynthesis Quiz
+Artifact
+·Only you
+
+
+Main topics I found in your notes:
+
+Where photosynthesis happens (chloroplasts, mesophyll cells) and the pigments (chlorophyll a and b absorb red and blue light and reflect green)
+The equation, and the fact that the O₂ comes from water, not CO₂
+The two stages: the light-dependent reactions in the thylakoids (photolysis makes O₂, ATP and NADPH) and the Calvin cycle in the stroma (RuBisCO fixes CO₂ into glucose)
+Limiting factors: light, CO₂ and temperature (enzymes denature above about 40°C)
+Stomata and guard cells, and why the Calvin cycle stops in the dark
+
+The quiz app is published above. It has 10 questions: 6 recall, 3 “why” and 1 trick question about where the O₂ comes from. 8 are multiple choice and 2 are true/false. The answer options shuffle on every question, and the timer switch is on the start screen. Every fact comes only from your notes. I didn’t search online because you asked for notes only.
+
+3 memory tips:
+
+“Water gives the air.” The O₂ comes from splitting H₂O (photolysis), never from CO₂.
+“T before S, light before dark.” Thylakoid is where the light reactions happen. Stroma is where the sugar is made in the Calvin cycle. The Calvin cycle stops in the dark because its fuel runs out (ATP and NADPH), not because it needs light itself.
+“Green is rejected.” Chlorophyll absorbs red and blue light and reflects green, so leaves look green.
+
+Do you want a harder round, with more “why” questions and questions about reading limiting-factor scenarios?
+
+
+
+
+
+
+just now

@@ -1,0 +1,8 @@
+Biology – Photosynthesis (class notes)
+- Happens in chloroplasts, mainly in leaf mesophyll cells. Pigment: chlorophyll a and b (absorb red + blue light, reflect green).
+- Equation: 6CO2 + 6H2O + light -> C6H12O6 + 6O2
+- Two stages: 1) Light-dependent reactions in the thylakoid membranes: water is split (photolysis), O2 released, ATP + NADPH made. 2) Calvin cycle in the stroma: uses ATP + NADPH to fix CO2 into glucose. Enzyme: RuBisCO.
+- The O2 released comes from WATER, not from CO2 (common exam mistake).
+- Limiting factors: light intensity, CO2 concentration, temperature (enzymes denature above ~40°C).
+- Stomata (controlled by guard cells) let CO2 in and O2/water vapour out.
+- Calvin cycle does not need light directly but stops in the dark because ATP/NADPH run out.

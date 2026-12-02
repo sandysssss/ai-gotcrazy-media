@@ -1,0 +1,359 @@
+{
+ "console": [],
+ "start": {
+  "title": "Photosynthesis",
+  "info": "10 questions · from your class notes",
+  "startBtn": true
+ },
+ "mobile": {
+  "sw": 430,
+  "iw": 430,
+  "bodyFont": "18px"
+ },
+ "steps": [
+  {
+   "i": 0,
+   "act": "right",
+   "id": 7,
+   "type": "mc",
+   "ans": "Chlorophyll reflects green light",
+   "prog": "Question 1 of 10",
+   "score": "Score: 1",
+   "timer": "29s",
+   "timerVisible": true,
+   "opts": [
+    "Green light is used to split water",
+    "Chlorophyll reflects green light",
+    "Chloroplasts are made of green protein",
+    "Chlorophyll absorbs green light"
+   ],
+   "right": [
+    [
+     "✓ Correct\nChlorophyll reflects green light",
+     "rgb(227, 244, 232)"
+    ]
+   ],
+   "wrong": [],
+   "explain": "Correct!\nNotes: chlorophyll absorbs red + blue light and reflects green — the reflected light is what you see.",
+   "next": "Next"
+  },
+  {
+   "i": 1,
+   "act": "wrong",
+   "id": 3,
+   "type": "mc",
+   "ans": "Thylakoid membranes",
+   "prog": "Question 2 of 10",
+   "score": "Score: 1",
+   "timer": "30s",
+   "timerVisible": true,
+   "opts": [
+    "Guard cells",
+    "Stroma",
+    "Thylakoid membranes",
+    "Cytoplasm"
+   ],
+   "right": [
+    [
+     "✓ Correct\nThylakoid membranes",
+     "rgb(227, 244, 232)"
+    ]
+   ],
+   "wrong": [
+    [
+     "✗ Your answer\nGuard cells",
+     "rgb(251, 229, 227)"
+    ]
+   ],
+   "explain": "Not quite.\nNotes: “Light-dependent reactions in the thylakoid membranes.” The stroma is where the Calvin cycle happens.",
+   "next": "Next"
+  },
+  {
+   "i": 2,
+   "act": "wrong",
+   "id": 5,
+   "type": "mc",
+   "ans": "ATP and NADPH, with O₂ released",
+   "prog": "Question 3 of 10",
+   "score": "Score: 1",
+   "timer": "30s",
+   "timerVisible": true,
+   "opts": [
+    "CO₂ and water",
+    "ATP and NADPH, with O₂ released",
+    "Glucose and ATP",
+    "Glucose and O₂"
+   ],
+   "right": [
+    [
+     "✓ Correct\nATP and NADPH, with O₂ released",
+     "rgb(227, 244, 232)"
+    ]
+   ],
+   "wrong": [
+    [
+     "✗ Your answer\nCO₂ and water",
+     "rgb(251, 229, 227)"
+    ]
+   ],
+   "explain": "Not quite.\nNotes: water is split (photolysis), O₂ released, ATP + NADPH made. Glucose is made later, in the Calvin cycle.",
+   "next": "Next"
+  },
+  {
+   "i": 3,
+   "act": "timeout",
+   "id": 9,
+   "type": "tf",
+   "ans": "False",
+   "prog": "Question 4 of 10",
+   "score": "Score: 1",
+   "timer": "30s",
+   "timerVisible": true,
+   "opts": [
+    "True",
+    "False"
+   ],
+   "right": [
+    [
+     "✓ Correct\nFalse",
+     "rgb(227, 244, 232)"
+    ]
+   ],
+   "wrong": [],
+   "explain": "Time’s up.\nNotes: temperature is a limiting factor, but “enzymes denature above ~40°C,” so the rate falls.",
+   "next": "Next"
+  },
+  {
+   "i": 4,
+   "act": "wrong",
+   "id": 10,
+   "type": "mc",
+   "ans": "Water (H₂O)",
+   "prog": "Question 5 of 10",
+   "score": "Score: 1",
+   "timer": "30s",
+   "timerVisible": true,
+   "opts": [
+    "Carbon dioxide (CO₂)",
+    "Half from CO₂, half from water",
+    "Glucose",
+    "Water (H₂O)"
+   ],
+   "right": [
+    [
+     "✓ Correct\nWater (H₂O)",
+     "rgb(227, 244, 232)"
+    ]
+   ],
+   "wrong": [
+    [
+     "✗ Your answer\nCarbon dioxide (CO₂)",
+     "rgb(251, 229, 227)"
+    ]
+   ],
+   "explain": "Not quite.\nNotes: “The O₂ released comes from WATER, not from CO₂” — it is released when water is split (photolysis).",
+   "next": "Next"
+  },
+  {
+   "i": 5,
+   "act": "right",
+   "id": 2,
+   "type": "mc",
+   "ans": "Red and blue",
+   "prog": "Question 6 of 10",
+   "score": "Score: 2",
+   "timer": "30s",
+   "timerVisible": true,
+   "opts": [
+    "Green and yellow",
+    "Red and blue",
+    "Blue and green",
+    "Red and green"
+   ],
+   "right": [
+    [
+     "✓ Correct\nRed and blue",
+     "rgb(227, 244, 232)"
+    ]
+   ],
+   "wrong": [],
+   "explain": "Correct!\nNotes: chlorophyll a and b “absorb red + blue light, reflect green.”",
+   "next": "Next"
+  },
+  {
+   "i": 6,
+   "act": "right",
+   "id": 4,
+   "type": "mc",
+   "ans": "RuBisCO",
+   "prog": "Question 7 of 10",
+   "score": "Score: 3",
+   "timer": "30s",
+   "timerVisible": true,
+   "opts": [
+    "ATP synthase",
+    "RuBisCO",
+    "Catalase",
+    "Amylase"
+   ],
+   "right": [
+    [
+     "✓ Correct\nRuBisCO",
+     "rgb(227, 244, 232)"
+    ]
+   ],
+   "wrong": [],
+   "explain": "Correct!\nNotes: Calvin cycle in the stroma fixes CO₂ into glucose. “Enzyme: RuBisCO.”",
+   "next": "Next"
+  },
+  {
+   "i": 7,
+   "act": "right",
+   "id": 6,
+   "type": "tf",
+   "ans": "True",
+   "prog": "Question 8 of 10",
+   "score": "Score: 4",
+   "timer": "30s",
+   "timerVisible": true,
+   "opts": [
+    "True",
+    "False"
+   ],
+   "right": [
+    [
+     "✓ Correct\nTrue",
+     "rgb(227, 244, 232)"
+    ]
+   ],
+   "wrong": [],
+   "explain": "Correct!\nNotes: “Stomata (controlled by guard cells) let CO₂ in and O₂/water vapour out.”",
+   "next": "Next"
+  },
+  {
+   "i": 8,
+   "act": "right",
+   "id": 8,
+   "type": "mc",
+   "ans": "ATP and NADPH from the light reactions run out",
+   "prog": "Question 9 of 10",
+   "score": "Score: 5",
+   "timer": "30s",
+   "timerVisible": true,
+   "opts": [
+    "RuBisCO only works in light",
+    "ATP and NADPH from the light reactions run out",
+    "Stomata close, so no glucose is made",
+    "Chlorophyll breaks down in the dark"
+   ],
+   "right": [
+    [
+     "✓ Correct\nATP and NADPH from the light reactions run out",
+     "rgb(227, 244, 232)"
+    ]
+   ],
+   "wrong": [],
+   "explain": "Correct!\nNotes: “Calvin cycle does not need light directly but stops in the dark because ATP/NADPH run out.”",
+   "next": "Next"
+  },
+  {
+   "i": 9,
+   "act": "right",
+   "id": 1,
+   "type": "mc",
+   "ans": "Chloroplasts",
+   "prog": "Question 10 of 10",
+   "score": "Score: 6",
+   "timer": "30s",
+   "timerVisible": true,
+   "opts": [
+    "Nucleus",
+    "Mitochondria",
+    "Chloroplasts",
+    "Ribosomes"
+   ],
+   "right": [
+    [
+     "✓ Correct\nChloroplasts",
+     "rgb(227, 244, 232)"
+    ]
+   ],
+   "wrong": [],
+   "explain": "Correct!\nNotes: “Happens in chloroplasts, mainly in leaf mesophyll cells.”",
+   "next": "See results"
+  }
+ ],
+ "order1": [
+  7,
+  3,
+  5,
+  9,
+  10,
+  2,
+  4,
+  6,
+  8,
+  1
+ ],
+ "positions": [
+  1,
+  2,
+  1,
+  1,
+  3,
+  1,
+  1,
+  0,
+  1,
+  2
+ ],
+ "end": {
+  "pct": "60%",
+  "raw": "6 of 10 correct",
+  "verdict": "Almost there",
+  "missed": "Where do the light-dependent reactions take place?\n\nYour answer: Guard cells\n\nCorrect: Thylakoid membranes\n\nNotes: “Light-dependent reactions in the thylakoid membranes.” The stroma is where the Calvin cycle happens.\n\nWhat do the light-dependent reactions produce?\n\nYour answer: CO₂ and water\n\nCorrect: ATP and NADPH, with O₂ released\n\nNotes: water is split (photolysis), O₂ released, ATP + NADPH made. Glucose is made later, in the Calvin cycle.\n\nRaising the temperature above about 40°C keeps increasing the rate of photosynthesis.\n\nYour answer: no answer (time ran out)\n\nCorrect: False\n\nNotes: temperature is a limiting factor, but “enzymes denature above ~40°C,” so the rate falls.\n\nIn 6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂, where does the released O₂ come from?\n\nYour answer: Carbon dioxide (CO₂)\n\nCorrect: Water (H₂O)\n\nNotes: “The O₂ released comes from WATER, not from CO₂” — it is released when water is split (photolysis)."
+ },
+ "retry": {
+  "n": 4,
+  "ids": [
+   5,
+   9,
+   3,
+   10
+  ],
+  "prog": "Question 1 of 4"
+ },
+ "end2": {
+  "pct": "100%",
+  "verdict": "Exam ready",
+  "retryHidden": true
+ },
+ "order2": [
+  7,
+  10,
+  2,
+  5,
+  6,
+  3,
+  1,
+  4,
+  9,
+  8
+ ],
+ "restart_prog": "Question 1 of 10",
+ "dark_emul_bg": [
+  "dark",
+  "rgb(15, 18, 22)"
+ ],
+ "dark_attr": {
+  "bg": "rgb(15, 18, 22)",
+  "text": "rgb(241, 244, 247)",
+  "card": "rgb(26, 31, 38)"
+ },
+ "mobile2": {
+  "sw": 430,
+  "iw": 430,
+  "optFont": "18px",
+  "optH": 86
+ }
+}

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photosynthesis Quiz</title>
+<style>
+  :root {
+    --bg: #f4f6f8; --card: #ffffff; --text: #111418; --muted: #4a5560;
+    --border: #d5dbe1; --accent: #1f6feb; --accent-text: #ffffff;
+    --good: #137333; --good-bg: #e3f4e8; --bad: #b3261e; --bad-bg: #fbe5e3;
+    --track: #e2e7ec;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme=light]) {
+      --bg: #0f1216; --card: #1a1f26; --text: #f1f4f7; --muted: #b5c0cb;
+      --border: #333c47; --accent: #5b9cff; --accent-text: #0b0e12;
+      --good: #7ee2a0; --good-bg: #143322; --bad: #ff9c92; --bad-bg: #3a1714;
+      --track: #2a323c;
+    }
+  }
+  :root[data-theme=dark] {
+    --bg: #0f1216; --card: #1a1f26; --text: #f1f4f7; --muted: #b5c0cb;
+    --border: #333c47; --accent: #5b9cff; --accent-text: #0b0e12;
+    --good: #7ee2a0; --good-bg: #143322; --bad: #ff9c92; --bad-bg: #3a1714;
+    --track: #2a323c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 18px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh; display: flex; justify-content: center; padding: 16px;
+  }
+  main { width: 100%; max-width: 640px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 24px 20px; margin-bottom: 16px;
+  }
+  h1 { font-size: 28px; margin: 0 0 8px; line-height: 1.2; }
+  h2 { font-size: 22px; margin: 0 0 16px; line-height: 1.35; }
+  p { margin: 0 0 12px; }
+  .muted { color: var(--muted); }
+  button {
+    font: inherit; font-size: 18px; cursor: pointer; border-radius: 12px;
+    min-height: 56px; width: 100%; padding: 14px 16px;
+  }
+  .primary {
+    background: var(--accent); color: var(--accent-text); border: none; font-weight: 700;
+  }
+  .primary:focus-visible, .opt:focus-visible, .secondary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .secondary {
+    background: transparent; color: var(--text); border: 2px solid var(--border); font-weight: 600;
+  }
+  .big { min-height: 64px; font-size: 20px; }
+  .stack > * + * { margin-top: 12px; }
+  .opt {
+    display: block; text-align: left; background: var(--card); color: var(--text);
+    border: 2px solid var(--border);
+  }
+  .opt:hover:not(:disabled) { border-color: var(--accent); }
+  .opt:disabled { cursor: default; }
+  .opt.right { background: var(--good-bg); border-color: var(--good); color: var(--text); }
+  .opt.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--text); }
+  .opt .tag { font-weight: 700; float: right; margin-left: 8px; }
+  .opt.right .tag { color: var(--good); }
+  .opt.wrong .tag { color: var(--bad); }
+  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; font-weight: 600; }
+  .track { height: 10px; background: var(--track); border-radius: 99px; overflow: hidden; margin-bottom: 16px; }
+  .fill { height: 100%; background: var(--accent); width: 0; transition: width .25s; }
+  .kind { display: inline-block; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 8px; }
+  .explain { margin-top: 16px; padding: 14px 16px; border-radius: 12px; border-left: 5px solid var(--accent); background: var(--bg); }
+  .explain strong { display: block; margin-bottom: 4px; }
+  .timer { font-variant-numeric: tabular-nums; }
+  .timer.low { color: var(--bad); }
+  .switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; }
+  .switch input { width: 28px; height: 28px; accent-color: var(--accent); }
+  .score { font-size: 56px; font-weight: 800; line-height: 1; margin: 8px 0; }
+  .missed { border-top: 1px solid var(--border); padding-top: 14px; margin-top: 14px; }
+  .missed p { margin-bottom: 6px; }
+  .ok { color: var(--good); font-weight: 700; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <!-- START -->
+  <section id="start" class="card stack">
+    <span class="kind">Biology</span>
+    <h1>Photosynthesis</h1>
+    <p class="muted" id="startInfo">10 questions · from your class notes</p>
+    <label class="switch">
+      <span>30-second timer per question</span>
+      <input type="checkbox" id="timerToggle">
+    </label>
+    <button class="primary big" id="startBtn">Start</button>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="card hidden">
+    <div class="topbar">
+      <span id="progressText">Question 1 of 10</span>
+      <span id="timer" class="timer hidden">30s</span>
+      <span id="liveScore">Score: 0</span>
+    </div>
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <span class="kind" id="kind"></span>
+    <h2 id="qText"></h2>
+    <div id="options" class="stack"></div>
+    <div id="explain" class="explain hidden" aria-live="polite"></div>
+    <button class="primary big hidden" id="nextBtn" style="margin-top:16px">Next</button>
+  </section>
+
+  <!-- END -->
+  <section id="end" class="hidden">
+    <div class="card stack">
+      <span class="kind">Result</span>
+      <div class="score" id="pct">0%</div>
+      <p id="rawScore" class="muted"></p>
+      <h2 id="verdict" style="margin:0"></h2>
+      <button class="primary big" id="retryMissedBtn">Retry missed only</button>
+      <button class="secondary big" id="restartBtn">Restart all (new order)</button>
+    </div>
+    <div class="card" id="missedCard">
+      <h2>Questions you missed</h2>
+      <div id="missedList"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+// All facts come only from the user's class notes.
+const QUESTIONS = [
+  { id: 1, kind: "Recall", type: "mc",
+    q: "Where in the plant cell does photosynthesis happen?",
+    options: ["Chloroplasts", "Mitochondria", "Nucleus", "Ribosomes"], answer: "Chloroplasts",
+    why: "Notes: “Happens in chloroplasts, mainly in leaf mesophyll cells.”" },
+  { id: 2, kind: "Recall", type: "mc",
+    q: "Which colours of light do chlorophyll a and b mainly absorb?",
+    options: ["Red and blue", "Green and yellow", "Red and green", "Blue and green"], answer: "Red and blue",
+    why: "Notes: chlorophyll a and b “absorb red + blue light, reflect green.”" },
+  { id: 3, kind: "Recall", type: "mc",
+    q: "Where do the light-dependent reactions take place?",
+    options: ["Thylakoid membranes", "Stroma", "Cytoplasm", "Guard cells"], answer: "Thylakoid membranes",
+    why: "Notes: “Light-dependent reactions in the thylakoid membranes.” The stroma is where the Calvin cycle happens." },
+  { id: 4, kind: "Recall", type: "mc",
+    q: "Which enzyme is named in the Calvin cycle for fixing CO₂?",
+    options: ["RuBisCO", "ATP synthase", "Amylase", "Catalase"], answer: "RuBisCO",
+    why: "Notes: Calvin cycle in the stroma fixes CO₂ into glucose. “Enzyme: RuBisCO.”" },
+  { id: 5, kind: "Recall", type: "mc",
+    q: "What do the light-dependent reactions produce?",
+    options: ["ATP and NADPH, with O₂ released", "Glucose and O₂", "CO₂ and water", "Glucose and ATP"],
+    answer: "ATP and NADPH, with O₂ released",
+    why: "Notes: water is split (photolysis), O₂ released, ATP + NADPH made. Glucose is made later, in the Calvin cycle." },
+  { id: 6, kind: "Recall · True/False", type: "tf",
+    q: "Stomata are opened and closed by guard cells, and let CO₂ in and O₂/water vapour out.",
+    options: ["True", "False"], answer: "True",
+    why: "Notes: “Stomata (controlled by guard cells) let CO₂ in and O₂/water vapour out.”" },
+  { id: 7, kind: "Understand why", type: "mc",
+    q: "Why do most leaves look green?",
+    options: ["Chlorophyll reflects green light", "Chlorophyll absorbs green light", "Chloroplasts are made of green protein", "Green light is used to split water"],
+    answer: "Chlorophyll reflects green light",
+    why: "Notes: chlorophyll absorbs red + blue light and reflects green — the reflected light is what you see." },
+  { id: 8, kind: "Understand why", type: "mc",
+    q: "The Calvin cycle does not use light directly. So why does it stop in the dark?",
+    options: ["ATP and NADPH from the light reactions run out", "RuBisCO only works in light", "Stomata close, so no glucose is made", "Chlorophyll breaks down in the dark"],
+    answer: "ATP and NADPH from the light reactions run out",
+    why: "Notes: “Calvin cycle does not need light directly but stops in the dark because ATP/NADPH run out.”" },
+  { id: 9, kind: "Understand why · True/False", type: "tf",
+    q: "Raising the temperature above about 40°C keeps increasing the rate of photosynthesis.",
+    options: ["True", "False"], answer: "False",
+    why: "Notes: temperature is a limiting factor, but “enzymes denature above ~40°C,” so the rate falls." },
+  { id: 10, kind: "Trick · Common exam mistake", type: "mc",
+    q: "In 6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂, where does the released O₂ come from?",
+    options: ["Water (H₂O)", "Carbon dioxide (CO₂)", "Glucose", "Half from CO₂, half from water"],
+    answer: "Water (H₂O)",
+    why: "Notes: “The O₂ released comes from WATER, not from CO₂” — it is released when water is split (photolysis)." }
+];
+
+const $ = id => document.getElementById(id);
+let pool = [], idx = 0, score = 0, missed = [], answered = false, timerOn = false, tLeft = 30, tId = null;
+
+function shuffle(a) {
+  const b = a.slice();
+  for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; }
+  return b;
+}
+function show(id) { ["start", "quiz", "end"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0, 0); }
+
+function begin(list) {
+  pool = shuffle(list); idx = 0; score = 0; missed = [];
+  timerOn = $("timerToggle").checked;
+  show("quiz"); render();
+}
+
+function render() {
+  answered = false;
+  const q = pool[idx], n = pool.length;
+  $("progressText").textContent = `Question ${idx + 1} of ${n}`;
+  $("liveScore").textContent = `Score: ${score}`;
+  $("fill").style.width = `${(idx / n) * 100}%`;
+  $("kind").textContent = q.kind;
+  $("qText").textContent = q.q;
+  $("explain").classList.add("hidden");
+  $("nextBtn").classList.add("hidden");
+  const opts = q.type === "tf" ? q.options : shuffle(q.options);
+  const box = $("options"); box.innerHTML = "";
+  opts.forEach(o => {
+    const b = document.createElement("button");
+    b.className = "opt"; b.textContent = o; b.dataset.val = o;
+    b.onclick = () => choose(o);
+    box.appendChild(b);
+  });
+  startTimer();
+}
+
+function startTimer() {
+  clearInterval(tId);
+  const t = $("timer");
+  if (!timerOn) { t.classList.add("hidden"); return; }
+  tLeft = 30; t.classList.remove("hidden", "low"); t.textContent = "30s";
+  tId = setInterval(() => {
+    tLeft--; t.textContent = `${tLeft}s`;
+    if (tLeft <= 10) t.classList.add("low");
+    if (tLeft <= 0) { clearInterval(tId); choose(null); }
+  }, 1000);
+}
+
+function mark(btn, cls, label) {
+  btn.classList.add(cls);
+  const s = document.createElement("span"); s.className = "tag"; s.textContent = label;
+  btn.prepend(s);
+}
+
+function choose(val) {
+  if (answered) return;
+  answered = true; clearInterval(tId);
+  const q = pool[idx], correct = val === q.answer;
+  [...$("options").children].forEach(b => {
+    b.disabled = true;
+    if (b.dataset.val === q.answer) mark(b, "right", "✓ Correct");
+    else if (b.dataset.val === val) mark(b, "wrong", "✗ Your answer");
+  });
+  if (correct) score++; else missed.push({ q, given: val });
+  $("liveScore").textContent = `Score: ${score}`;
+  const head = correct ? "Correct!" : (val === null ? "Time’s up." : "Not quite.");
+  $("explain").innerHTML = `<strong>${head}</strong>`;
+  $("explain").append(document.createTextNode(q.why));
+  $("explain").classList.remove("hidden");
+  const nb = $("nextBtn");
+  nb.textContent = idx === pool.length - 1 ? "See results" : "Next";
+  nb.classList.remove("hidden"); nb.focus();
+}
+
+function next() {
+  idx++;
+  if (idx < pool.length) render(); else finish();
+}
+
+function finish() {
+  $("fill").style.width = "100%";
+  const n = pool.length, pct = Math.round((score / n) * 100);
+  $("pct").textContent = `${pct}%`;
+  $("rawScore").textContent = `${score} of ${n} correct`;
+  $("verdict").textContent = pct < 50 ? "Review your notes" : pct <= 80 ? "Almost there" : "Exam ready";
+  const list = $("missedList"); list.innerHTML = "";
+  if (!missed.length) {
+    list.innerHTML = `<p class="ok">You missed none. 🎉</p>`;
+  } else {
+    missed.forEach(m => {
+      const d = document.createElement("div"); d.className = "missed";
+      const p1 = document.createElement("p"); p1.style.fontWeight = "700"; p1.textContent = m.q.q;
+      const p2 = document.createElement("p"); p2.className = "muted"; p2.textContent = `Your answer: ${m.given ?? "no answer (time ran out)"}`;
+      const p3 = document.createElement("p"); p3.innerHTML = `<span class="ok">Correct: </span>`; p3.append(document.createTextNode(m.q.answer));
+      const p4 = document.createElement("p"); p4.className = "muted"; p4.textContent = m.q.why;
+      d.append(p1, p2, p3, p4); list.appendChild(d);
+    });
+  }
+  list.firstElementChild && list.firstElementChild.classList.contains("missed") && (list.firstElementChild.style.borderTop = "none");
+  $("retryMissedBtn").classList.toggle("hidden", !missed.length);
+  show("end");
+}
+
+$("startBtn").onclick = () => begin(QUESTIONS);
+$("nextBtn").onclick = next;
+$("retryMissedBtn").onclick = () => begin(missed.map(m => m.q));
+$("restartBtn").onclick = () => begin(QUESTIONS);
+$("startInfo").textContent = `${QUESTIONS.length} questions · from your class notes`;
+</script>
+
+
+</body></html>
