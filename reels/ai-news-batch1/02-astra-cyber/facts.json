@@ -3,6 +3,12 @@
  "verified": true,
  "facts": [
   {
+   "claim": "Zero Energy is AISI's hardest cyber range (simulated network)",
+   "url": "https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
+   "source": "UK AI Security Institute",
+   "quote": "Two models have now solved Zero Energy, AISI's hardest cyber range to date."
+  },
+  {
    "claim": "AISI Zero Energy range solved by GPT-6.2 Astra",
    "url": "https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
    "source": "UK AI Security Institute",

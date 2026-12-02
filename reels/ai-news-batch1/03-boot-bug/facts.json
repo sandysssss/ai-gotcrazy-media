@@ -3,7 +3,19 @@
  "verified": true,
  "facts": [
   {
-   "claim": "18-year-old flaw, CVE-2026-97631",
+   "claim": "CVE-2026-97631; age stated as 18 years (Dec) vs 16 years (Oct) -> reel says \"over 15 years\"",
+   "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html?m=1",
+   "source": "The Hacker News",
+   "quote": "That earlier coverage called the bug 16 years old, dating it to the November 2010 code that carried it into the IPv6 path."
+  },
+  {
+   "claim": "18-year figure basis",
+   "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html?m=1",
+   "source": "The Hacker News",
+   "quote": "The two companies trace the broken-length calculation further back to April 2008, which is the basis for the 18-year figure."
+  },
+  {
+   "claim": "CVE id",
    "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html?m=1",
    "source": "The Hacker News",
    "quote": "The 18-year-old bug, tracked as CVE-2026-97631, allows an attacker who can reach a machine over the network while it boots to run code on it before the operating system loads."

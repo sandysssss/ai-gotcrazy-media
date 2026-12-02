@@ -1,7 +1,7 @@
-AI found a bug hiding for 18 years 🔖 Save this.
+AI found a bug hiding for over 15 years 🔖 Save this.
 
 CVE-2026-97631 in EDK II network-boot (PXE) code, rated 9.5/10, can bypass Secure Boot.
-Found by Google's Gemini-based pipeline (May) and an unreleased Claude model (September).
+Found by Google's Gemini-based pipeline (May) and an unreleased Claude model (September), per The Hacker News (1 Dec). Reports date the bug to 2008 or 2010.
 Run servers? Update firmware or turn off PXE where not needed.
 
 Source: https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html?m=1

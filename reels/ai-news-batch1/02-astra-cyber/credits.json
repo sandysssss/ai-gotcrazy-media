@@ -12,10 +12,10 @@
  "sfx": "Stable Audio 3 Small-SFX (Stability AI Community Licence) from project sfxlib",
  "footage": [
   {
-   "clip": "5377683",
-   "title": "Hackers Typing on Computers",
-   "author": "tima-miroshnichenko",
-   "url": "https://www.pexels.com/video/hackers-typing-on-computers-5377683/",
+   "clip": "38779095",
+   "title": "High-Tech Control Room with Multiple CCTV Monitors",
+   "author": "Kiwi",
+   "url": "https://www.pexels.com/video/high-tech-control-room-with-multiple-cctv-monitors-38779095/",
    "site": "Pexels",
    "licence": "Pexels License (free to use, no attribution required)"
   },
@@ -28,34 +28,42 @@
    "licence": "Pexels License (free to use, no attribution required)"
   },
   {
-   "clip": "5028622",
-   "title": "Database Storage of a Server",
-   "author": "ALL IZ",
-   "url": "https://www.pexels.com/video/database-storage-of-a-server-5028622/",
+   "clip": "38779107",
+   "title": "High-Tech Control Room Monitoring Operations",
+   "author": "Kiwi",
+   "url": "https://www.pexels.com/video/high-tech-control-room-monitoring-operations-38779107/",
    "site": "Pexels",
    "licence": "Pexels License (free to use, no attribution required)"
   },
   {
-   "clip": "px377880",
-   "title": "Servers, computers (data centre)",
-   "author": "cipnt",
-   "url": "https://pixabay.com/videos/servers-computers-it-busines-377880/",
-   "site": "Pixabay",
-   "licence": "Pixabay Content License (free to use, no attribution required)"
-  },
-  {
-   "clip": "1085656",
-   "title": "Blue Colored Cables",
-   "author": "Dima",
-   "url": "https://www.pexels.com/video/blue-colored-cables-1085656/",
+   "clip": "38496193",
+   "title": "Secure Data Storage with Metal Hard Drives",
+   "author": "Media Hopper",
+   "url": "https://www.pexels.com/video/secure-data-storage-with-metal-hard-drives-38496193/",
    "site": "Pexels",
    "licence": "Pexels License (free to use, no attribution required)"
   },
   {
-   "clip": "33315117",
-   "title": "Blurred Code on Computer Monitor Display",
-   "author": "jakubzerdzicki",
-   "url": "https://www.pexels.com/video/blurred-code-on-computer-monitor-display-33315117/",
+   "clip": "6804656",
+   "title": "Man Checking the Computer Cables",
+   "author": "cottonbro",
+   "url": "https://www.pexels.com/video/man-checking-the-computer-cables-6804656/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "8103052",
+   "title": "Man and Woman Looking at the Monitor",
+   "author": "ron-lach",
+   "url": "https://www.pexels.com/video/man-and-woman-looking-at-the-monitor-8103052/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "6803597",
+   "title": "A Man Typing on a Keyboard",
+   "author": "cottonbro",
+   "url": "https://www.pexels.com/video/a-man-typing-on-a-keyboard-6803597/",
    "site": "Pexels",
    "licence": "Pexels License (free to use, no attribution required)"
   },
@@ -68,50 +76,10 @@
    "licence": "Pexels License (free to use, no attribution required)"
   },
   {
-   "clip": "px14900",
-   "title": "Network switch data lights",
-   "author": "tbit",
-   "url": "https://pixabay.com/videos/network-internet-data-switch-14900/",
-   "site": "Pixabay",
-   "licence": "Pixabay Content License (free to use, no attribution required)"
-  },
-  {
-   "clip": "39918565",
-   "title": "Close-up of Router with LED Indicators",
-   "author": "ian-panelo",
-   "url": "https://www.pexels.com/video/close-up-of-router-with-led-indicators-39918565/",
-   "site": "Pexels",
-   "licence": "Pexels License (free to use, no attribution required)"
-  },
-  {
-   "clip": "5281595",
-   "title": "Typing in the Dark",
-   "author": "faizan",
-   "url": "https://www.pexels.com/video/typing-in-the-dark-5281595/",
-   "site": "Pexels",
-   "licence": "Pexels License (free to use, no attribution required)"
-  },
-  {
-   "clip": "34268861",
-   "title": "Colorful Code on Dark Background",
-   "author": "jakubzerdzicki",
-   "url": "https://www.pexels.com/video/colorful-code-on-dark-background-34268861/",
-   "site": "Pexels",
-   "licence": "Pexels License (free to use, no attribution required)"
-  },
-  {
-   "clip": "10241357",
-   "title": "Padlock Against Black Background",
-   "author": "max",
-   "url": "https://www.pexels.com/video/padlock-against-black-background-10241357/",
-   "site": "Pexels",
-   "licence": "Pexels License (free to use, no attribution required)"
-  },
-  {
-   "clip": "32829410",
-   "title": "Hacker in Dark Room with Multiple Monitors",
-   "author": "matiasluge",
-   "url": "https://www.pexels.com/video/hacker-in-dark-room-with-multiple-monitors-32829410/",
+   "clip": "6804109",
+   "title": "People Coding on Computer",
+   "author": "cottonbro",
+   "url": "https://www.pexels.com/video/people-coding-on-computer-6804109/",
    "site": "Pexels",
    "licence": "Pexels License (free to use, no attribution required)"
   }
