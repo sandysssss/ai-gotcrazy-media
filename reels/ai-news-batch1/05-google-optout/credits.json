@@ -1,5 +1,6 @@
 {
  "reel": "05-google-optout",
+ "app_screenshots": null,
  "screen_captures": [
   {
    "source": "TechCrunch",
@@ -57,10 +58,18 @@
    "licence": "Pexels License (free to use, no attribution required)"
   },
   {
-   "clip": "7807217",
-   "title": "Woman Having a Video Call through a Smartphone",
-   "author": "cottonbro",
-   "url": "https://www.pexels.com/video/woman-having-a-video-call-through-a-smartphone-7807217/",
+   "clip": "8829016",
+   "title": "Hands Typing on a Smartphone ",
+   "author": "gustavo-fring",
+   "url": "https://www.pexels.com/video/hands-typing-on-a-smartphone-8829016/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "5881538",
+   "title": "Teenage Girl Typing on Laptop ",
+   "author": "karola-g",
+   "url": "https://www.pexels.com/video/teenage-girl-typing-on-laptop-5881538/",
    "site": "Pexels",
    "licence": "Pexels License (free to use, no attribution required)"
   },
@@ -73,26 +82,10 @@
    "licence": "Pexels License (free to use, no attribution required)"
   },
   {
-   "clip": "4628073",
-   "title": "Video Of Man Using Laptop",
-   "author": "olia-danilevich",
-   "url": "https://www.pexels.com/video/video-of-man-using-laptop-4628073/",
-   "site": "Pexels",
-   "licence": "Pexels License (free to use, no attribution required)"
-  },
-  {
-   "clip": "6930959",
-   "title": "A Man Talking Using A Smartphone",
-   "author": "Mikhail-Nilov",
-   "url": "https://www.pexels.com/video/a-man-talking-using-a-smartphone-6930959/",
-   "site": "Pexels",
-   "licence": "Pexels License (free to use, no attribution required)"
-  },
-  {
-   "clip": "5974501",
-   "title": "A Guy Video Calling Someone by the Window",
-   "author": "ekaterina-bolovtsova",
-   "url": "https://www.pexels.com/video/a-guy-video-calling-someone-by-the-window-5974501/",
+   "clip": "8142388",
+   "title": "Woman Texting on her Phone",
+   "author": "karola-g",
+   "url": "https://www.pexels.com/video/woman-texting-on-her-phone-8142388/",
    "site": "Pexels",
    "licence": "Pexels License (free to use, no attribution required)"
   }

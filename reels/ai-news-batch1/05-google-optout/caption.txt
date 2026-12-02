@@ -1,8 +1,7 @@
-Your Google searches can train AI 🔖 Save this.
+Your Google searches can train AI. Did you know this setting existed? Yes/no 👇 🔖 Save this.
 
 Search Services History can save searches and media (like Lens photos) and can be used to train Google's AI.
 Fix: open Search Services History settings and uncheck the generative AI training boxes (and Save Media). Your history stays.
-Want a tutorial? Comment TUTORIAL.
 
 Source: https://techcrunch.com/2026/07/06/if-you-use-google-youre-training-its-ai-heres-how-to-opt-out/
 

@@ -1,5 +1,6 @@
 {
  "reel": "01-siri-limits",
+ "app_screenshots": null,
  "screen_captures": [
   {
    "source": "MacRumors",
@@ -81,26 +82,10 @@
    "licence": "Pexels License (free to use, no attribution required)"
   },
   {
-   "clip": "11267667",
-   "title": "Close up on Clock Hands Moving",
-   "author": "Anton",
-   "url": "https://www.pexels.com/video/close-up-on-clock-hands-moving-11267667/",
-   "site": "Pexels",
-   "licence": "Pexels License (free to use, no attribution required)"
-  },
-  {
    "clip": "7278622",
    "title": "People Using Their Smartphones",
    "author": "anastasia-shuraeva",
    "url": "https://www.pexels.com/video/people-using-their-smartphones-7278622/",
-   "site": "Pexels",
-   "licence": "Pexels License (free to use, no attribution required)"
-  },
-  {
-   "clip": "5321800",
-   "title": "Young Elegant Man Recording Voice Message",
-   "author": "theo-decker",
-   "url": "https://www.pexels.com/video/young-elegant-man-recording-voice-message-5321800/",
    "site": "Pexels",
    "licence": "Pexels License (free to use, no attribution required)"
   }

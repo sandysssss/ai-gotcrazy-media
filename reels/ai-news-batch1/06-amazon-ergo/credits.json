@@ -1,5 +1,6 @@
 {
  "reel": "06-amazon-ergo",
+ "app_screenshots": null,
  "screen_captures": [
   {
    "source": "TechCrunch",
@@ -12,10 +13,10 @@
  "sfx": "Stable Audio 3 Small-SFX (Stability AI Community Licence) from project sfxlib",
  "footage": [
   {
-   "clip": "38000679",
-   "title": "Modern Data Center with Sustainable Architecture",
-   "author": "jakubzerdzicki",
-   "url": "https://www.pexels.com/video/modern-data-center-with-sustainable-architecture-38000679/",
+   "clip": "5028622",
+   "title": "Database Storage of a Server",
+   "author": "ALL IZ",
+   "url": "https://www.pexels.com/video/database-storage-of-a-server-5028622/",
    "site": "Pexels",
    "licence": "Pexels License (free to use, no attribution required)"
   },
@@ -36,10 +37,10 @@
    "licence": "Pexels License (free to use, no attribution required)"
   },
   {
-   "clip": "7439143",
-   "title": "Person Chatting on Laptop",
-   "author": "cottonbro",
-   "url": "https://www.pexels.com/video/person-chatting-on-laptop-7439143/",
+   "clip": "4628073",
+   "title": "Video Of Man Using Laptop",
+   "author": "olia-danilevich",
+   "url": "https://www.pexels.com/video/video-of-man-using-laptop-4628073/",
    "site": "Pexels",
    "licence": "Pexels License (free to use, no attribution required)"
   },
@@ -52,6 +53,14 @@
    "licence": "Pexels License (free to use, no attribution required)"
   },
   {
+   "clip": "7439143",
+   "title": "Person Chatting on Laptop",
+   "author": "cottonbro",
+   "url": "https://www.pexels.com/video/person-chatting-on-laptop-7439143/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
    "clip": "7706637",
    "title": "People Working On Laptops",
    "author": "MART-PRODUCTION",
@@ -60,34 +69,18 @@
    "licence": "Pexels License (free to use, no attribution required)"
   },
   {
+   "clip": "38000679",
+   "title": "Modern Data Center with Sustainable Architecture",
+   "author": "jakubzerdzicki",
+   "url": "https://www.pexels.com/video/modern-data-center-with-sustainable-architecture-38000679/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
    "clip": "7583601",
    "title": "Man Talking using Laptop",
    "author": "Mikhail-Nilov",
    "url": "https://www.pexels.com/video/man-talking-using-laptop-7583601/",
-   "site": "Pexels",
-   "licence": "Pexels License (free to use, no attribution required)"
-  },
-  {
-   "clip": "5028622",
-   "title": "Database Storage of a Server",
-   "author": "ALL IZ",
-   "url": "https://www.pexels.com/video/database-storage-of-a-server-5028622/",
-   "site": "Pexels",
-   "licence": "Pexels License (free to use, no attribution required)"
-  },
-  {
-   "clip": "px377883",
-   "title": "Servers, computers (data centre)",
-   "author": "cipnt",
-   "url": "https://pixabay.com/videos/servers-computers-it-busines-377883/",
-   "site": "Pixabay",
-   "licence": "Pixabay Content License (free to use, no attribution required)"
-  },
-  {
-   "clip": "8141342",
-   "title": "Woman Using Laptop at Work",
-   "author": "a-darmel",
-   "url": "https://www.pexels.com/video/woman-using-laptop-at-work-8141342/",
    "site": "Pexels",
    "licence": "Pexels License (free to use, no attribution required)"
   },

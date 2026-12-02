@@ -1,5 +1,6 @@
 {
  "reel": "10-chatgpt-limits",
+ "app_screenshots": null,
  "screen_captures": [
   {
    "source": "OpenAI Help Center",
@@ -12,6 +13,46 @@
  "sfx": "Stable Audio 3 Small-SFX (Stability AI Community Licence) from project sfxlib",
  "footage": [
   {
+   "clip": "12896409",
+   "title": "Businesswoman Working on a Laptop in an Office",
+   "author": "mizunokozuki",
+   "url": "https://www.pexels.com/video/businesswoman-working-on-a-laptop-in-an-office-12896409/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "15940565",
+   "title": "A laptop computer on a desk with a plant and cactus",
+   "author": "enrique",
+   "url": "https://www.pexels.com/video/a-laptop-computer-on-a-desk-with-a-plant-and-cactus-15940565/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "10374892",
+   "title": "Close up on Man Hands Typing on Laptop",
+   "author": "rdne",
+   "url": "https://www.pexels.com/video/close-up-on-man-hands-typing-on-laptop-10374892/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "7680111",
+   "title": "A Person Using a Laptop",
+   "author": "MART-PRODUCTION",
+   "url": "https://www.pexels.com/video/a-person-using-a-laptop-7680111/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "6930959",
+   "title": "A Man Talking Using A Smartphone",
+   "author": "Mikhail-Nilov",
+   "url": "https://www.pexels.com/video/a-man-talking-using-a-smartphone-6930959/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
    "clip": "8682326",
    "title": "A Person Typing on a Laptop",
    "author": "ron-lach",
@@ -20,82 +61,26 @@
    "licence": "Pexels License (free to use, no attribution required)"
   },
   {
+   "clip": "5974501",
+   "title": "A Guy Video Calling Someone by the Window",
+   "author": "ekaterina-bolovtsova",
+   "url": "https://www.pexels.com/video/a-guy-video-calling-someone-by-the-window-5974501/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "13358555",
+   "title": "Hands Scrolling on Cellphone",
+   "author": "edwinlopez",
+   "url": "https://www.pexels.com/video/hands-scrolling-on-cellphone-13358555/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
    "clip": "7596773",
    "title": "Close-up Shot of a Person Using a Laptop",
    "author": "cottonbro",
    "url": "https://www.pexels.com/video/close-up-shot-of-a-person-using-a-laptop-7596773/",
-   "site": "Pexels",
-   "licence": "Pexels License (free to use, no attribution required)"
-  },
-  {
-   "clip": "7596777",
-   "title": "A Person Using a Laptop",
-   "author": "cottonbro",
-   "url": "https://www.pexels.com/video/a-person-using-a-laptop-7596777/",
-   "site": "Pexels",
-   "licence": "Pexels License (free to use, no attribution required)"
-  },
-  {
-   "clip": "8523655",
-   "title": "Close Up Video of a Person Using a Laptop",
-   "author": "olia-danilevich",
-   "url": "https://www.pexels.com/video/close-up-video-of-a-person-using-a-laptop-8523655/",
-   "site": "Pexels",
-   "licence": "Pexels License (free to use, no attribution required)"
-  },
-  {
-   "clip": "4928288",
-   "title": "A Man on the Phone Taking Notes",
-   "author": "tima-miroshnichenko",
-   "url": "https://www.pexels.com/video/a-man-on-the-phone-taking-notes-4928288/",
-   "site": "Pexels",
-   "licence": "Pexels License (free to use, no attribution required)"
-  },
-  {
-   "clip": "7493532",
-   "title": "A Stopwatch",
-   "author": "manazir-ali",
-   "url": "https://www.pexels.com/video/a-stopwatch-7493532/",
-   "site": "Pexels",
-   "licence": "Pexels License (free to use, no attribution required)"
-  },
-  {
-   "clip": "7707055",
-   "title": "Person Using a Laptop",
-   "author": "MART-PRODUCTION",
-   "url": "https://www.pexels.com/video/person-using-a-laptop-7707055/",
-   "site": "Pexels",
-   "licence": "Pexels License (free to use, no attribution required)"
-  },
-  {
-   "clip": "8347686",
-   "title": "Man Wearing Eyeglasses Talking on the Phone",
-   "author": "kampus",
-   "url": "https://www.pexels.com/video/man-wearing-eyeglasses-talking-on-the-phone-8347686/",
-   "site": "Pexels",
-   "licence": "Pexels License (free to use, no attribution required)"
-  },
-  {
-   "clip": "7147175",
-   "title": "A Man Talking on a Phone",
-   "author": "tiger-lily",
-   "url": "https://www.pexels.com/video/a-man-talking-on-a-phone-7147175/",
-   "site": "Pexels",
-   "licence": "Pexels License (free to use, no attribution required)"
-  },
-  {
-   "clip": "7680121",
-   "title": "A Person Using Laptop",
-   "author": "MART-PRODUCTION",
-   "url": "https://www.pexels.com/video/a-person-using-laptop-7680121/",
-   "site": "Pexels",
-   "licence": "Pexels License (free to use, no attribution required)"
-  },
-  {
-   "clip": "7579949",
-   "title": "Man Talking on the Phone",
-   "author": "tima-miroshnichenko",
-   "url": "https://www.pexels.com/video/man-talking-on-the-phone-7579949/",
    "site": "Pexels",
    "licence": "Pexels License (free to use, no attribution required)"
   }

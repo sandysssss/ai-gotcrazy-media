@@ -1,5 +1,6 @@
 {
  "reel": "03-boot-bug",
+ "app_screenshots": null,
  "screen_captures": [
   {
    "source": "The Hacker News",
@@ -92,10 +93,10 @@
    "licence": "Pexels License (free to use, no attribution required)"
   },
   {
-   "clip": "34160292",
-   "title": "Dark Room Coding on Multiple Monitors",
-   "author": "jakubzerdzicki",
-   "url": "https://www.pexels.com/video/dark-room-coding-on-multiple-monitors-34160292/",
+   "clip": "7100923",
+   "title": "Man Talking On the Phone",
+   "author": "gustavo-fring",
+   "url": "https://www.pexels.com/video/man-talking-on-the-phone-7100923/",
    "site": "Pexels",
    "licence": "Pexels License (free to use, no attribution required)"
   },
@@ -112,14 +113,6 @@
    "title": "Man using Laptop in Classroom",
    "author": "Mikhail-Nilov",
    "url": "https://www.pexels.com/video/man-using-laptop-in-classroom-9198421/",
-   "site": "Pexels",
-   "licence": "Pexels License (free to use, no attribution required)"
-  },
-  {
-   "clip": "5881538",
-   "title": "Teenage Girl Typing on Laptop ",
-   "author": "karola-g",
-   "url": "https://www.pexels.com/video/teenage-girl-typing-on-laptop-5881538/",
    "site": "Pexels",
    "licence": "Pexels License (free to use, no attribution required)"
   }

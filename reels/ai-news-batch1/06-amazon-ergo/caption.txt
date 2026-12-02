@@ -1,4 +1,4 @@
-Amazon released a 1-trillion-parameter AI, free to download 🔖 Save this.
+Amazon released a 1-trillion-parameter AI, free to download. Would you run it yourself? Yes or no 👇 🔖 Save this.
 
 Ergo: Amazon's first open-weight model, 1.1 trillion parameters, built for long agent tasks and coding.
 Downloadable, but it needs specialized hardware; the pitch is keeping prompts and data in-house.
