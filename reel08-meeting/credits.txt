@@ -1,9 +1,14 @@
 reel08 "MEETING" credits
 
-Hook clip (0.0-2.5 s): "A Person Closing a Laptop on a Desk", Pexels video 7431863
+Hook clip (all versions, 0.0-2.5 s): "A Person Closing a Laptop on a Desk", Pexels video 7431863
   Page:  https://www.pexels.com/video/a-person-closing-a-laptop-on-a-desk-7431863/
   File:  https://videos.pexels.com/video-files/7431863/7431863-uhd_4096_2160_30fps.mp4
-  License: Pexels License (free to use, no attribution required). Cropped to 9:16 and sped up 1.44x.
+  License: Pexels License (free to use, no attribution required). Cropped to 9:16.
 
-Screen footage: real claude.ai screen capture (take B, 2 Dec 2026), fictional demo meeting with invented names.
-Voice: Chatterbox-Turbo (MIT), voice A. Music: ACE-Step 1.5 turbo (MIT), original. SFX: Stable Audio 3 Small-SFX (Stability AI Community License).
+STEP 1 clip (reel_v4, 5.4-14.3 s): "Female Recording her Voice using her Smartphone", Pexels video 6963831 (cottonbro studio)
+  Page:  https://www.pexels.com/video/female-recording-her-voice-using-her-smartphone-6963831/
+  File:  https://videos.pexels.com/video-files/6963831/6963831-uhd_4096_2160_25fps.mp4
+  License: Pexels License (free to use, no attribution required). First 3.2 s, slowed, shown full-width over a blurred copy of itself.
+
+Screen footage: real claude.ai screen capture (2 Dec 2026). v1/v2 = take B, v3/v4 = take B2. Fictional demo meeting with invented names.
+Voice: Chatterbox-Turbo (MIT), voice A (A3). Music: ACE-Step 1.5 turbo (MIT), original. SFX: Stable Audio 3 Small-SFX (Stability AI Community License).
