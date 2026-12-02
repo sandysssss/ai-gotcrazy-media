@@ -1,0 +1,36 @@
+{
+ "reel": "07-model-war",
+ "verified": true,
+ "facts": [
+  {
+   "claim": "Three labs, ten days",
+   "url": "https://tecadmin.net/november-2026-ai-model-releases/",
+   "source": "TecAdmin",
+   "quote": "In ten days, all three big US labs shipped new flagships."
+  },
+  {
+   "claim": "Claude Fable 5.2 on 9 Nov",
+   "url": "https://tecadmin.net/november-2026-ai-model-releases/",
+   "source": "TecAdmin",
+   "quote": "Anthropic released Claude Fable 5.2 and Mythos 5.2 on 9 November."
+  },
+  {
+   "claim": "Gemini 4 Carbon, Hydrogen, Neon",
+   "url": "https://tecadmin.net/november-2026-ai-model-releases/",
+   "source": "TecAdmin",
+   "quote": "Google finished its Gemini 4 line-up with Gemini 4 Carbon (10 November), Hydrogen (12 November) and Neon (18 November)."
+  },
+  {
+   "claim": "GPT-6.2 Astra and Sol on 17 Nov",
+   "url": "https://tecadmin.net/november-2026-ai-model-releases/",
+   "source": "TecAdmin",
+   "quote": "OpenAI answered with GPT-6.2 Astra and GPT-6.2 Sol on 17 November."
+  },
+  {
+   "claim": "Gemini 4 Carbon price doubles after 30 Nov ($2/$10 -> $4/$20)",
+   "url": "https://tecadmin.net/november-2026-ai-model-releases/",
+   "source": "TecAdmin",
+   "quote": "November 2026 AI Releases at a Glance DATE MODEL VENDOR API MODEL ID PRICE PER 1M TOKENS (INPUT / OUTPUT) 9 Nov Claude Fable 5.2 Anthropic claude-fable-5-2 $8 / $40 9 Nov Claude Mythos 5.2 Anthropic claude-mythos-5-2 $8 / $40 (verified organisations only) 10 Nov Gemini 4 Carbon Google gemini-4-carbon $2 / $10 until 30 Nov, then $4 / $20 12 Nov Gemini 4 Hydrogen Google gemini-4-hydrogen $1.50 / $7.50 (free tier available) 16 Nov Qwen4-Max Alibaba qwen4-max $1.50 / $4.50 17 Nov GPT-6.2 Astra OpenAI gpt-6.2-astra $8 / $40 17 Nov GPT-6.2 Sol OpenAI gpt-6.2-sol $2 / $10 18 Nov Gemini 4 Neon Google gemini-4-neon $3 / $15 All of these are API-only, closed-weight models."
+  }
+ ]
+}

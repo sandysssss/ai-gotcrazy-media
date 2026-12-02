@@ -1,0 +1,36 @@
+{
+ "reel": "08-aisi-letter",
+ "verified": true,
+ "facts": [
+  {
+   "claim": "Letter to the PM, 29 Nov 2026",
+   "url": "https://assets.publishing.service.gov.uk/media/6b0d94c4c49f083f621bd8e6/Letter_to_Prime_Minister_Andy_Burnham_from_AI_Security_Institute_29_November_2026.pdf",
+   "source": "GOV.UK (AI Security Institute)",
+   "quote": "Letter to the Prime Minister (The Rt Hon Andy Burnham MP) from Henry de Zoete and Nate Burnikell, AI Security Institute, dated 29 November 2026."
+  },
+  {
+   "claim": "AI companies use AI to build next models",
+   "url": "https://assets.publishing.service.gov.uk/media/6b0d94c4c49f083f621bd8e6/Letter_to_Prime_Minister_Andy_Burnham_from_AI_Security_Institute_29_November_2026.pdf",
+   "source": "GOV.UK (AI Security Institute)",
+   "quote": "In summary: AI capabilities are advancing rapidly, and AI companies are now using AI to build their next models, with evidence that this is accelerating development."
+  },
+  {
+   "claim": "Highly likely to speed up progress substantially in 2027",
+   "url": "https://assets.publishing.service.gov.uk/media/6b0d94c4c49f083f621bd8e6/Letter_to_Prime_Minister_Andy_Burnham_from_AI_Security_Institute_29_November_2026.pdf",
+   "source": "GOV.UK (AI Security Institute)",
+   "quote": "AISI's view is that using AI in AI research will highly likely speed up progress substantially in 2027, with significant uncertainty on the size of the effect."
+  },
+  {
+   "claim": "No reliable evidence safety techniques will be adequate",
+   "url": "https://assets.publishing.service.gov.uk/media/6b0d94c4c49f083f621bd8e6/Letter_to_Prime_Minister_Andy_Burnham_from_AI_Security_Institute_29_November_2026.pdf",
+   "source": "GOV.UK (AI Security Institute)",
+   "quote": "There is no reliable evidence that current AI safety and security techniques will be adequate to oversee and control substantially more capable systems."
+  },
+  {
+   "claim": "Astra missed 19% of known violations",
+   "url": "https://assets.publishing.service.gov.uk/media/6b0d94c4c49f083f621bd8e6/Letter_to_Prime_Minister_Andy_Burnham_from_AI_Security_Institute_29_November_2026.pdf",
+   "source": "GOV.UK (AI Security Institute)",
+   "quote": "When GPT-6.2 Astra was used to review transcripts of another model's actions, it missed 19% of known violations, rising to 51% when it was shown the model's own reasoning."
+  }
+ ]
+}

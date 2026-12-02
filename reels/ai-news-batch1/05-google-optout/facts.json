@@ -1,0 +1,42 @@
+{
+ "reel": "05-google-optout",
+ "verified": true,
+ "facts": [
+  {
+   "claim": "Search data used to train AI unless you opt out",
+   "url": "https://techcrunch.com/2026/12/01/disney-and-hulu-officially-merge-into-one-streaming-app/",
+   "source": "TechCrunch",
+   "quote": "In other words, if you upload any media to Google’s Search services, it’s being used to train AI unless you opt out."
+  },
+  {
+   "claim": "Search Services History setting",
+   "url": "https://techcrunch.com/2026/12/01/disney-and-hulu-officially-merge-into-one-streaming-app/",
+   "source": "TechCrunch",
+   "quote": "IMAGE CREDITS:GOOGLE (SCREENSHOT) Google is now training on your media, too The update introduced two new settings, Search Services History and Personalized Recommendations, allowing you to configure how your activity is used to personalize your Google experience and how long your web and app activity is saved."
+  },
+  {
+   "claim": "Google Lens images can be saved",
+   "url": "https://techcrunch.com/2026/12/01/disney-and-hulu-officially-merge-into-one-streaming-app/",
+   "source": "TechCrunch",
+   "quote": "For instance, when you use Google Lens to search for something visually by snapping a photo, that image may now be saved for AI training."
+  },
+  {
+   "claim": "Open Search Services History settings",
+   "url": "https://support.google.com/websearch/answer/17025248?hl=en",
+   "source": "Google Search Help",
+   "quote": "Turn Search Services History on or off Go to Search Services History settings."
+  },
+  {
+   "claim": "Uncheck generative AI training boxes",
+   "url": "https://support.google.com/websearch/answer/17025248?hl=en",
+   "source": "Google Search Help",
+   "quote": "You can adjust your generative AI model training settings by checking or unchecking their boxes."
+  },
+  {
+   "claim": "Save Media setting",
+   "url": "https://support.google.com/websearch/answer/17025248?hl=en",
+   "source": "Google Search Help",
+   "quote": "When \"Search Services History\" is on You can adjust your Save Media setting by checking or unchecking the box."
+  }
+ ]
+}

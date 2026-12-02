@@ -1,0 +1,80 @@
+{
+ "reel": "10-chatgpt-limits",
+ "screen_captures": [
+  {
+   "source": "OpenAI Help Center",
+   "url": "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits",
+   "what": "Proof card cropped from a screen capture of the public page (clean Edge profile, 360px wide at DSF 3, no sign-in): headline + one highlighted sentence"
+  }
+ ],
+ "voice": "Chatterbox-Turbo (MIT), voice A (A3 standard)",
+ "music": "Original instrumental, ACE-Step 1.5 (MIT), generated locally",
+ "sfx": "Stable Audio 3 Small-SFX (Stability AI Community Licence) from project sfxlib",
+ "footage": [
+  {
+   "clip": "6803597",
+   "title": "A Man Typing on a Keyboard",
+   "author": "cottonbro",
+   "url": "https://www.pexels.com/video/a-man-typing-on-a-keyboard-6803597/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "6804109",
+   "title": "People Coding on Computer",
+   "author": "cottonbro",
+   "url": "https://www.pexels.com/video/people-coding-on-computer-6804109/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "8103052",
+   "title": "Man and Woman Looking at the Monitor",
+   "author": "ron-lach",
+   "url": "https://www.pexels.com/video/man-and-woman-looking-at-the-monitor-8103052/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "13929582",
+   "title": "A Woman Smiling While Using Smartphone ",
+   "author": "mizunokozuki",
+   "url": "https://www.pexels.com/video/a-woman-smiling-while-using-smartphone-13929582/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "6782216",
+   "title": "Running Out of Time",
+   "author": "artempodrez",
+   "url": "https://www.pexels.com/video/running-out-of-time-6782216/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "7493532",
+   "title": "A Stopwatch",
+   "author": "manazir-ali",
+   "url": "https://www.pexels.com/video/a-stopwatch-7493532/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "32590007",
+   "title": "Woman Using Smartphone with Cityscape View",
+   "author": "zulfugarkarimov",
+   "url": "https://www.pexels.com/video/woman-using-smartphone-with-cityscape-view-32590007/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "7100960",
+   "title": "Woman Using a Smartphone",
+   "author": "gustavo-fring",
+   "url": "https://www.pexels.com/video/woman-using-a-smartphone-7100960/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  }
+ ],
+ "press_images": "None used"
+}

@@ -1,0 +1,93 @@
+{
+ "reel": "09-eu-ai-act",
+ "screen_captures": [
+  {
+   "source": "Hello Growth",
+   "url": "https://hellogrowth.ai/en/blog/ai-news-december-2026",
+   "what": "Proof card cropped from a screen capture of the public page (clean Edge profile, 360px wide at DSF 3, no sign-in): headline + one highlighted sentence"
+  },
+  {
+   "source": "European Parliament",
+   "url": "https://www.europarl.europa.eu/news/en/press-room/20260611IPR45207/ai-act-ep-approves-simplification-measures-and-nudifier-app-ban",
+   "what": "Proof card cropped from a screen capture of the public page (clean Edge profile, 360px wide at DSF 3, no sign-in): headline + one highlighted sentence"
+  }
+ ],
+ "voice": "Chatterbox-Turbo (MIT), voice A (A3 standard)",
+ "music": "Original instrumental, ACE-Step 1.5 (MIT), generated locally",
+ "sfx": "Stable Audio 3 Small-SFX (Stability AI Community Licence) from project sfxlib",
+ "footage": [
+  {
+   "clip": "px122869",
+   "title": "EU flag waving",
+   "author": "swistakens",
+   "url": "https://pixabay.com/videos/flag-eu-europe-union-europe-122869/",
+   "site": "Pixabay",
+   "licence": "Pixabay Content License (free to use, no attribution required)"
+  },
+  {
+   "clip": "px276971",
+   "title": "European Union flags waving",
+   "author": "cmupka",
+   "url": "https://pixabay.com/videos/european-union-eu-flags-flags-waving-276971/",
+   "site": "Pixabay",
+   "licence": "Pixabay Content License (free to use, no attribution required)"
+  },
+  {
+   "clip": "33942937",
+   "title": "Close-Up of Hands Using Smartphone in Dark",
+   "author": "Özgür",
+   "url": "https://www.pexels.com/video/close-up-of-hands-using-smartphone-in-dark-33942937/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "28743038",
+   "title": "Cyclist Passing European Parliament Building",
+   "author": "Santi",
+   "url": "https://www.pexels.com/video/cyclist-passing-european-parliament-building-28743038/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "6624858",
+   "title": "Mobile Phones Under the Spotlight",
+   "author": "ShvetsA",
+   "url": "https://www.pexels.com/video/mobile-phones-under-the-spotlight-6624858/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "3198273",
+   "title": "Taking A Photo Using A Smartphone",
+   "author": "cottonbro",
+   "url": "https://www.pexels.com/video/taking-a-photo-using-a-smartphone-3198273/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "17816359",
+   "title": "The view from the top of a building in a city",
+   "author": "weickmann",
+   "url": "https://www.pexels.com/video/the-view-from-the-top-of-a-building-in-a-city-17816359/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "6101349",
+   "title": "Close Up Video of a Gavel",
+   "author": "ekaterina-bolovtsova",
+   "url": "https://www.pexels.com/video/close-up-video-of-a-gavel-6101349/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "7857000",
+   "title": "Close Up Video of Person Taking Photo of a Tree",
+   "author": "greta-hoffman",
+   "url": "https://www.pexels.com/video/close-up-video-of-person-taking-photo-of-a-tree-7857000/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  }
+ ],
+ "press_images": "None used"
+}

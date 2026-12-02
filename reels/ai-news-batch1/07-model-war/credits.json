@@ -1,0 +1,72 @@
+{
+ "reel": "07-model-war",
+ "screen_captures": [
+  {
+   "source": "TecAdmin",
+   "url": "https://tecadmin.net/november-2026-ai-model-releases/",
+   "what": "Proof card cropped from a screen capture of the public page (clean Edge profile, 360px wide at DSF 3, no sign-in): headline + one highlighted sentence"
+  }
+ ],
+ "voice": "Chatterbox-Turbo (MIT), voice A (A3 standard)",
+ "music": "Original instrumental, ACE-Step 1.5 (MIT), generated locally",
+ "sfx": "Stable Audio 3 Small-SFX (Stability AI Community Licence) from project sfxlib",
+ "footage": [
+  {
+   "clip": "9737951",
+   "title": "Lots of race cars on starting line",
+   "author": "kelly",
+   "url": "https://www.pexels.com/video/lots-of-race-cars-on-starting-line-9737951/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "8103052",
+   "title": "Man and Woman Looking at the Monitor",
+   "author": "ron-lach",
+   "url": "https://www.pexels.com/video/man-and-woman-looking-at-the-monitor-8103052/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "6804109",
+   "title": "People Coding on Computer",
+   "author": "cottonbro",
+   "url": "https://www.pexels.com/video/people-coding-on-computer-6804109/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "6590464",
+   "title": "One Dollar Cash ",
+   "author": "Sejio402",
+   "url": "https://www.pexels.com/video/one-dollar-cash-6590464/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "31000129",
+   "title": "Exciting Cycling Race Start Line Action",
+   "author": "trzaidi",
+   "url": "https://www.pexels.com/video/exciting-cycling-race-start-line-action-31000129/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "7493532",
+   "title": "A Stopwatch",
+   "author": "manazir-ali",
+   "url": "https://www.pexels.com/video/a-stopwatch-7493532/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "7278622",
+   "title": "People Using Their Smartphones",
+   "author": "anastasia-shuraeva",
+   "url": "https://www.pexels.com/video/people-using-their-smartphones-7278622/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  }
+ ],
+ "press_images": "None used"
+}

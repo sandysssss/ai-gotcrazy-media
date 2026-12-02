@@ -1,0 +1,80 @@
+{
+ "reel": "06-amazon-ergo",
+ "screen_captures": [
+  {
+   "source": "TechCrunch",
+   "url": "https://techcrunch.com/2026/12/02/ambanis-jio-takes-aim-at-the-u-s-enterprise-ai-market-in-480m-venture-with-accenture/",
+   "what": "Proof card cropped from a screen capture of the public page (clean Edge profile, 360px wide at DSF 3, no sign-in): headline + one highlighted sentence"
+  }
+ ],
+ "voice": "Chatterbox-Turbo (MIT), voice A (A3 standard)",
+ "music": "Original instrumental, ACE-Step 1.5 (MIT), generated locally",
+ "sfx": "Stable Audio 3 Small-SFX (Stability AI Community Licence) from project sfxlib",
+ "footage": [
+  {
+   "clip": "38496193",
+   "title": "Secure Data Storage with Metal Hard Drives",
+   "author": "Media Hopper",
+   "url": "https://www.pexels.com/video/secure-data-storage-with-metal-hard-drives-38496193/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "38000679",
+   "title": "Modern Data Center with Sustainable Architecture",
+   "author": "jakubzerdzicki",
+   "url": "https://www.pexels.com/video/modern-data-center-with-sustainable-architecture-38000679/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "35475314",
+   "title": "Downloading Python Packages on Terminal Screen",
+   "author": "shutterbreak",
+   "url": "https://www.pexels.com/video/downloading-python-packages-on-terminal-screen-35475314/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "33717724",
+   "title": "Vibrant Abstract Fiber Optic Lights Display",
+   "author": "Pachon",
+   "url": "https://www.pexels.com/video/vibrant-abstract-fiber-optic-lights-display-33717724/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "6804109",
+   "title": "People Coding on Computer",
+   "author": "cottonbro",
+   "url": "https://www.pexels.com/video/people-coding-on-computer-6804109/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "5028622",
+   "title": "Database Storage of a Server",
+   "author": "ALL IZ",
+   "url": "https://www.pexels.com/video/database-storage-of-a-server-5028622/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "6804656",
+   "title": "Man Checking the Computer Cables",
+   "author": "cottonbro",
+   "url": "https://www.pexels.com/video/man-checking-the-computer-cables-6804656/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "38779107",
+   "title": "High-Tech Control Room Monitoring Operations",
+   "author": "Kiwi",
+   "url": "https://www.pexels.com/video/high-tech-control-room-monitoring-operations-38779107/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  }
+ ],
+ "press_images": "None used"
+}

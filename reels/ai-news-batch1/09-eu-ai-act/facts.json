@@ -1,0 +1,42 @@
+{
+ "reel": "09-eu-ai-act",
+ "verified": true,
+ "facts": [
+  {
+   "claim": "Ban on AI non-consensual intimate images from 2 Dec",
+   "url": "https://hellogrowth.ai/en/blog/ai-news-december-2026",
+   "source": "Hello Growth",
+   "quote": "28 pages · 35 min · free Read → Timeline: December's AI news at a glance WEEK 49 · 30 NOV TO 6 DEC 1 Dec EU NEW New AI Act prohibitions from 2 December Privacy, compliance 1 Dec GOOGLE NEW Gemini 2.5 redirected, Carbon and Argon double in price Integration owners, finance 1 Dec MICROSOFT NEW Copilot without a base licence, Foundry harness now paid Management, IT Key dates: what is coming up? 1 Dec GOOGLE · PRICE CHANGE Gemini 4 Carbon and Argon double in price 1 Dec GOOGLE · RETIRES Gemini 2.5 redirected to newer models 1 Dec MICROSOFT · ROLLOUT Copilot on sale without a Microsoft 365 base licence 1 Dec MICROSOFT · PRICE CHANGE Copilot harness in Foundry becomes paid 1 Dec OPENAI · ROLLOUT December: one limit for ChatGPT and Codex 1 Dec MICROSOFT · ROLLOUT Early December: Claude in Copilot within the EU Data Boundary 2 Dec EU · REGULATION AI Act: new prohibitions and marking for existing generative AI 3 Dec GOOGLE · RETIRES gemini-omni-1.1-flash moves to 1.2 4 Dec EUROPEAN COMMISSION · REGULATION Sign up to test the fundamental rights assessment template 7 Dec SPACEXSI · ROLLOUT @Cursor becomes @Build in Slack, GitHub and Jira 9 Dec ANTHROPIC · ON BY DEFAULT New projects on for Claude Team unless kept disabled 9 Dec MICROSOFT · ON BY DEFAULT Claude in Copilot on for EU organisations that have not chosen 11 Dec OPENAI · RETIRES Custom GPTs retire 11 Dec OPENAI · RETIRES Advanced and Standard Voice leave ChatGPT 17 Dec GOOGLE · RETIRES Gems on personal accounts deleted 18 Dec GOOGLE · RETIRES Older preview speech models retire in the Gemini API 23 Dec OPENAI · RETIRES GPT-5.6 Sol and Terra leave ChatGPT and Codex 24 Dec AMSTERDAM COURT · REGULATION Latest date for the ruling on Meta's glasses 30 Dec GITHUB · PRICE CHANGE Copilot reviews billed to the organisation unless you choose Member 1 Jan GOOGLE · PRICE CHANGE Gemini 3.8 Flash and 3.6 Flash double in price 1 Jan MICROSOFT · ROLLOUT January to March 2027: usage billing for new Copilot Business licences 1 Jan MICROSOFT · RETIRES January 2027: Targeted release retires in Microsoft 365 11 Jan ACM EN AP · REGULATION Last day to respond to the chatbot guidance 14 Jan OPENAI · RETIRES GPT-4o and GPT-4.1 leave the API 15 Jan EUROPEAN COMMISSION · REGULATION Feedback on the fundamental rights assessment template 22 Jan ANTHROPIC · RETIRES Claude Opus 4.5 leaves the Claude API 1 Feb GOOGLE · RETIRES AI agents can no longer use the Workspace REST APIs 1 Feb MICROSOFT · ROLLOUT Microsoft reads the robots.txt signal against AI training 10 Feb ANTHROPIC · PRICE CHANGE Documents and whiteboards from Claude Meetings no longer free 31 Mar GOOGLE · RETIRES Gemini 2.5 native audio preview retires 1 Apr GOOGLE · PRICE CHANGE Scaled tier of the Workspace APIs becomes paid ↑ NAAR DE TIJDLIJN 1 DECEMBER 2026 : From tomorrow the AI Act bans AI for non-consensual intimate images On 2 December two parts of the AI Act added by the Digital Omnibus come into force."
+  },
+  {
+   "claim": "Prohibition detail",
+   "url": "https://hellogrowth.ai/en/blog/ai-news-december-2026",
+   "source": "Hello Growth",
+   "quote": "From then on it is prohibited to use AI that creates or edits realistic images, video or audio showing the intimate parts of an identifiable person, or that person in sexual acts, without their explicit consent."
+  },
+  {
+   "claim": "EU ban on nudifying tools",
+   "url": "https://www.europarl.europa.eu/news/en/press-room/20260611IPR45207/ai-act-ep-approves-simplification-measures-and-nudifier-app-ban",
+   "source": "European Parliament",
+   "quote": "ccess to page content (press \"Enter\") Direct access to language menu (press \"Enter\") Direct access to search menu (press \"Enter\") EN - English View other websites News European Parliament MENU Access to search field AI Act: EP approves simplification measures and “nudifier” app ban Press Releases PLENARY SESSION IMCO LIBE 16-06-2026 - 12:41 Postponement of some obligations for AI systems, to prevent legal uncertainty EU ban on nudifying tools and on AI-assisted creation of child sexual abuse material No overlapping rules for machinery product safety The simplification measures aim to support companies as they comply with the AI Act, while maintaining the law’s main provisions and risk-based approach."
+  },
+  {
+   "claim": "Watermarking delayed only until 2 Dec 2026 for systems on market before 2 Aug 2026",
+   "url": "https://www.europarl.europa.eu/news/en/press-room/20260611IPR45207/ai-act-ep-approves-simplification-measures-and-nudifier-app-ban",
+   "source": "European Parliament",
+   "quote": "The law also delays the application of watermarking obligations on AI-generated content until 2 December 2026 for systems placed on the market before 2 August 2026."
+  },
+  {
+   "claim": "Machine-readable labelling",
+   "url": "https://www.europarl.europa.eu/news/en/press-room/20260611IPR45207/ai-act-ep-approves-simplification-measures-and-nudifier-app-ban",
+   "source": "European Parliament",
+   "quote": "By this time, AI-generated content will have to be labelled in a machine-readable way to increase transparency."
+  },
+  {
+   "claim": "High-risk rules from 2 Dec 2027",
+   "url": "https://www.europarl.europa.eu/news/en/press-room/20260611IPR45207/ai-act-ep-approves-simplification-measures-and-nudifier-app-ban",
+   "source": "European Parliament",
+   "quote": "Obligations on high-risk AI systems will apply: from 2 December 2027 for stand-alone high risk AI systems; from 2 August 2028 for AI systems embedded as safety components and covered by EU sectoral legislation on safety and market surveillance."
+  }
+ ]
+}

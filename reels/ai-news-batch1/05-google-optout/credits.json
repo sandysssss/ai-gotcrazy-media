@@ -1,0 +1,101 @@
+{
+ "reel": "05-google-optout",
+ "screen_captures": [
+  {
+   "source": "TechCrunch",
+   "url": "https://techcrunch.com/2026/12/01/disney-and-hulu-officially-merge-into-one-streaming-app/",
+   "what": "Proof card cropped from a screen capture of the public page (clean Edge profile, 360px wide at DSF 3, no sign-in): headline + one highlighted sentence"
+  },
+  {
+   "source": "Google Search Help",
+   "url": "https://support.google.com/websearch/answer/17025248?hl=en",
+   "what": "Proof card cropped from a screen capture of the public page (clean Edge profile, 360px wide at DSF 3, no sign-in): headline + one highlighted sentence"
+  }
+ ],
+ "voice": "Chatterbox-Turbo (MIT), voice A (A3 standard)",
+ "music": "Original instrumental, ACE-Step 1.5 (MIT), generated locally",
+ "sfx": "Stable Audio 3 Small-SFX (Stability AI Community Licence) from project sfxlib",
+ "footage": [
+  {
+   "clip": "4549682",
+   "title": "Typing In Google Search Engine Optimization",
+   "author": "John Guccione",
+   "url": "https://www.pexels.com/video/seo-web-design-search-google-4549682/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "3973262",
+   "title": "Person Searching on Computer",
+   "author": "pavel-danilyuk",
+   "url": "https://www.pexels.com/video/person-searching-on-computer-3973262/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "7857000",
+   "title": "Close Up Video of Person Taking Photo of a Tree",
+   "author": "greta-hoffman",
+   "url": "https://www.pexels.com/video/close-up-video-of-person-taking-photo-of-a-tree-7857000/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "3198273",
+   "title": "Taking A Photo Using A Smartphone",
+   "author": "cottonbro",
+   "url": "https://www.pexels.com/video/taking-a-photo-using-a-smartphone-3198273/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "7120156",
+   "title": "A Woman Recording a Voice Message",
+   "author": "cottonbro",
+   "url": "https://www.pexels.com/video/a-woman-recording-a-voice-message-7120156/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "13929582",
+   "title": "A Woman Smiling While Using Smartphone ",
+   "author": "mizunokozuki",
+   "url": "https://www.pexels.com/video/a-woman-smiling-while-using-smartphone-13929582/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "32590007",
+   "title": "Woman Using Smartphone with Cityscape View",
+   "author": "zulfugarkarimov",
+   "url": "https://www.pexels.com/video/woman-using-smartphone-with-cityscape-view-32590007/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "7100960",
+   "title": "Woman Using a Smartphone",
+   "author": "gustavo-fring",
+   "url": "https://www.pexels.com/video/woman-using-a-smartphone-7100960/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "7125862",
+   "title": "Man Using His Phone while Leaning on a Metal Railing",
+   "author": "michael-burrows",
+   "url": "https://www.pexels.com/video/man-using-his-phone-while-leaning-on-a-metal-railing-7125862/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "5941023",
+   "title": "Young Woman Recording Voice Message in Office",
+   "author": "theo-decker",
+   "url": "https://www.pexels.com/video/young-woman-recording-voice-message-in-office-5941023/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  }
+ ],
+ "press_images": "None used"
+}

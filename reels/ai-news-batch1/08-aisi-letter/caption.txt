@@ -1,0 +1,8 @@
+UK's AI watchdog just warned the PM 🔖 Save this.
+
+AISI letter, 29 Nov 2026: AI companies now use AI to build their next models; this will highly likely speed up progress in 2027.
+No reliable evidence current safety techniques can control much more capable systems; GPT-6.2 Astra missed 19% of known violations as a monitor.
+
+Source: https://assets.publishing.service.gov.uk/media/6b0d94c4c49f083f621bd8e6/Letter_to_Prime_Minister_Andy_Burnham_from_AI_Security_Institute_29_November_2026.pdf
+
+#ai #ainews #aisafety #uk #policy

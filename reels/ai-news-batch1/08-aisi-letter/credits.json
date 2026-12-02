@@ -1,0 +1,88 @@
+{
+ "reel": "08-aisi-letter",
+ "screen_captures": [
+  {
+   "source": "GOV.UK (AI Security Institute)",
+   "url": "https://assets.publishing.service.gov.uk/media/6b0d94c4c49f083f621bd8e6/Letter_to_Prime_Minister_Andy_Burnham_from_AI_Security_Institute_29_November_2026.pdf",
+   "what": "Proof card cropped from a screen capture of the public page (clean Edge profile, 360px wide at DSF 3, no sign-in): headline + one highlighted sentence"
+  }
+ ],
+ "voice": "Chatterbox-Turbo (MIT), voice A (A3 standard)",
+ "music": "Original instrumental, ACE-Step 1.5 (MIT), generated locally",
+ "sfx": "Stable Audio 3 Small-SFX (Stability AI Community Licence) from project sfxlib",
+ "footage": [
+  {
+   "clip": "34315065",
+   "title": "Iconic Big Ben in London Skyline View",
+   "author": "Steven",
+   "url": "https://www.pexels.com/video/iconic-big-ben-in-london-skyline-view-34315065/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "7308166",
+   "title": "Close-Up View of a Person Writing ",
+   "author": "rdne",
+   "url": "https://www.pexels.com/video/close-up-view-of-a-person-writing-7308166/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "27602659",
+   "title": "The big ben clock tower and palace of westminster in london",
+   "author": "Martyn",
+   "url": "https://www.pexels.com/video/the-big-ben-clock-tower-and-palace-of-westminster-in-london-27602659/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "6804109",
+   "title": "People Coding on Computer",
+   "author": "cottonbro",
+   "url": "https://www.pexels.com/video/people-coding-on-computer-6804109/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "38779095",
+   "title": "High-Tech Control Room with Multiple CCTV Monitors",
+   "author": "Kiwi",
+   "url": "https://www.pexels.com/video/high-tech-control-room-with-multiple-cctv-monitors-38779095/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "38496193",
+   "title": "Secure Data Storage with Metal Hard Drives",
+   "author": "Media Hopper",
+   "url": "https://www.pexels.com/video/secure-data-storage-with-metal-hard-drives-38496193/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "6803597",
+   "title": "A Man Typing on a Keyboard",
+   "author": "cottonbro",
+   "url": "https://www.pexels.com/video/a-man-typing-on-a-keyboard-6803597/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "6782216",
+   "title": "Running Out of Time",
+   "author": "artempodrez",
+   "url": "https://www.pexels.com/video/running-out-of-time-6782216/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "13986779",
+   "title": "People Walking Near Big Ben ",
+   "author": "Boyan",
+   "url": "https://www.pexels.com/video/people-walking-near-big-ben-13986779/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  }
+ ],
+ "press_images": "None used"
+}

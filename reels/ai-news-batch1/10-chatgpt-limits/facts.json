@@ -1,0 +1,42 @@
+{
+ "reel": "10-chatgpt-limits",
+ "verified": true,
+ "facts": [
+  {
+   "claim": "Shared allowance from December",
+   "url": "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits",
+   "source": "OpenAI Help Center",
+   "quote": "Updated: 23 hours ago Starting in December, Plus, Pro, and Business plans’ usage allowance will be shared across ChatGPT and Codex as we bring the agentic capabilities of Work into the main ChatGPT experience."
+  },
+  {
+   "claim": "Measured in tokens",
+   "url": "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits",
+   "source": "OpenAI Help Center",
+   "quote": "Your usage for ChatGPT and Codex will be measured in tokens, the units of information a model processes and generates."
+  },
+  {
+   "claim": "Instant chat exempt",
+   "url": "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits",
+   "source": "OpenAI Help Center",
+   "quote": "Instant chat will not draw from your usage."
+  },
+  {
+   "claim": "Most users won't wait more often",
+   "url": "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits",
+   "source": "OpenAI Help Center",
+   "quote": "We expect most users won't need to wait for their usage to reset more often than they do now."
+  },
+  {
+   "claim": "Settings -> Usage",
+   "url": "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits",
+   "source": "OpenAI Help Center",
+   "quote": "You will be able to see your combined remaining usage and reset times in Settings → Usage."
+  },
+  {
+   "claim": "Wait, upgrade or buy credits",
+   "url": "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits",
+   "source": "OpenAI Help Center",
+   "quote": "If you reach your limit, you can wait for it to reset, upgrade your plan, or buy credits to continue using eligible features."
+  }
+ ]
+}

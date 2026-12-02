@@ -1,0 +1,96 @@
+{
+ "reel": "04-muse-charm",
+ "screen_captures": [
+  {
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/01/meta-muse-charm-ai-agent-hardware.html",
+   "what": "Proof card cropped from a screen capture of the public page (clean Edge profile, 360px wide at DSF 3, no sign-in): headline + one highlighted sentence"
+  }
+ ],
+ "voice": "Chatterbox-Turbo (MIT), voice A (A3 standard)",
+ "music": "Original instrumental, ACE-Step 1.5 (MIT), generated locally",
+ "sfx": "Stable Audio 3 Small-SFX (Stability AI Community Licence) from project sfxlib",
+ "footage": [
+  {
+   "clip": "8519571",
+   "title": "A Woman Using Her Cellphone",
+   "author": "artempodrez",
+   "url": "https://www.pexels.com/video/a-woman-using-her-cellphone-8519571/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "13929582",
+   "title": "A Woman Smiling While Using Smartphone ",
+   "author": "mizunokozuki",
+   "url": "https://www.pexels.com/video/a-woman-smiling-while-using-smartphone-13929582/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "7125862",
+   "title": "Man Using His Phone while Leaning on a Metal Railing",
+   "author": "michael-burrows",
+   "url": "https://www.pexels.com/video/man-using-his-phone-while-leaning-on-a-metal-railing-7125862/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "5989770",
+   "title": "Man Wearing Eyeglasses While Talking on the Phone",
+   "author": "jack-sparrow",
+   "url": "https://www.pexels.com/video/man-wearing-eyeglasses-while-talking-on-the-phone-5989770/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "7299382",
+   "title": "Close-Up Shot of a Finger",
+   "author": "kindelmedia",
+   "url": "https://www.pexels.com/video/close-up-shot-of-a-finger-7299382/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "7100960",
+   "title": "Woman Using a Smartphone",
+   "author": "gustavo-fring",
+   "url": "https://www.pexels.com/video/woman-using-a-smartphone-7100960/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "31283204",
+   "title": "Cell Tower Against Blue Sky with Clouds",
+   "author": "𝐊𝐔𝐑𝐃𝐈𝐒𝐓𝐀𝐍",
+   "url": "https://www.pexels.com/video/cell-tower-against-blue-sky-with-clouds-31283204/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "7278622",
+   "title": "People Using Their Smartphones",
+   "author": "anastasia-shuraeva",
+   "url": "https://www.pexels.com/video/people-using-their-smartphones-7278622/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "32590007",
+   "title": "Woman Using Smartphone with Cityscape View",
+   "author": "zulfugarkarimov",
+   "url": "https://www.pexels.com/video/woman-using-smartphone-with-cityscape-view-32590007/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  },
+  {
+   "clip": "7986204",
+   "title": "Person Holding Keys",
+   "author": "SHVETS-production",
+   "url": "https://www.pexels.com/video/person-holding-keys-7986204/",
+   "site": "Pexels",
+   "licence": "Pexels License (free to use, no attribution required)"
+  }
+ ],
+ "press_images": "None used"
+}
