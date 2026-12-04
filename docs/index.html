@@ -628,14 +628,21 @@ const lampMat = glowMat(0xfff1c8, 0xffcf7a, 3.5);
 const roads = [];
 /* ---------- building details: balconies, rooftop water tanks, AC units (Poly Haven CC0 model) ---------- */
 const AC = { geo: null, mat: null, loading: null };
+// load a .glb model; hosts that cannot serve .glb get the same bytes as base64 text (<name>.b64.txt)
+async function getGLB(n) {
+  let r = await fetch(QP.base + n + '.glb').catch(() => null), buf;
+  if (r && r.ok && !/text\/html/.test(r.headers.get('content-type') || '')) buf = await r.arrayBuffer();
+  else { r = await fetch(QP.base + n + '.b64.txt'); if (!r.ok) throw new Error('missing ' + n); const b = atob((await r.text()).trim()), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); buf = u.buffer; }
+  return new Promise((res, rej) => new THREE.GLTFLoader().parse(buf, '', res, rej));
+}
 function loadAC() {
   if (AC.loading) return AC.loading;
   if (!THREE.GLTFLoader || location.protocol === 'file:') return AC.loading = Promise.resolve(false);
-  return AC.loading = new Promise(res => new THREE.GLTFLoader().load(QP.base + 'aircon_unit.glb', gl => {
+  return AC.loading = new Promise(res => getGLB('aircon_unit').then(gl => {
     let m = null; gl.scene.traverse(o => { if (o.isMesh && !m && !/rust/i.test(o.name)) m = o; });
     if (!m) return res(false);
     m.updateMatrixWorld(true); AC.geo = m.geometry.clone().applyMatrix4(m.matrixWorld); AC.geo.computeBoundingBox(); AC.mat = m.material; res(true);
-  }, undefined, () => res(false)));
+  }).catch(() => res(false)));
 }
 function buildDetails(rnd) {
   const C = CITY, balc = [], tanks = [], acs = [];
@@ -890,7 +897,7 @@ const QP = { ready: false, loading: null, base: 'assets/q/' };
 function loadQ() {
   if (QP.loading) return QP.loading;
   if (!THREE.GLTFLoader || !THREE.SkeletonUtils || location.protocol === 'file:') return QP.loading = Promise.resolve(false);
-  const LD = new THREE.GLTFLoader(), ld = n => new Promise((res, rej) => LD.load(QP.base + n + '.glb', res, undefined, rej));
+  const ld = n => getGLB(n);
   return QP.loading = Promise.all(['body_m', 'body_f', 'hair_buzzed', 'hair_simpleparted', 'hair_long', 'hair_buns', 'hair_beard', 'anims'].map(ld)).then(a => {
     [QP.bm, QP.bf, QP.hb, QP.hs, QP.hl, QP.hn, QP.hbd, QP.an] = a; QP.clips = {}; for (const c of QP.an.animations) QP.clips[c.name] = c; QP.ready = true; return true;
   }).catch(e => { console.warn('people assets not loaded, keeping simple people', e); return false; });
