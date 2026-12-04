@@ -334,9 +334,9 @@ const leafGeo = merge([...BR.map(b => { const t = tipOf(b); return [1.45 + (b[1]
   [1.9, 0, 6.6, 0], [1.6, 0.6, 7.8, -0.3], [1.3, -0.7, 8.3, 0.4], [1.5, 0.9, 5.6, 1.0], [1.4, -1.1, 5.4, -0.8]]
   .map(([r, x, y, z], i) => softN(lumpy(new THREE.IcosahedronGeometry(r, 1).rotateY(i).translate(x, y, z), 0.34), x, y - r * 0.3, z)));
 // trunk with a flared base and real branches reaching into the crown
-const trunkGeo = merge([lumpy(new THREE.CylinderGeometry(0.17, 0.4, 5.6, 10, 6).translate(0, 2.8, 0), 0.08),
-  new THREE.CylinderGeometry(0.4, 0.62, 0.5, 10).translate(0, 0.25, 0),
-  ...BR.map(([a, y0, len, tilt]) => { const g = new THREE.CylinderGeometry(0.05, 0.12, len, 6).translate(0, len / 2, 0); g.rotateZ(-tilt); g.rotateY(-a); return g.translate(0, y0, 0); })]);
+const trunkGeo = merge([lumpy(new THREE.CylinderGeometry(0.17, 0.4, 5.6, 8, 3).translate(0, 2.8, 0), 0.08),
+  new THREE.CylinderGeometry(0.4, 0.62, 0.5, 8, 1, true).translate(0, 0.25, 0),
+  ...BR.map(([a, y0, len, tilt]) => { const g = new THREE.CylinderGeometry(0.05, 0.12, len, 5, 1, true).translate(0, len / 2, 0); g.rotateZ(-tilt); g.rotateY(-a); return g.translate(0, y0, 0); })]);
 const MAXT = coarse ? 2600 : 5000;
 const windT = { value: 0 };
 const leafMat = () => { const m = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85, side: THREE.DoubleSide });
