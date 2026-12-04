@@ -864,6 +864,71 @@ function updatePeople(dt, t) {
   }
 }
 const tagV3 = new THREE.Vector3();
+/* ---------- Codeweaver: an original web-swinging city hero ---------- */
+const hero = { s: 0, h: null, web: null, tag: null, anchors: [] };
+const HL = 132, HSEG = 6, HV = new THREE.Vector3(), HW = new THREE.Vector3(), HUP = new THREE.Vector3(0, 1, 0);
+function heroCorner(k) { const c = [[-66, -66], [66, -66], [66, 66], [-66, 66]][((k % 4) + 4) % 4]; return [CITY.x + c[0], CITY.z + c[1]]; }
+function buildHero(rnd) {
+  if (hero.h) { dyn.remove(hero.h.g); }
+  const suit = M(0x0b6f78, { roughness: 0.45, metalness: 0.15 }), dark = M(0x0d1418, { roughness: 0.5 });
+  const h = human({ id: 'hero', shirt: 0x0b6f78, pants: 0x0d1418, hat: null, apron: null, act: 'idle' }, rng(9));
+  const skin = h.head.children[0].material;
+  h.g.traverse(o => { if (o.isMesh && o.material === skin) o.material = dark; });
+  h.head.children.forEach((o, i) => { if (i >= 4) o.visible = false; });
+  const eye = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xbff6ff, emissiveIntensity: 1.4 });
+  for (const sx of [-1, 1]) { const e = mk(h.head, geoS, eye, 0.04, 0.026, 0.02, sx * 0.045, 0.025, 0.095, false); e.rotation.z = -sx * 0.35; }
+  const gold = new THREE.MeshStandardMaterial({ color: 0xf2b632, emissive: 0xf2b632, emissiveIntensity: 0.35, metalness: 0.6, roughness: 0.3 });
+  mk(h.torso, geoB, gold, 0.12, 0.12, 0.02, 0, 0.4, 0.12, false).rotation.z = Math.PI / 4;
+  for (const sx of [-1, 1]) mk(h.torso, geoB, gold, 0.015, 0.42, 0.01, sx * 0.09, 0.3, 0.121, false);
+  dyn.add(h.g); hero.h = h;
+  if (!hero.web) { hero.web = new THREE.Mesh(geoCyl, new THREE.MeshStandardMaterial({ color: 0xeef8fa, emissive: 0x9fdfe8, emissiveIntensity: 0.35, roughness: 0.6 })); hero.web.frustumCulled = false; scene.add(hero.web); }
+  if (!hero.tag) { hero.tag = tagSprite('Codeweaver', 'City hero'); scene.add(hero.tag); }
+  // one rooftop anchor per swing, on alternating sides of the street
+  hero.anchors = [];
+  for (let k = 0; k < 4; k++) {
+    const [ax, az] = heroCorner(k), [bx, bz] = heroCorner(k + 1), dx = (bx - ax) / HL, dz = (bz - az) / HL, nx = -dz, nz = dx;
+    for (let j = 0; j < HSEG; j++) {
+      const mx = ax + dx * (j + 0.6) * HL / HSEG, mz = az + dz * (j + 0.6) * HL / HSEG; let best = null;
+      for (const side of (j % 2 ? [1, -1] : [-1, 1])) {
+        for (const [x, z, w, d, top] of anim.blds) {
+          const lat = (x - mx) * nx * side + (z - mz) * nz * side, along = Math.abs((x - mx) * dx + (z - mz) * dz);
+          if (lat < 7 || lat > 26 || along > 12 || top < CITY.y + 19) continue;
+          if (!best || top > best[1]) best = [side, top, x - nx * side * (Math.abs(nx) * w + Math.abs(nz) * d) / 2, z - nz * side * (Math.abs(nx) * w + Math.abs(nz) * d) / 2];
+        }
+        if (best) break;
+      }
+      hero.anchors.push(best ? { x: best[2], y: best[1], z: best[3] } : null);
+    }
+  }
+}
+function updateHero(dt, t) {
+  const h = hero.h; if (!h) return;
+  hero.s = (hero.s + dt * 14) % (HL * 4);
+  const k = Math.floor(hero.s / HL), loc = hero.s - k * HL, j = Math.min(HSEG - 1, Math.floor(loc / (HL / HSEG))), u = loc / (HL / HSEG) - j;
+  const [ax, az] = heroCorner(k), [bx, bz] = heroCorner(k + 1), dx = (bx - ax) / HL, dz = (bz - az) / HL;
+  const A = hero.anchors[k * HSEG + j], hold = A && u < 0.78;
+  const base = CITY.y + 15, sw = Math.sin(Math.PI * Math.min(1, u / 0.78));
+  let x = ax + dx * loc, z = az + dz * loc, y = A ? base - 6.5 * sw + (u > 0.78 ? Math.sin((u - 0.78) / 0.22 * Math.PI) * 2.2 : 0) : base - 2 + Math.sin(u * Math.PI) * 3;
+  if (A) { const lat = ((A.x - x) * -dz + (A.z - z) * dx) > 0 ? 1 : -1; x += -dz * lat * 1.6 * sw; z += dx * lat * 1.6 * sw; }
+  h.g.position.set(x, y - 1, z); h.g.visible = true;
+  h.g.rotation.set(0, Math.atan2(dx, dz), 0);
+  h.body.rotation.x = hold ? 0.35 - 0.6 * (u / 0.78) : 0.5; h.body.position.y = 1;
+  const L = h.legs, R = h.arms;
+  L[0].th.rotation.x = hold ? -0.9 + 0.5 * u : -1.3; L[0].kn.rotation.x = hold ? 1.1 : 1.8;
+  L[1].th.rotation.x = hold ? -0.2 - 0.4 * u : -0.8; L[1].kn.rotation.x = hold ? 0.5 : 1.5;
+  R[1].sh.rotation.set(hold ? -2.9 : -1.6, 0, hold ? 0.15 : -0.9); R[1].el.rotation.x = hold ? -0.1 : -0.4;
+  R[0].sh.rotation.set(hold ? -0.6 : -1.4, 0, hold ? -0.7 : 0.9); R[0].el.rotation.x = hold ? -0.9 : -0.4;
+  h.head.rotation.set(-0.2, 0, 0);
+  hero.web.visible = hold;
+  if (hold) {
+    h.g.updateMatrixWorld(true); HV.set(0, -0.3, 0); R[1].el.localToWorld(HV);
+    HW.set(A.x - HV.x, A.y - HV.y, A.z - HV.z); const len = HW.length(); hero.web.position.set((A.x + HV.x) / 2, (A.y + HV.y) / 2, (A.z + HV.z) / 2); hero.web.quaternion.setFromUnitVectors(HUP, HW.divideScalar(len)); hero.web.scale.set(0.03, len, 0.03);
+  }
+  const d = cam.position.distanceTo(h.g.position), a = 1 - ss(90, 180, d), hg = 0.32 * Math.max(1, d / 10);
+  hero.tag.visible = a > 0.02; hero.tag.material.opacity = a; hero.tag.material.depthTest = d > 45;
+  hero.tag.scale.set(hg * hero.tag.userData.k, hg, 1); hero.tag.position.set(x, y + 1.3 + hg * 0.6, z);
+}
+
 /* ---------- traffic: cars with wheels, lights, braking and signals ---------- */
 const NCMAX = 80;
 const carMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3, metalness: 0.55 });
@@ -992,7 +1057,7 @@ function updateTraffic(dt) {
 function buildCity(rnd) {
   const C = CITY, P = 44, BH = 16, Rr = C.r * 0.98;
   roads.length = 0;
-  anim.posts = [];
+  anim.posts = []; anim.blds = [];
   // road strips
   const rs = new THREE.InstancedMesh(geoB, M(0x2c2e31, { roughness: 0.9 }), 12), dash = [];
   let ri = 0;
@@ -1028,7 +1093,7 @@ function buildCity(rnd) {
   const awn = new THREE.InstancedMesh(geoB, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85 }), 240);
   const ACOL = [0xb3262d, 0x2f6b8f, 0x1f6b4a, 0xe5b52b, 0x6d2e7a, 0xd35400].map(L);
   const addAwn = (x, z, ax, sgn, len, col) => { dummy.position.set(ax === 'x' ? x + sgn * 0.75 : x, C.y + 3.05, ax === 'x' ? z : z + sgn * 0.75); dummy.rotation.set(ax === 'x' ? 0 : sgn * 0.28, 0, ax === 'x' ? -sgn * 0.28 : 0); dummy.scale.set(ax === 'x' ? 1.6 : len, 0.07, ax === 'x' ? len : 1.6); dummy.updateMatrix(); awn.setMatrixAt(na, dummy.matrix); awn.setColorAt(na++, col); };
-  const addB = (x, z, w, h, d, c, y0 = C.y) => { dummy.position.set(x, y0 + h / 2, z); dummy.rotation.set(0, 0, 0); dummy.scale.set(w, h, d); dummy.updateMatrix(); bld.setMatrixAt(nb, dummy.matrix); bld.setColorAt(nb++, c); };
+  const addB = (x, z, w, h, d, c, y0 = C.y) => { anim.blds.push([x, z, w, d, y0 + h]); dummy.position.set(x, y0 + h / 2, z); dummy.rotation.set(0, 0, 0); dummy.scale.set(w, h, d); dummy.updateMatrix(); bld.setMatrixAt(nb, dummy.matrix); bld.setColorAt(nb++, c); };
   for (let bi = -2; bi <= 2; bi++) for (let bj = -2; bj <= 2; bj++) {
     const bx = C.x + bi * P, bz = C.z + bj * P, dc = Math.hypot(bi * P, bj * P);
     if (dc + BH * 1.42 > C.r * 0.97) continue;
@@ -1068,6 +1133,7 @@ function buildCity(rnd) {
   mk(dyn, geoS, new THREE.MeshStandardMaterial({ color: 0xdff2ff, transparent: true, opacity: 0.55, roughness: 0.1 }), 1.1, 0.6, 1.1, pk.x, C.y + 3.6, pk.z, false);
   buildTraffic(rnd);
   buildPeople(rnd);
+  buildHero(rnd);
 }
 /* ---------- follower name tags over walkers ---------- */
 function tagSprite(text, sub) {
@@ -1508,9 +1574,10 @@ function updateCreatures(dt, t) {
   }
   const nearCity = Math.hypot(cx - CITY.x, cz - CITY.z) < 650;
   for (const m of [carBody, carTop, carGlass, carWheel, carHub, carHead, carTail, sigPole, sigBox, sigLamp]) m.visible = nearCity;
-  if (!nearCity) { for (const p of people) { p.h.g.visible = false; if (p.tag) p.tag.visible = false; } for (const tb of anim.turbines) tb.rot.rotation.z += tb.sp * dt; for (const b of anim.beams) b.rotation.y += dt * 0.9; return; }
+  if (!nearCity) { if (hero.h) { hero.h.g.visible = hero.web.visible = hero.tag.visible = false; } for (const p of people) { p.h.g.visible = false; if (p.tag) p.tag.visible = false; } for (const tb of anim.turbines) tb.rot.rotation.z += tb.sp * dt; for (const b of anim.beams) b.rotation.y += dt * 0.9; return; }
   updateTraffic(dt);
   updatePeople(dt, t);
+  updateHero(dt, t);
   for (const tb of anim.turbines) tb.rot.rotation.z += tb.sp * dt;
   for (const b of anim.beams) b.rotation.y += dt * 0.9;
 }
@@ -1838,7 +1905,7 @@ function frame(now) {
 }
 document.addEventListener('visibilitychange', () => { last = performance.now(); Q.acc = 0; Q.frames = 0; Q.cool = 2; });
 
-window.__w = { people, anim, CITY, P, train, cam, PV0, get T() { return T; }, set T(v) { T = v; }, startCine, stopCine, tick: d => tick(d), setPlanet: v => { planetMode = v; }, snap: () => cv.toDataURL('image/jpeg', 0.93), get cine() { return cine; } };
+window.__w = { hero, people, anim, CITY, P, train, cam, PV0, get T() { return T; }, set T(v) { T = v; }, startCine, stopCine, tick: d => tick(d), setPlanet: v => { planetMode = v; }, snap: () => cv.toDataURL('image/jpeg', 0.93), get cine() { return cine; } };
 setTimeout(() => {
   build(Math.floor(Math.random() * 99999) + 1);
   lighting();
