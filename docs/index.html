@@ -647,13 +647,13 @@ function stall(kind, x, z, yaw, rnd) {
     mk(g, geoB, M(cc), 2.1, 0.06, 1.3, 0, 2.3, 0.75).rotation.x = 0.18;
     mk(g, geoB, M(0xf3efe4), 2.1, 0.25, 0.02, 0, 2.15, 1.4, false);
     if (kind === 'flowers') for (let i = 0; i < 6; i++) mk(g, geoS, M([0xe2534a, 0xf2d54b, 0xf29bd0, 0xffffff, 0xb57be0][i % 5]), 0.14, 0.1, 0.14, -0.7 + i * 0.28, 1.0, 0.9, false);
-    if (kind === 'cafe') { for (const sx of [-1.6, 1.8]) { mk(g, geoCyl, M(0xdddddd), 0.35, 0.04, 0.35, sx, 0.75, 2.4); mk(g, geoCyl, metal, 0.03, 0.75, 0.03, sx, 0.37, 2.4); mk(g, geoCyl, M(0xe5b52b), 0.9, 0.05, 0.9, sx, 2.1, 2.4).rotation.z = 0.02; mk(g, geoCyl, metal, 0.02, 1.4, 0.02, sx, 1.4, 2.4); } }
+    if (kind === 'cafe') { for (const sx of [-2.4, 2.5]) { mk(g, geoCyl, M(0xdddddd), 0.35, 0.04, 0.35, sx, 0.75, 0.6); mk(g, geoCyl, metal, 0.03, 0.75, 0.03, sx, 0.37, 0.6); mk(g, geoCyl, M(0xe5b52b), 0.9, 0.05, 0.9, sx, 2.1, 0.6); mk(g, geoCyl, metal, 0.02, 1.4, 0.02, sx, 1.4, 0.6); } }
     if (kind === 'food') { mk(g, geoCyl, M(0x333333, { metalness: 0.6 }), 0.3, 0.1, 0.3, 0.3, 1.0, 0.9); mk(g, geoS, glowMat(0xffa040, 0xff7020, 1.5), 0.25, 0.05, 0.25, 0.3, 1.07, 0.9, false); }
   } else if (kind === 'site') {
-    for (const [sx, sz] of [[-2, 1], [2, 1], [-2, 3], [2, 3]]) mk(g, geoCyl, metal, 0.05, 4.5, 0.05, sx, 2.25, sz);
-    for (const y of [1.5, 3, 4.4]) { mk(g, geoB, wood, 4.2, 0.08, 2.2, 0, y, 2); mk(g, geoB, M(0xf5c400), 4.2, 0.05, 0.05, 0, y + 0.5, 1); }
-    for (let i = 0; i < 4; i++) { const c = mk(g, geoCone, M(0xff6a13), 0.15, 0.45, 0.15, -1.8 + i * 1.2, 0.22, -0.2); mk(g, geoCyl, M(0xffffff), 0.1, 0.06, 0.1, -1.8 + i * 1.2, 0.25, -0.2, false); }
-    mk(g, geoB, M(0x8d8d8d), 1.2, 0.5, 0.8, 1.2, 0.25, -1.2);
+    for (const [sx, sz] of [[-2, 0.6], [2, 0.6], [-2, 1.8], [2, 1.8]]) mk(g, geoCyl, metal, 0.05, 4.5, 0.05, sx, 2.25, sz);
+    for (const y of [1.5, 3, 4.4]) { mk(g, geoB, wood, 4.2, 0.08, 1.3, 0, y, 1.2); mk(g, geoB, M(0xf5c400), 4.2, 0.05, 0.05, 0, y + 0.5, 0.55); }
+    for (let i = 0; i < 4; i++) { mk(g, geoCone, M(0xff6a13), 0.15, 0.45, 0.15, -2.6 + (i > 1 ? 5.2 : 0), 0.22, -0.4 + (i % 2) * 1.2); mk(g, geoCyl, M(0xffffff), 0.1, 0.06, 0.1, -2.6 + (i > 1 ? 5.2 : 0), 0.25, -0.4 + (i % 2) * 1.2, false); }
+    mk(g, geoB, M(0x8d8d8d), 0.9, 0.45, 0.6, 1.3, 0.22, 1.2);
   } else if (kind === 'stage') {
     mk(g, geoCyl, M(0x2b2b2b), 0.25, 0.4, 0.25, 0.6, 0.2, 0.5); mk(g, geoB, M(0x333333), 0.5, 0.06, 0.4, -0.6, 0.03, 0.6);
   } else if (kind === 'wall') {
@@ -715,7 +715,7 @@ function buildPeople(rnd) {
       // face away from the road: the stall sits on the building side
       const outx = work.l.ax === 'x' ? 0 : work.l.sd, outz = work.l.ax === 'x' ? work.l.sd : 0;
       wyaw = Math.atan2(outx, outz);
-      if (job.stall !== 'route' && job.stall !== 'cross') stall(job.stall, wx - outx * 0.2, wz - outz * 0.2, Math.atan2(-outx, -outz), rnd);
+      if (job.stall !== 'route' && job.stall !== 'cross') stall(job.stall, wx + outx * 0.1, wz + outz * 0.1, Math.atan2(outx, outz), rnd);
       if (job.stall === 'cross') wyaw = Math.atan2(-outx, -outz);
     }
     const p = {
@@ -832,7 +832,7 @@ function updatePeople(dt, t) {
         const hg = 0.32 * Math.max(1, d / 10);
         p.tag.scale.set(hg * p.tag.userData.k, hg, 1);
         p.tag.position.set(p.x, CITY.y + 0.3 + 2.15 * h.tall + 0.35 + hg * 0.6, p.z);
-        p.tag.material.opacity = a;
+        p.tag.material.opacity = a; p.tag.material.depthTest = d > 45;
       }
     }
   }
