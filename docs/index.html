@@ -75,7 +75,7 @@ input[type=range]{width:100%;accent-color:#ffd36b;height:28px}
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/Water.js"></script>
 <script>
 /* FOLLOWER NAMES: edit this list (or put a names.json array next to this file) to tag walkers in the city */
-window.CODEWORLD_NAMES = ["@ai_gotcrazy", "your name here", "follow = join", "comment CODEWORLD", "@you?", "next: you"];
+window.CODEWORLD_NAMES = ["@raxy_65", "@dhan_raj_m", "@rachid_afouzi", "@ndigirigijohn", "@meesho_hub4048", "@nagarajvs___", "@naderamro", "@aiskilldrops", "@sanika_j_gowda", "@theoverexplained", "@anshuman_tripathy12", "@songproiq", "@we_skillnexa", "@devsafari.ai", "@the_devil_from_lux", "@mystery_of_mister", "@mekaca.n", "@itachiuchiha_official_", "@_jjesse_j", "@mohammad14o5"];
 </script>
 <script>
 {
@@ -651,7 +651,7 @@ function tagSprite(text) {
 function buildNameTags() {
   for (const p of anim.peds) p.tag = null;
   if (!NAMES.length) return;
-  const n = Math.min(TAGMAX, anim.peds.length, Math.max(NAMES.length, Math.min(anim.peds.length, 24)));
+  const n = Math.min(TAGMAX, anim.peds.length, NAMES.length);
   for (let i = 0; i < n; i++) {
     const sp = tagSprite(NAMES[i % NAMES.length]); dyn.add(sp); anim.peds[i].tag = sp;
   }
