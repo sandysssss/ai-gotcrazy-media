@@ -74,6 +74,10 @@ input[type=range]{width:100%;accent-color:#ffd36b;height:28px}
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/Sky.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/Water.js"></script>
 <script>
+/* FOLLOWER NAMES: edit this list (or put a names.json array next to this file) to tag walkers in the city */
+window.CODEWORLD_NAMES = ["@ai_gotcrazy", "your name here", "follow = join", "comment CODEWORLD", "@you?", "next: you"];
+</script>
+<script>
 {
 const $ = s => document.querySelector(s);
 const coarse = matchMedia('(pointer:coarse)').matches;
@@ -626,7 +630,35 @@ function buildCity(rnd) {
     pedBody.setColorAt(i, [L(0xc0392b), L(0x2c3e50), L(0xecf0f1), L(0x27ae60), L(0x8e44ad), L(0xd68910), L(0x5d6d7e)][Math.floor(rnd() * 7)]);
   }
   pedLeg.count = pedBody.count = pedHead.count = NP; if (pedBody.instanceColor) pedBody.instanceColor.needsUpdate = true;
+  buildNameTags();
 }
+/* ---------- follower name tags over walkers ---------- */
+let NAMES = (window.CODEWORLD_NAMES || []).slice();
+const TAGMAX = coarse ? 40 : 80;
+function tagSprite(text) {
+  const c = document.createElement('canvas'), x = c.getContext('2d'), fs = 44;
+  x.font = `700 ${fs}px Sora, system-ui, sans-serif`;
+  const w = Math.ceil(x.measureText(text).width) + 36, h = fs + 24;
+  c.width = w; c.height = h;
+  x.font = `700 ${fs}px Sora, system-ui, sans-serif`;
+  x.fillStyle = 'rgba(10,14,22,0.72)';
+  const r = h / 2; x.beginPath(); x.moveTo(r, 0); x.arcTo(w, 0, w, h, r); x.arcTo(w, h, 0, h, r); x.arcTo(0, h, 0, 0, r); x.arcTo(0, 0, w, 0, r); x.fill();
+  x.fillStyle = '#ffffff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, w / 2, h / 2 + 2);
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4;
+  const m = new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, fog: false });
+  const sp = new THREE.Sprite(m); sp.userData.k = w / h; sp.renderOrder = 5; return sp;
+}
+function buildNameTags() {
+  for (const p of anim.peds) p.tag = null;
+  if (!NAMES.length) return;
+  const n = Math.min(TAGMAX, anim.peds.length, Math.max(NAMES.length, Math.min(anim.peds.length, 24)));
+  for (let i = 0; i < n; i++) {
+    const sp = tagSprite(NAMES[i % NAMES.length]); dyn.add(sp); anim.peds[i].tag = sp;
+  }
+}
+fetch('names.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(a => {
+  if (Array.isArray(a) && a.length) { NAMES = a.map(String).filter(Boolean).slice(0, 500); if (anim.peds.length) buildNameTags(); }
+}).catch(() => {});
 
 /* ---------- landmarks: lighthouse, wind turbines ---------- */
 function buildLandmarks(rnd) {
@@ -1045,7 +1077,7 @@ function updateCreatures(dt, t) {
   }
   const nearCity = Math.hypot(cx - CITY.x, cz - CITY.z) < 650;
   carBody.visible = carTop.visible = pedLeg.visible = pedBody.visible = pedHead.visible = nearCity;
-  if (!nearCity) { for (const tb of anim.turbines) tb.rot.rotation.z += tb.sp * dt; for (const b of anim.beams) b.rotation.y += dt * 0.9; return; }
+  if (!nearCity) { for (const p of anim.peds) if (p.tag) p.tag.visible = false; for (const tb of anim.turbines) tb.rot.rotation.z += tb.sp * dt; for (const b of anim.beams) b.rotation.y += dt * 0.9; return; }
   // cars
   anim.cars.forEach((c, i) => {
     c.s += c.dir * c.v * dt;
@@ -1065,6 +1097,17 @@ function updateCreatures(dt, t) {
     dummy.position.set(x, y + 0.45 * p.h, z); dummy.scale.set(0.2, 0.9 * p.h, 0.2); dummy.updateMatrix(); pedLeg.setMatrixAt(i, dummy.matrix);
     dummy.position.set(x, y + 1.25 * p.h, z); dummy.scale.set(0.23, 0.68 * p.h, 0.23); dummy.updateMatrix(); pedBody.setMatrixAt(i, dummy.matrix);
     dummy.position.set(x, y + 1.75 * p.h, z); dummy.scale.set(0.14, 0.16, 0.14); dummy.updateMatrix(); pedHead.setMatrixAt(i, dummy.matrix);
+    if (p.tag) {
+      const d = Math.hypot(x - cam.position.x, y - cam.position.y, z - cam.position.z);
+      const a = 1 - ss(70, 160, d);
+      p.tag.visible = a > 0.02;
+      if (p.tag.visible) {
+        const hgt = 0.55 * Math.max(1, d / 22);
+        p.tag.scale.set(hgt * p.tag.userData.k, hgt, 1);
+        p.tag.position.set(x, y + 2.15 * p.h + hgt * 0.6, z);
+        p.tag.material.opacity = a;
+      }
+    }
   });
   pedLeg.instanceMatrix.needsUpdate = pedBody.instanceMatrix.needsUpdate = pedHead.instanceMatrix.needsUpdate = true;
   for (const tb of anim.turbines) tb.rot.rotation.z += tb.sp * dt;
