@@ -690,6 +690,9 @@ function route(A, B) { // A, B = {l, t}
   }
   return best || [pa, pb];
 }
+function inSlab(x, z) { const bx = Math.round((x - CITY.x) / 44) * 44 + CITY.x, bz = Math.round((z - CITY.z) / 44) * 44 + CITY.z; return Math.abs(x - bx) < 16 && Math.abs(z - bz) < 16; }
+function roadAt(x, z) { for (const r of roads) { const a = r.ax === 'x' ? z : x, t = r.ax === 'x' ? x - r.c : z - r.c; if (Math.abs(a - r.f) < 6.05 && Math.abs(t) < r.half) return r; } return null; }
+const groundY = (x, z) => inSlab(x, z) ? CITY.y + 0.3 : CITY.y + 0.08;
 const pathLen = p => { let L = 0; for (let i = 1; i < p.length; i++) L += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); return L; };
 function buildPeople(rnd) {
   for (const p of people) { if (p.tag) { p.tag.material.map.dispose(); p.tag.material.dispose(); } }
@@ -697,7 +700,7 @@ function buildPeople(rnd) {
   sidewalks = [];
   for (const r of roads) for (const sd of [-1, 1]) sidewalks.push({ ax: r.ax, f: r.f + sd * SW, c: r.c, half: Math.sqrt(Math.max(0, (CITY.r * 0.98) ** 2 - (r.f + sd * SW - (r.ax === 'x' ? CITY.z : CITY.x)) ** 2)) - 2, sd, r });
   const pk = anim.park;
-  const spot = (maxR, minR = 0) => { for (let k = 0; k < 200; k++) { const l = sidewalks[Math.floor(rnd() * sidewalks.length)], t = (rnd() * 2 - 1) * (l.half - 4); const [x, z] = swPoint(l, t); const d = Math.hypot(x - pk.x, z - pk.z); if (d < maxR && d > minR) return { l, t }; } const l = sidewalks[0]; return { l, t: 0 }; };
+  const spot = (maxR, minR = 0) => { for (let k = 0; k < 200; k++) { const l = sidewalks[Math.floor(rnd() * sidewalks.length)], t = (rnd() * 2 - 1) * (l.half - 4); const [x, z] = swPoint(l, t); const d = Math.hypot(x - pk.x, z - pk.z); if (d < maxR && d > minR && inSlab(x, z) && !roads.some(r => Math.abs((r.ax === 'x' ? z : x) - r.f) < 10.5 && r.ax !== l.ax)) return { l, t }; } const l = sidewalks[0]; return { l, t: 0 }; };
   const used = [];
   const farFrom = (s, m) => { const [x, z] = swPoint(s.l, s.t); return used.every(([ux, uz]) => Math.hypot(ux - x, uz - z) > m); };
   const n = Math.min(NAMES.length, coarse ? 40 : 80);
@@ -792,23 +795,28 @@ function updatePeople(dt, t) {
     if (p.mode === 'walk' && p.path) {
       const late = goal === 'work' && hr > p.start; const sp = p.speed * (late ? 1.6 : 1);
       let step = sp * dt;
+      if (p.seg < p.path.length) { // wait at the kerb until cars on the road ahead have red
+        const [tx, tz] = p.path[p.seg], dx = tx - p.x, dz = tz - p.z, d = Math.hypot(dx, dz) || 1;
+        const nx = p.x + dx / d * 0.6, nz = p.z + dz / d * 0.6, rAhead = roadAt(nx, nz);
+        if (rAhead && !roadAt(p.x, p.z) && (sigState(rAhead.ax) !== 'r' || anim.cars.some(c => c.r === rAhead && c.v > 0.3 && Math.hypot(c.x - p.x, c.z - p.z) < 16))) { step = 0; p.waiting = true; const ty = Math.atan2(dx, dz); let dy = ty - p.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); p.yaw += dy * Math.min(1, dt * 8); } else p.waiting = false;
+      }
       while (step > 0 && p.seg < p.path.length) {
         const [tx, tz] = p.path[p.seg], dx = tx - p.x, dz = tz - p.z, d = Math.hypot(dx, dz);
         if (d <= step) { p.x = tx; p.z = tz; step -= d; p.seg++; }
         else { p.x += dx / d * step; p.z += dz / d * step; const ty = Math.atan2(dx, dz); let dy = ty - p.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); p.yaw += dy * Math.min(1, dt * 8); step = 0; }
       }
       if (p.seg >= p.path.length) { p.mode = 'arrived'; p.path = null; }
-      moving = p.mode === 'walk'; p.ph += dt * sp * 4.2;
+      moving = p.mode === 'walk' && !p.waiting; if (moving) p.ph += dt * sp * 4.2;
       p.run = late;
     }
     if (p.mode === 'arrived' && p.goal === 'park') {
       p.wt = (p.wt || 0) - dt;
-      if (p.wt <= 0) { const pk = anim.park, a = Math.random() * 6.28, r = 6 + Math.random() * 6; p.wander = [pk.x + Math.cos(a) * r, pk.z + Math.sin(a) * r]; p.wt = 4 + Math.random() * 6; }
+      if (p.wt <= 0) { const pk = anim.park; for (let k = 0; k < 12; k++) { const a = Math.random() * 6.28, r = 5 + Math.random() * 9, wx = pk.x + Math.cos(a) * r, wz = pk.z + Math.sin(a) * r; if ((anim.parkTrees || []).every(([tx, tz]) => Math.hypot(tx - wx, tz - wz) > 2.2)) { p.wander = [wx, wz]; break; } } p.wt = 4 + Math.random() * 6; }
       if (p.wander) { const dx = p.wander[0] - p.x, dz = p.wander[1] - p.z, d = Math.hypot(dx, dz); if (d > 0.3) { p.x += dx / d * 1.0 * dt; p.z += dz / d * 1.0 * dt; let dy = Math.atan2(dx, dz) - p.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); p.yaw += dy * Math.min(1, dt * 5); moving = true; p.ph += dt * 4.2; p.run = false; } }
     }
     if (p.mode === 'arrived' && p.goal === 'work' && p.job.act === 'carry' && p.work.l) { // courier: deliver along the street
       p.ct = (p.ct || 0) - dt;
-      if (p.ct <= 0) { const l = p.work.l, tt = Math.max(-l.half + 3, Math.min(l.half - 3, p.work.t + (Math.random() * 2 - 1) * 25)); p.wander = swPoint(l, tt); p.ct = 8 + Math.random() * 6; }
+      if (p.ct <= 0) { const l = p.work.l, tt = Math.max(-l.half + 3, Math.min(l.half - 3, p.work.t + (Math.random() * 2 - 1) * 25)); const q = swPoint(l, tt); let ok = true; for (let k = 1; k <= 10; k++) if (roadAt(p.x + (q[0] - p.x) * k / 10, p.z + (q[1] - p.z) * k / 10)) ok = false; if (ok) p.wander = q; p.ct = ok ? 8 + Math.random() * 6 : 0.2; }
       if (p.wander) { const dx = p.wander[0] - p.x, dz = p.wander[1] - p.z, d = Math.hypot(dx, dz); if (d > 0.3) { p.x += dx / d * 1.7 * dt; p.z += dz / d * 1.7 * dt; p.yaw = Math.atan2(dx, dz); moving = true; p.ph += dt * 7; p.run = false; } }
     }
     const home = p.goal === 'home' && p.mode === 'arrived', asleep = home && (hr < ROUTINE.wake || hr >= ROUTINE.sleep);
@@ -817,7 +825,15 @@ function updatePeople(dt, t) {
     h.g.visible = vis;
     if (p.tag) p.tag.visible = false;
     if (!vis) continue;
-    h.g.position.set(p.x, CITY.y + 0.3, p.z);
+    // keep personal space: slide sideways around other people and park trees
+    let ox = 0, oz = 0;
+    for (const o of people) { if (o === p || !o.h.g.visible) continue; const dx = p.x - o.x, dz = p.z - o.z, dd = Math.hypot(dx, dz); if (dd < 0.9 && dd > 1e-3) { const k = (0.9 - dd) / dd * (moving ? 0.9 : 0.5); ox += dx * k; oz += dz * k; } else if (dd <= 1e-3) { ox += 0.4; } }
+    for (const [tx, tz] of anim.posts || []) { const dx = p.x - tx, dz = p.z - tz, dd = Math.hypot(dx, dz); if (dd < 0.75 && dd > 1e-3) { const k = (0.75 - dd) / dd; ox += dx * k; oz += dz * k; } }
+    if (p.goal === 'park') for (const [tx, tz] of anim.parkTrees || []) { const dx = p.x - tx, dz = p.z - tz, dd = Math.hypot(dx, dz); if (dd < 1.4 && dd > 1e-3) { const k = (1.4 - dd) / dd; ox += dx * k; oz += dz * k; } }
+    p.ox = (p.ox || 0) + (Math.max(-0.8, Math.min(0.8, ox)) - (p.ox || 0)) * Math.min(1, dt * 4); p.oz = (p.oz || 0) + (Math.max(-0.8, Math.min(0.8, oz)) - (p.oz || 0)) * Math.min(1, dt * 4);
+    const rx = p.x + p.ox, rz = p.z + p.oz, gy = groundY(rx, rz); p.rx = rx; p.rz = rz;
+    p.gy = p.gy === undefined ? gy : p.gy + (gy - p.gy) * Math.min(1, dt * 12);
+    h.g.position.set(rx, p.gy, rz);
     if (!moving && p.mode === 'arrived' && p.goal === 'work') { let dy = p.wyaw - p.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); p.yaw += dy * Math.min(1, dt * 4); }
     h.g.rotation.y = p.yaw;
     if (d < 120) {
@@ -831,12 +847,23 @@ function updatePeople(dt, t) {
       if (p.tag.visible) {
         const hg = 0.32 * Math.max(1, d / 10);
         p.tag.scale.set(hg * p.tag.userData.k, hg, 1);
-        p.tag.position.set(p.x, CITY.y + 0.3 + 2.15 * h.tall + 0.35 + hg * 0.6, p.z);
-        p.tag.material.opacity = a; p.tag.material.depthTest = d > 45;
+        p.tag.position.set(rx, p.gy + 2.15 * h.tall + 0.35 + hg * 0.6, rz);
+        p.tag.userData.a = a; p.tag.userData.d = d; p.tag.material.depthTest = d > 45;
       }
     }
   }
+  // tags never stack: a tag that overlaps a nearer one on screen fades out
+  const th = Math.tan(cam.fov * Math.PI / 360), rects = [], v3 = tagV3;
+  for (const p of people.filter(q => q.tag && q.tag.visible).sort((x, y) => x.tag.userData.d - y.tag.userData.d)) {
+    const tg = p.tag, dd = tg.userData.d; v3.copy(tg.position).project(cam);
+    const hh = tg.scale.y / (2 * dd * th) * 0.9, hw = tg.scale.x / (2 * dd * th * cam.aspect) * 0.9;
+    const hit = v3.z < 1 && rects.some(([x, y, w, h]) => Math.abs(v3.x - x) < hw + w && Math.abs(v3.y - y) < hh + h);
+    if (!hit) rects.push([v3.x, v3.y, hw, hh]);
+    tg.userData.f = (tg.userData.f ?? 1) + ((hit ? 0 : 1) - (tg.userData.f ?? 1)) * Math.min(1, dt * 6);
+    tg.material.opacity = tg.userData.a * tg.userData.f; tg.visible = tg.material.opacity > 0.03;
+  }
 }
+const tagV3 = new THREE.Vector3();
 /* ---------- traffic: cars with wheels, lights, braking and signals ---------- */
 const NCMAX = 80;
 const carMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3, metalness: 0.55 });
@@ -858,16 +885,20 @@ const signals = [];
 let sigT = 0;
 const SIGC = 22; // seconds per full cycle
 function sigState(ax) { // 'g', 'y' or 'r' for cars driving along axis ax
-  const u = (sigT % SIGC) / SIGC, xs = u < 0.42 ? 'g' : u < 0.48 ? 'y' : 'r', zs = u >= 0.5 && u < 0.92 ? 'g' : u >= 0.92 && u < 0.98 ? 'y' : 'r';
+  const u = (sigT % SIGC) / SIGC, xs = u < 0.36 ? 'g' : u < 0.42 ? 'y' : 'r', zs = u >= 0.52 && u < 0.86 ? 'g' : u >= 0.86 && u < 0.92 ? 'y' : 'r';
   return ax === 'x' ? xs : zs;
 }
 function buildTraffic(rnd) {
   anim.cars.length = 0;
   const NC = coarse ? 36 : 60;
   const CC = [0xb8202a, 0xf2f2f2, 0x1a1d22, 0x2b5ea8, 0x9aa1a8, 0xe5b52b, 0x1f6b4a, 0x6d2e7a, 0xd9d4c8].map(L);
+  for (const r of roads) { r.crossAll = roads.filter(o => o.ax !== r.ax).map(o => o.f - r.c).filter(t => Math.abs(t) < r.half + 6); r.cross = r.crossAll.filter(t => Math.abs(t) < r.half - 8); r.endS = r.half - 5; for (const t of r.crossAll) if (Math.abs(t) + 12 > r.endS) r.endS = Math.min(r.endS, Math.abs(t) - 13); }
   for (let i = 0; i < NC; i++) {
     const r = roads[Math.floor(rnd() * roads.length)], dir = rnd() < 0.5 ? 1 : -1, kind = rnd() < 0.2 ? 'van' : rnd() < 0.25 ? 'taxi' : 'car';
-    anim.cars.push({ r, dir, s: (rnd() * 2 - 1) * (r.half - 8), v: 6 + rnd() * 4, vmax: 9 + rnd() * 4, acc: 0, pitch: 0, spin: 0, kind, brake: false });
+    let s0 = 0, okS = false;
+    for (let k = 0; k < 30 && !okS; k++) { s0 = (rnd() * 2 - 1) * (r.endS - 6); okS = anim.cars.every(o => o.r !== r || o.dir !== dir || Math.abs(o.s - s0) > 12) && !r.crossAll.some(t => Math.abs(t - s0) < 14); }
+    if (!okS) { i--; if (anim.cars.length && rnd() < 0.02) break; continue; }
+    anim.cars.push({ r, dir, s: s0, v: 0, vmax: 9 + rnd() * 4, acc: 0, pitch: 0, spin: 0, kind, brake: false });
     const c = kind === 'taxi' ? L(0xf2c014) : kind === 'van' ? L(0xe8e8e4) : CC[Math.floor(rnd() * CC.length)];
     carBody.setColorAt(i, c); carTop.setColorAt(i, c);
   }
@@ -886,13 +917,12 @@ function buildTraffic(rnd) {
       dummy.position.set(px, CITY.y + 1.8, pz); dummy.scale.set(0.08, 3.6, 0.08); dummy.updateMatrix(); sigPole.setMatrixAt(k, dummy.matrix);
       dummy.position.set(px, CITY.y + 3.7, pz); dummy.scale.set(0.3, 0.75, 0.3); dummy.updateMatrix(); sigBox.setMatrixAt(k, dummy.matrix);
       dummy.position.set(px, CITY.y + 3.7, pz); dummy.scale.set(0.17, 0.17, 0.17); dummy.updateMatrix(); sigLamp.setMatrixAt(k, dummy.matrix);
-      signals.push({ k, ax, px, pz }); k++;
+      signals.push({ k, ax, px, pz }); k++; anim.posts.push([px, pz]);
     }
   }
   sigPole.count = sigBox.count = sigLamp.count = k;
   for (const m of [sigPole, sigBox, sigLamp]) m.instanceMatrix.needsUpdate = true;
   // stop lines for each road: crossing positions along the road
-  for (const r of roads) r.cross = roads.filter(o => o.ax !== r.ax).map(o => o.f - r.c).filter(t => Math.abs(t) < r.half - 8);
 }
 const SIGCOL = { g: new THREE.Color(0.2, 1.6, 0.5), y: new THREE.Color(1.8, 1.2, 0.1), r: new THREE.Color(1.8, 0.12, 0.1) };
 const TAILC = { on: new THREE.Color(2.2, 0.1, 0.08), off: new THREE.Color(0.5, 0.03, 0.03) }, HEADC = { on: new THREE.Color(2.4, 2.3, 2.0), off: new THREE.Color(0.75, 0.75, 0.7) };
@@ -900,7 +930,7 @@ const mA = new THREE.Matrix4(), mB = new THREE.Matrix4(), qA = new THREE.Quatern
 function carPart(mesh, i, car, ox, oy, oz, sx, sy, sz, rotX = 0) {
   // car frame: position + yaw + suspension pitch
   vP.set(ox, oy, oz).applyEuler(eA.set(car.pitch, 0, 0)).applyAxisAngle(THREE.Object3D.DefaultUp, car.yaw);
-  dummy.position.set(car.x + vP.x, CITY.y + 0.1 + vP.y, car.z + vP.z);
+  dummy.position.set(car.x + vP.x, CITY.y + 0.08 + vP.y, car.z + vP.z);
   dummy.rotation.set(0, 0, 0); dummy.rotateY(car.yaw); dummy.rotateX(car.pitch + rotX);
   dummy.scale.set(sx, sy, sz); dummy.updateMatrix(); mesh.setMatrixAt(i, dummy.matrix);
 }
@@ -914,17 +944,27 @@ function updateTraffic(dt) {
     let gap = 1e9;
     for (const o of cars) if (o !== c && o.r === c.r && o.dir === c.dir) { const g = (o.s - c.s) * c.dir; if (g > 0 && g < gap) gap = g; }
     gap -= 5.5;
+    let hold = 1e9; // distance to a stop line we must not pass
     // red light ahead
     const st = sigState(c.r.ax);
-    if (st !== 'g') for (const t of c.r.cross) { const stop = t - c.dir * 8.5, g = (stop - c.s) * c.dir; if (g > -0.5 && g < 45) { if (st === 'r' || g > c.v * 0.8) gap = Math.min(gap, g); } }
+    // junction box: never enter while a crossing car is inside it
+    for (const t of c.r.crossAll) {
+      const g = (t - c.dir * 10.6 - c.s) * c.dir; if (g < -0.5 || g > 30) continue;
+      const jx = c.r.ax === 'x' ? c.r.c + t : c.r.f, jz = c.r.ax === 'x' ? c.r.f : c.r.c + t;
+      const bx = c.r.ax === 'z' && !c.r.cross.includes(t) ? 16 : 9; // unsignalled rim junctions: z-road yields
+      if (cars.some(o => o.r.ax !== c.r.ax && Math.abs(o.x - jx) < bx && Math.abs(o.z - jz) < bx)) { gap = Math.min(gap, g); hold = Math.min(hold, g); }
+    }
+    if (st !== 'g') for (const t of c.r.cross) { const stop = t - c.dir * 10.6, g = (stop - c.s) * c.dir; if (g > -0.5 && g < 45) { if (st === 'r' || g > c.v * 0.5) { gap = Math.min(gap, g); hold = Math.min(hold, g); } } }
     // end of road: slow down and turn around
-    const endG = (c.r.half - 5) - c.s * c.dir;
+    const endG = c.r.endS - c.s * c.dir;
     let vt = Math.min(c.vmax, Math.sqrt(2 * 5 * Math.max(0, gap - 1.5)), Math.max(2.5, Math.sqrt(2 * 4 * Math.max(0, endG))));
-    const a = Math.max(-7, Math.min(2.6, (vt - c.v) * 1.5));
+    const a = Math.max(-7, Math.min(2.6, (vt - c.v) * 3));
     c.v = Math.max(0, c.v + a * dt); c.acc += (a - c.acc) * Math.min(1, dt * 4);
     c.brake = a < -0.8 || c.v < 0.3;
-    c.s += c.dir * c.v * dt;
-    if (endG < 0.5) { c.dir *= -1; c.v = 2; }
+    c.s += c.dir * Math.max(0, Math.min(c.v * dt, hold));
+    if (hold < 0.05) c.v = 0;
+    for (const o of cars) if (o !== c && o.r === c.r && o.dir === c.dir) { const g = (o.s - c.s) * c.dir; if (g > 0 && g < 6.2) { c.s = o.s - c.dir * 6.2; c.v = Math.min(c.v, o.v); } }
+    if (endG < 0.5) { if (cars.every(o => o === c || o.r !== c.r || o.dir === c.dir || Math.abs(o.s - c.s) > 9)) { c.dir *= -1; c.v = 1.5; } else { c.v = 0; } }
     c.pitch += (-c.acc * 0.012 - c.pitch) * Math.min(1, dt * 6); c.spin += c.v * dt / 0.34;
     const lane = c.dir * 2.6;
     c.x = c.r.ax === 'x' ? c.r.c + c.s : c.r.f + lane; c.z = c.r.ax === 'x' ? c.r.f - lane : c.r.c + c.s;
@@ -952,6 +992,7 @@ function updateTraffic(dt) {
 function buildCity(rnd) {
   const C = CITY, P = 44, BH = 16, Rr = C.r * 0.98;
   roads.length = 0;
+  anim.posts = [];
   // road strips
   const rs = new THREE.InstancedMesh(geoB, M(0x2c2e31, { roughness: 0.9 }), 12), dash = [];
   let ri = 0;
@@ -970,6 +1011,15 @@ function buildCity(rnd) {
   const dm = new THREE.InstancedMesh(geoB, M(0xe9e4d2), dash.length);
   dash.forEach(([x, z, r], i) => { dummy.position.set(x, C.y + 0.1, z); dummy.rotation.set(0, r ? 0 : Math.PI / 2, 0); dummy.scale.set(0.18, 0.02, 3); dummy.updateMatrix(); dm.setMatrixAt(i, dummy.matrix); });
   dyn.add(dm);
+  // zebra crossings on every junction approach, where people cross
+  const zb = [];
+  for (const r of roads) if (r.ax === 'x') for (const o of roads) if (o.ax === 'z' && Math.abs(o.f - r.c) < r.half - 2 && Math.abs(r.f - o.c) < o.half - 2) {
+    const jx = o.f, jz = r.f;
+    for (const sg of [-1, 1]) for (let k = -2.5; k <= 2.5; k++) { zb.push([jx + sg * SW, jz + k * 1.9, 0]); zb.push([jx + k * 1.9, jz + sg * SW, 1]); }
+  }
+  const zm = new THREE.InstancedMesh(geoB, M(0xeeeae0, { roughness: 0.8 }), zb.length);
+  zb.forEach(([x, z, r], i) => { dummy.position.set(x, C.y + 0.095, z); dummy.rotation.set(0, 0, 0); dummy.scale.set(r ? 0.9 : 2.4, 0.02, r ? 2.4 : 0.9); dummy.updateMatrix(); zm.setMatrixAt(i, dummy.matrix); });
+  zm.receiveShadow = true; dyn.add(zm);
   // blocks, buildings, lamps
   const slabs = new THREE.InstancedMesh(geoB, M(0x9b978e, { roughness: 0.9 }), 30);
   const bld = new THREE.InstancedMesh(geoB, bldMat, 260);
@@ -986,7 +1036,7 @@ function buildCity(rnd) {
     dummy.position.set(bx, C.y + 0.15, bz); dummy.rotation.set(0, 0, 0); dummy.scale.set(BH * 2, 0.3, BH * 2); dummy.updateMatrix();
     slabs.setMatrixAt(ns, dummy.matrix); slabs.setColorAt(ns++, park ? L(0x4f6e2e) : L(0xa19d94));
     for (const [sx, sz] of [[1,1],[1,-1],[-1,1],[-1,-1]]) {
-      dummy.position.set(bx + sx * (BH - 1), C.y + 3.3, bz + sz * (BH - 1)); dummy.scale.set(0.12, 6, 0.12); dummy.updateMatrix(); poles.setMatrixAt(nl, dummy.matrix);
+      dummy.position.set(bx + sx * (BH - 1), C.y + 3.3, bz + sz * (BH - 1)); dummy.scale.set(0.12, 6, 0.12); dummy.updateMatrix(); poles.setMatrixAt(nl, dummy.matrix); anim.posts.push([bx + sx * (BH - 1), bz + sz * (BH - 1)]);
       dummy.position.y = C.y + 6.4; dummy.scale.set(0.35, 0.25, 0.35); dummy.updateMatrix(); heads.setMatrixAt(nl++, dummy.matrix);
     }
     if (park) { anim.park = { x: bx, z: bz, r: BH - 3 }; continue; }
@@ -1361,7 +1411,7 @@ function build(seed) {
     putTree(x, h, z, 0.75 + rnd() * 0.8, h > 16 || rnd() < 0.3);
   }
   const pk = anim.park;
-  for (let i = 0; i < 10; i++) { const a = i * 0.628 + rnd() * 0.3, r = 8 + rnd() * 4; putTree(pk.x + Math.cos(a) * r, CITY.y + 0.7, pk.z + Math.sin(a) * r, 0.55 + rnd() * 0.25, false); }
+  anim.parkTrees = []; for (let i = 0; i < 10; i++) { const a = i * 0.628 + rnd() * 0.3, r = 8 + rnd() * 4; const tx = pk.x + Math.cos(a) * r, tz = pk.z + Math.sin(a) * r; anim.parkTrees.push([tx, tz]); putTree(tx, CITY.y + 0.7, tz, 0.55 + rnd() * 0.25, false); }
   trunks.count = nt; pines.count = np; broad.count = nb;
   let nk = 0;
   for (let k = 0; k < 6000 && nk < 900; k++) {
@@ -1630,7 +1680,12 @@ $('#fly').addEventListener('click', () => { P.fly = !P.fly; if (P.fly && P.ride)
 $('#ride').addEventListener('click', () => {
   P.ride = !P.ride; setPressed('#ride', P.ride);
   if (P.ride) { P.fly = false; setPressed('#fly', false); P.yaw = 0; P.pitch = -0.05; }
-  else { P.x = cam.position.x; P.z = cam.position.z; P.yaw = camYaw; }
+  else { // step off the train to the side of the track, never onto the rails
+    P.x = cam.position.x; P.z = cam.position.z; P.yaw = camYaw;
+    const nx = Math.cos(camYaw), nz = -Math.sin(camYaw); let off = false;
+    for (let d = 6; d <= 40 && !off; d += 2) for (const sg of [1, -1]) { const x = P.x + nx * d * sg, z = P.z + nz * d * sg; if (!trackNear(x, z) && H(x, z) > WATER + 0.3) { P.x = x; P.z = z; P.y = H(x, z) + 1.7; off = true; break; } }
+    if (!off) { P.fly = true; setPressed('#fly', true); P.y = cam.position.y + 10; } // over the sea bridge: hover instead
+  }
 });
 $('#planet').addEventListener('click', () => {
   planetMode = !planetMode; setPressed('#planet', planetMode);
