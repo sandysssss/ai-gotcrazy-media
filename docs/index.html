@@ -1102,9 +1102,9 @@ function updateCreatures(dt, t) {
       const a = 1 - ss(70, 160, d);
       p.tag.visible = a > 0.02;
       if (p.tag.visible) {
-        const hgt = 0.75 * Math.max(1, d / 15);
+        const hgt = 0.32 * Math.max(1, d / 10);
         p.tag.scale.set(hgt * p.tag.userData.k, hgt, 1);
-        p.tag.position.set(x, y + 2.15 * p.h + hgt * 0.6, z);
+        p.tag.position.set(x, y + 2.0 * p.h + hgt * 0.6, z);
         p.tag.material.opacity = a;
       }
     }
