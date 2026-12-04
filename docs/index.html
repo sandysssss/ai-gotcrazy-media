@@ -316,7 +316,14 @@ const pineGeo = merge([[2.9,3.6,3.6],[2.6,3.4,5.0],[2.2,3.2,6.4],[1.8,3.0,7.7],[
 const leafGeo = merge([[2.4,0,5.6,0],[1.9,1.8,4.8,0.7],[2.0,-1.5,5.0,-1.1],[1.7,0.4,7.2,0.5],[1.6,-0.9,6.6,1.4],[1.5,1.3,6.4,-1.3],[1.4,-2.0,4.4,0.9]]
   .map(([r, x, y, z]) => lumpy(new THREE.IcosahedronGeometry(r, 2).translate(x, y, z), 0.28)));
 const MAXT = coarse ? 2600 : 5000;
-const leafMat = () => new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85, side: THREE.DoubleSide });
+const windT = { value: 0 };
+const leafMat = () => { const m = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85, side: THREE.DoubleSide });
+  m.onBeforeCompile = s => { s.uniforms.uWind = windT; s.vertexShader = 'uniform float uWind;\n' + s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+    vec3 ip = vec3(instanceMatrix[3][0], 0.0, instanceMatrix[3][2]);
+    float hh = max(0.0, position.y - 2.5) / 9.0;
+    float w = sin(uWind * 1.3 + ip.x * 0.05 + ip.z * 0.03) * 0.6 + sin(uWind * 2.7 + ip.z * 0.11) * 0.25 + sin(uWind * 7.0 + position.x * 2.0 + position.z) * 0.06;
+    transformed.x += w * 0.35 * hh * hh; transformed.z += cos(uWind * 1.1 + ip.x * 0.07) * 0.18 * hh * hh;`); };
+  return m; };
 const trunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.2, 0.42, 5.5, 9).translate(0, 2.7, 0), new THREE.MeshStandardMaterial({ color: L(0x5a4634), roughness: 1 }), MAXT);
 const pines = new THREE.InstancedMesh(pineGeo, leafMat(), MAXT);
 const broad = new THREE.InstancedMesh(leafGeo, leafMat(), MAXT);
@@ -516,16 +523,16 @@ const bldMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.75
 const winU = { value: 0 };
 bldMat.onBeforeCompile = s => {
   s.uniforms.uNight = winU;
-  s.vertexShader = 'varying vec3 vW; varying vec3 vNw; varying float vSeed;\n' + s.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
+  s.vertexShader = 'varying vec3 vW; varying vec3 vNw; varying float vSeed; varying float vTop; varying float vBot;\n' + s.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
     vec4 wp = vec4(transformed, 1.0);
     #ifdef USE_INSTANCING
-      wp = instanceMatrix * wp; vSeed = instanceMatrix[3].x * 0.37 + instanceMatrix[3].z * 0.91;
+      wp = instanceMatrix * wp; vSeed = instanceMatrix[3].x * 0.37 + instanceMatrix[3].z * 0.91; vTop = instanceMatrix[3].y + 0.5 * length(instanceMatrix[1].xyz); vBot = instanceMatrix[3].y - 0.5 * length(instanceMatrix[1].xyz);
       vNw = normalize(mat3(modelMatrix) * mat3(instanceMatrix) * objectNormal);
     #else
-      vSeed = 0.0; vNw = normalize(mat3(modelMatrix) * objectNormal);
+      vSeed = 0.0; vTop = 1e4; vBot = 0.0; vNw = normalize(mat3(modelMatrix) * objectNormal);
     #endif
     vW = (modelMatrix * wp).xyz;`);
-  s.fragmentShader = 'uniform float uNight; varying vec3 vW; varying vec3 vNw; varying float vSeed;\nfloat hb(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\n' + s.fragmentShader
+  s.fragmentShader = 'uniform float uNight; varying vec3 vW; varying vec3 vNw; varying float vSeed; varying float vTop; varying float vBot;\nfloat hb(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\n' + s.fragmentShader
     .replace('#include <color_fragment>', `#include <color_fragment>
       float winM = 0.0, winGlow = 0.0;
       if (abs(vNw.y) < 0.5) {
@@ -535,6 +542,21 @@ bldMat.onBeforeCompile = s => {
         winM = step(0.16, f.x) * step(f.x, 0.84) * step(0.28, f.y) * step(f.y, 0.82) * step(0.9, cell.y);
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.05, 0.07, 0.1), winM * 0.9);
         winGlow = winM * step(0.5, hb(floor(cell) + vSeed));
+        // floor ledges
+        float lf = fract(cell.y);
+        diffuseColor.rgb *= 1.0 - 0.22 * (1.0 - step(0.07, lf)) * step(0.9, cell.y) * step(vW.y, vTop - 0.6);
+        // parapet cap
+        diffuseColor.rgb *= 1.0 + 0.18 * step(vTop - 0.55, vW.y);
+        // shop fronts on the ground floor of street-level buildings
+        if (vBot < 6.5 && vW.y < 9.6) {
+          float sc = hc / 5.2; float sf = fract(sc); float shop = step(0.08, sf) * step(sf, 0.92) * step(6.45, vW.y) * step(vW.y, 8.9);
+          float door = step(0.42, sf) * step(sf, 0.58) * step(vW.y, 8.6);
+          float lit = step(0.3, hb(vec2(floor(sc), vSeed)));
+          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.07, 0.09, 0.11), shop * 0.92);
+          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.18, 0.12, 0.08), door * (1.0 - shop) );
+          diffuseColor.rgb *= 1.0 - 0.35 * step(9.0, vW.y) * step(vW.y, 9.6);
+          winM = max(winM, shop); winGlow = max(winGlow, shop * lit * 1.4);
+        }
       }`)
     .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(roughnessFactor, 0.1, winM);')
     .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n metalnessFactor = mix(metalnessFactor, 0.7, winM);')
@@ -542,13 +564,391 @@ bldMat.onBeforeCompile = s => {
 };
 const BCOL = [0xc9c3b6, 0xa8b4bd, 0x8c96a0, 0xd8cfc0, 0x9c6b55, 0x7d8a96, 0xe2ddd3, 0x5f6b77, 0xb7a58c].map(L);
 const lampMat = glowMat(0xfff1c8, 0xffcf7a, 3.5);
-const carBody = new THREE.InstancedMesh(geoB, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.35, metalness: 0.5 }), 80);
-const carTop = new THREE.InstancedMesh(geoB, M(0x1b232b, { roughness: 0.1, metalness: 0.6 }), 80);
-const pedLeg = new THREE.InstancedMesh(geoCyl, M(0x2b2f3a), 140);
-const pedBody = new THREE.InstancedMesh(geoCyl, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9 }), 140);
-const pedHead = new THREE.InstancedMesh(geoS, M(0xc99a76), 140);
-for (const m of [carBody, carTop, pedLeg, pedBody, pedHead]) { m.castShadow = true; m.frustumCulled = false; scene.add(m); }
 const roads = [];
+/* ---------- followers: detailed people with jobs and daily routines ---------- */
+const SW = 6.7; // sidewalk line offset from road centre
+const JOBS = [
+  { id: 'barista', label: 'Barista', act: 'serve', shirt: 0x6b3e26, pants: 0x2b2f3a, hat: null, apron: 0xe8dcc8, stall: 'cafe' },
+  { id: 'builder', label: 'Builder', act: 'hammer', shirt: 0xf28c28, pants: 0x34495e, hat: 0xf5c400, apron: null, stall: 'site' },
+  { id: 'office', label: 'Office worker', act: 'phone', shirt: 0xdfe6ee, pants: 0x1f2a38, hat: null, apron: null, stall: 'bench', tie: 0x8e2a2a },
+  { id: 'florist', label: 'Florist', act: 'serve', shirt: 0xf3b6c8, pants: 0x3b3b3b, hat: null, apron: 0x3f7f4a, stall: 'flowers' },
+  { id: 'keeper', label: 'Park keeper', act: 'sweep', shirt: 0x2e7d32, pants: 0x4e4a3a, hat: 0x2e5d32, apron: null, stall: 'park' },
+  { id: 'police', label: 'Police officer', act: 'direct', shirt: 0x1c2c5a, pants: 0x101a33, hat: 0x101a33, apron: null, stall: 'cross' },
+  { id: 'chef', label: 'Street chef', act: 'cook', shirt: 0xf7f7f2, pants: 0x2b2b2b, hat: 0xffffff, apron: 0xffffff, stall: 'food' },
+  { id: 'painter', label: 'Painter', act: 'paint', shirt: 0xeae6dc, pants: 0xd9d4c5, hat: 0xffffff, apron: null, stall: 'wall' },
+  { id: 'courier', label: 'Courier', act: 'carry', shirt: 0xd32f2f, pants: 0x222222, hat: 0xd32f2f, apron: null, stall: 'route' },
+  { id: 'musician', label: 'Street musician', act: 'play', shirt: 0x6a3d9a, pants: 0x1c1c1c, hat: null, apron: null, stall: 'stage' }
+];
+const SKIN = [0xf1c9a5, 0xe0ac86, 0xc68e64, 0x9b6a45, 0x6e4a2f, 0xd9a77c].map(c => c);
+const HAIR = [0x1a1410, 0x3b2516, 0x6b4a2b, 0xb8894a, 0x2a2a2a, 0x8c8c8c];
+const ROUTINE = { wake: 6, sleep: 23 };
+function human(job, rnd) {
+  const g = new THREE.Group(), skin = M(SKIN[Math.floor(rnd() * SKIN.length)], { roughness: 0.7 }), hairC = HAIR[Math.floor(rnd() * HAIR.length)];
+  const shirt = M(job.shirt, { roughness: 0.85 }), pants = M(job.pants, { roughness: 0.9 }), shoe = M(0x1b1b1b, { roughness: 0.6 });
+  const tall = 0.92 + rnd() * 0.16, wide = 0.9 + rnd() * 0.2, body = new THREE.Group(); body.scale.setScalar(tall); g.add(body);
+  const hips = new THREE.Group(); hips.position.y = 0.94; body.add(hips);
+  const legs = [], arms = [];
+  for (const sx of [-1, 1]) {
+    const th = new THREE.Group(); th.position.set(sx * 0.1 * wide, 0, 0); hips.add(th);
+    mk(th, geoCyl, pants, 0.075, 0.46, 0.075, 0, -0.23, 0);
+    const kn = new THREE.Group(); kn.position.y = -0.46; th.add(kn);
+    mk(kn, geoCyl, pants, 0.065, 0.44, 0.065, 0, -0.22, 0);
+    mk(kn, geoB, shoe, 0.11, 0.07, 0.24, 0, -0.45, 0.05);
+    legs.push({ th, kn });
+  }
+  const torso = new THREE.Group(); hips.add(torso);
+  mk(torso, geoCyl, pants, 0.16 * wide, 0.12, 0.11, 0, 0.02, 0);
+  mk(torso, geoCyl, shirt, 0.17 * wide, 0.5, 0.12, 0, 0.32, 0);
+  mk(torso, geoS, shirt, 0.2 * wide, 0.1, 0.13, 0, 0.56, 0);
+  if (job.apron) mk(torso, geoB, M(job.apron, { roughness: 0.9 }), 0.26 * wide, 0.62, 0.02, 0, 0.18, 0.125, false);
+  if (job.tie) mk(torso, geoB, M(job.tie), 0.05, 0.36, 0.02, 0, 0.36, 0.125, false);
+  if (job.id === 'courier') mk(torso, geoB, M(0x2b2b2b), 0.34, 0.4, 0.2, 0, 0.32, -0.22);
+  mk(torso, geoCyl, skin, 0.05, 0.1, 0.05, 0, 0.66, 0);
+  const head = new THREE.Group(); head.position.y = 0.8; torso.add(head);
+  mk(head, geoS, skin, 0.105, 0.125, 0.11, 0, 0, 0);
+  mk(head, geoS, M(0x111111), 0.014, 0.014, 0.01, 0.04, 0.02, 0.1, false);
+  mk(head, geoS, M(0x111111), 0.014, 0.014, 0.01, -0.04, 0.02, 0.1, false);
+  mk(head, geoS, skin, 0.02, 0.03, 0.02, 0, -0.01, 0.11, false);
+  const style = Math.floor(rnd() * 3);
+  if (job.hat) {
+    const hm = M(job.hat, { roughness: 0.6 });
+    if (job.id === 'chef') mk(head, geoCyl, hm, 0.1, 0.18, 0.1, 0, 0.17, 0);
+    else { mk(head, geoS, hm, 0.115, 0.07, 0.12, 0, 0.07, 0); mk(head, geoB, hm, 0.2, 0.015, 0.12, 0, 0.06, 0.1); }
+  } else if (style === 0) mk(head, geoS, M(hairC), 0.112, 0.08, 0.117, 0, 0.05, -0.01);
+  else if (style === 1) { mk(head, geoS, M(hairC), 0.115, 0.09, 0.12, 0, 0.05, -0.015); mk(head, geoCyl, M(hairC), 0.1, 0.22, 0.06, 0, -0.08, -0.07); }
+  else mk(head, geoS, M(hairC), 0.11, 0.06, 0.115, 0, 0.07, -0.005);
+  for (const sx of [-1, 1]) {
+    const sh = new THREE.Group(); sh.position.set(sx * 0.21 * wide, 0.54, 0); torso.add(sh);
+    mk(sh, geoCyl, shirt, 0.05, 0.3, 0.05, 0, -0.15, 0);
+    const el = new THREE.Group(); el.position.y = -0.3; sh.add(el);
+    mk(el, geoCyl, job.id === 'office' || job.id === 'police' ? shirt : skin, 0.042, 0.27, 0.042, 0, -0.135, 0);
+    mk(el, geoS, skin, 0.045, 0.055, 0.045, 0, -0.29, 0);
+    arms.push({ sh, el });
+  }
+  let prop = null;
+  const hand = arms[1].el;
+  if (job.act === 'hammer') { prop = new THREE.Group(); prop.position.y = -0.3; hand.add(prop); mk(prop, geoCyl, M(0x7a5a3a), 0.015, 0.32, 0.015, 0, 0, 0.12).rotation.x = Math.PI / 2; mk(prop, geoB, M(0x555b61, { metalness: 0.7 }), 0.05, 0.05, 0.12, 0, 0, 0.28); }
+  if (job.act === 'sweep') { prop = new THREE.Group(); prop.position.y = -0.3; hand.add(prop); mk(prop, geoCyl, M(0x8a6a44), 0.015, 1.3, 0.015, 0, -0.35, 0); mk(prop, geoB, M(0xc9a24a), 0.3, 0.12, 0.06, 0, -1.0, 0); }
+  if (job.act === 'paint') { prop = new THREE.Group(); prop.position.y = -0.3; hand.add(prop); mk(prop, geoCyl, M(0x444444), 0.012, 0.5, 0.012, 0, 0.2, 0); mk(prop, geoCyl, M(0xf0f0f0), 0.04, 0.22, 0.04, 0, 0.46, 0).rotation.z = Math.PI / 2; }
+  if (job.act === 'phone') { mk(hand, geoB, M(0x111111, { metalness: 0.5, roughness: 0.3 }), 0.04, 0.08, 0.012, 0, -0.32, 0.03, false); }
+  if (job.act === 'carry') { prop = mk(torso, geoB, M(0xb08954), 0.36, 0.26, 0.28, 0, 0.32, 0.3); }
+  if (job.act === 'play') { prop = new THREE.Group(); prop.position.set(0, 0.3, 0.16); prop.rotation.z = 0.5; torso.add(prop); mk(prop, geoS, M(0xa0622d), 0.16, 0.2, 0.05, 0, 0, 0); mk(prop, geoB, M(0x3b2516), 0.04, 0.45, 0.02, 0, 0.32, 0); }
+  if (job.act === 'cook') { prop = new THREE.Group(); prop.position.y = -0.3; hand.add(prop); mk(prop, geoCyl, M(0x999999, { metalness: 0.7 }), 0.012, 0.3, 0.012, 0, -0.1, 0.05); }
+  return { g, body, hips, torso, head, legs, arms, prop, tall };
+}
+/* stalls / workplaces */
+function stall(kind, x, z, yaw, rnd) {
+  const g = new THREE.Group(); g.position.set(x, CITY.y + 0.3, z); g.rotation.y = yaw; dyn.add(g);
+  const wood = M(0x8a6a44), metal = M(0x50565c, { metalness: 0.6 });
+  if (kind === 'cafe' || kind === 'flowers' || kind === 'food') {
+    const cc = kind === 'cafe' ? 0x6b3e26 : kind === 'flowers' ? 0x3f7f4a : 0xc0392b;
+    mk(g, geoB, wood, 1.8, 0.95, 0.7, 0, 0.48, 0.9);
+    for (const sx of [-0.85, 0.85]) mk(g, geoCyl, metal, 0.03, 2.3, 0.03, sx, 1.15, 0.6);
+    mk(g, geoB, M(cc), 2.1, 0.06, 1.3, 0, 2.3, 0.75).rotation.x = 0.18;
+    mk(g, geoB, M(0xf3efe4), 2.1, 0.25, 0.02, 0, 2.15, 1.4, false);
+    if (kind === 'flowers') for (let i = 0; i < 6; i++) mk(g, geoS, M([0xe2534a, 0xf2d54b, 0xf29bd0, 0xffffff, 0xb57be0][i % 5]), 0.14, 0.1, 0.14, -0.7 + i * 0.28, 1.0, 0.9, false);
+    if (kind === 'cafe') { for (const sx of [-1.6, 1.8]) { mk(g, geoCyl, M(0xdddddd), 0.35, 0.04, 0.35, sx, 0.75, 2.4); mk(g, geoCyl, metal, 0.03, 0.75, 0.03, sx, 0.37, 2.4); mk(g, geoCyl, M(0xe5b52b), 0.9, 0.05, 0.9, sx, 2.1, 2.4).rotation.z = 0.02; mk(g, geoCyl, metal, 0.02, 1.4, 0.02, sx, 1.4, 2.4); } }
+    if (kind === 'food') { mk(g, geoCyl, M(0x333333, { metalness: 0.6 }), 0.3, 0.1, 0.3, 0.3, 1.0, 0.9); mk(g, geoS, glowMat(0xffa040, 0xff7020, 1.5), 0.25, 0.05, 0.25, 0.3, 1.07, 0.9, false); }
+  } else if (kind === 'site') {
+    for (const [sx, sz] of [[-2, 1], [2, 1], [-2, 3], [2, 3]]) mk(g, geoCyl, metal, 0.05, 4.5, 0.05, sx, 2.25, sz);
+    for (const y of [1.5, 3, 4.4]) { mk(g, geoB, wood, 4.2, 0.08, 2.2, 0, y, 2); mk(g, geoB, M(0xf5c400), 4.2, 0.05, 0.05, 0, y + 0.5, 1); }
+    for (let i = 0; i < 4; i++) { const c = mk(g, geoCone, M(0xff6a13), 0.15, 0.45, 0.15, -1.8 + i * 1.2, 0.22, -0.2); mk(g, geoCyl, M(0xffffff), 0.1, 0.06, 0.1, -1.8 + i * 1.2, 0.25, -0.2, false); }
+    mk(g, geoB, M(0x8d8d8d), 1.2, 0.5, 0.8, 1.2, 0.25, -1.2);
+  } else if (kind === 'stage') {
+    mk(g, geoCyl, M(0x2b2b2b), 0.25, 0.4, 0.25, 0.6, 0.2, 0.5); mk(g, geoB, M(0x333333), 0.5, 0.06, 0.4, -0.6, 0.03, 0.6);
+  } else if (kind === 'wall') {
+    mk(g, geoB, M(0xd8cfc0), 3.2, 0.06, 0.4, 0, 0.03, 0.3); mk(g, geoCyl, M(0x6aa0d8), 0.15, 0.25, 0.15, 1.2, 0.13, 0.4);
+  } else if (kind === 'bench') {
+    mk(g, geoB, wood, 1.6, 0.06, 0.45, 0, 0.45, 0.9); mk(g, geoB, wood, 1.6, 0.4, 0.06, 0, 0.7, 1.1); for (const sx of [-0.7, 0.7]) mk(g, geoB, metal, 0.06, 0.45, 0.45, sx, 0.22, 0.9);
+  }
+  return g;
+}
+const people = [];
+let sidewalks = [], tLast = -1;
+function swPoint(l, t) { return l.ax === 'x' ? [l.c + t, l.f] : [l.f, l.c + t]; }
+function crossOf(a, b) { // intersection of perpendicular sidewalk lines, or null
+  if (a.ax === b.ax) return null;
+  const xl = a.ax === 'x' ? a : b, zl = a.ax === 'x' ? b : a, x = zl.f, z = xl.f;
+  if (Math.abs(x - xl.c) > xl.half - 1 || Math.abs(z - zl.c) > zl.half - 1) return null;
+  return [x, z];
+}
+function route(A, B) { // A, B = {l, t}
+  const pa = swPoint(A.l, A.t), pb = swPoint(B.l, B.t);
+  if (A.l === B.l) return [pa, pb];
+  const c = crossOf(A.l, B.l); if (c) return [pa, c, pb];
+  let best = null, bl = 1e9;
+  for (const m of sidewalks) {
+    if (A.l.ax === B.l.ax ? m.ax === A.l.ax : true) { if (m.ax === A.l.ax) continue; }
+    const c1 = crossOf(A.l, m); if (!c1) continue;
+    if (A.l.ax !== B.l.ax) { // B perpendicular to A: m perpendicular to A, then a line parallel to A?  use m then n
+      for (const n of sidewalks) { if (n.ax !== A.l.ax) continue; const c2 = crossOf(m, n), c3 = crossOf(n, B.l); if (!c2 || !c3) continue; const L = Math.hypot(c1[0] - pa[0], c1[1] - pa[1]) + Math.hypot(c2[0] - c1[0], c2[1] - c1[1]) + Math.hypot(c3[0] - c2[0], c3[1] - c2[1]) + Math.hypot(pb[0] - c3[0], pb[1] - c3[1]); if (L < bl) { bl = L; best = [pa, c1, c2, c3, pb]; } }
+    } else {
+      const c2 = crossOf(m, B.l); if (!c2) continue;
+      const L = Math.hypot(c1[0] - pa[0], c1[1] - pa[1]) + Math.hypot(c2[0] - c1[0], c2[1] - c1[1]) + Math.hypot(pb[0] - c2[0], pb[1] - c2[1]);
+      if (L < bl) { bl = L; best = [pa, c1, c2, pb]; }
+    }
+  }
+  return best || [pa, pb];
+}
+const pathLen = p => { let L = 0; for (let i = 1; i < p.length; i++) L += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); return L; };
+function buildPeople(rnd) {
+  for (const p of people) { if (p.tag) { p.tag.material.map.dispose(); p.tag.material.dispose(); } }
+  people.length = 0;
+  sidewalks = [];
+  for (const r of roads) for (const sd of [-1, 1]) sidewalks.push({ ax: r.ax, f: r.f + sd * SW, c: r.c, half: Math.sqrt(Math.max(0, (CITY.r * 0.98) ** 2 - (r.f + sd * SW - (r.ax === 'x' ? CITY.z : CITY.x)) ** 2)) - 2, sd, r });
+  const pk = anim.park;
+  const spot = (maxR, minR = 0) => { for (let k = 0; k < 200; k++) { const l = sidewalks[Math.floor(rnd() * sidewalks.length)], t = (rnd() * 2 - 1) * (l.half - 4); const [x, z] = swPoint(l, t); const d = Math.hypot(x - pk.x, z - pk.z); if (d < maxR && d > minR) return { l, t }; } const l = sidewalks[0]; return { l, t: 0 }; };
+  const used = [];
+  const farFrom = (s, m) => { const [x, z] = swPoint(s.l, s.t); return used.every(([ux, uz]) => Math.hypot(ux - x, uz - z) > m); };
+  const n = Math.min(NAMES.length, coarse ? 40 : 80);
+  for (let i = 0; i < n; i++) {
+    const job = JOBS[i % JOBS.length], h = human(job, rnd); dyn.add(h.g);
+    h.g.traverse(o => { if (o.isMesh) { o.castShadow = o.scale.y > 0.2; o.receiveShadow = false; } });
+    let home = spot(62, 20), work = null;
+    for (let k = 0; k < 30; k++) { const w = job.stall === 'park' ? { park: true } : spot(58, job.stall === 'cross' ? 0 : 14); if (w.park || farFrom(w, 7)) { work = w; break; } }
+    if (!work) work = spot(58);
+    if (!work.park) used.push(swPoint(work.l, work.t));
+    let wx, wz, wyaw = 0;
+    if (work.park) { const a = rnd() * 6.28, r = 7 + rnd() * 4; wx = pk.x + Math.cos(a) * r; wz = pk.z + Math.sin(a) * r; work = { l: null, t: 0, x: wx, z: wz }; }
+    else {
+      [wx, wz] = swPoint(work.l, work.t);
+      // face away from the road: the stall sits on the building side
+      const outx = work.l.ax === 'x' ? 0 : work.l.sd, outz = work.l.ax === 'x' ? work.l.sd : 0;
+      wyaw = Math.atan2(outx, outz);
+      if (job.stall !== 'route' && job.stall !== 'cross') stall(job.stall, wx - outx * 0.2, wz - outz * 0.2, Math.atan2(-outx, -outz), rnd);
+      if (job.stall === 'cross') wyaw = Math.atan2(-outx, -outz);
+    }
+    const p = {
+      name: NAMES[i], job, h, home, work, wx, wz, wyaw,
+      x: 0, z: 0, yaw: 0, ph: rnd() * 6, path: null, seg: 0, goal: '', mode: 'idle', speed: 1.5 + rnd() * 0.3,
+      start: 7 + rnd() * 1.5, end: 16.5 + rnd() * 1.5, leisureEnd: 20 + rnd() * 1.5, act: 0, wander: null, tag: null
+    };
+    const [hx, hz] = swPoint(home.l, home.t); p.hx = hx; p.hz = hz; p.x = hx; p.z = hz;
+    people.push(p);
+  }
+  buildNameTags();
+  tLast = -1;
+}
+function placeOf(p, goal) {
+  if (goal === 'home') return { l: p.home.l, t: p.home.t };
+  if (goal === 'work') return p.work.l ? { l: p.work.l, t: p.work.t } : null;
+  return null;
+}
+function goalAt(p, hr) {
+  if (hr < ROUTINE.wake || hr >= ROUTINE.sleep) return 'sleep';
+  if (hr >= p.start - 0.8 && hr < p.end) return 'work';
+  if (hr >= p.end && hr < p.leisureEnd) return 'park';
+  return 'home';
+}
+function nearestSW(x, z) { let best = null, bd = 1e9; for (const l of sidewalks) { const t = Math.max(-l.half + 1, Math.min(l.half - 1, l.ax === 'x' ? x - l.c : z - l.c)); const [px, pz] = swPoint(l, t); const d = Math.hypot(px - x, pz - z); if (d < bd) { bd = d; best = { l, t }; } } return best; }
+function setGoal(p, goal, snap) {
+  p.goal = goal;
+  let dest, tx, tz;
+  if (goal === 'work') { tx = p.wx; tz = p.wz; dest = p.work.l ? { l: p.work.l, t: p.work.t } : nearestSW(p.wx, p.wz); }
+  else if (goal === 'park' ) { const pk = anim.park, a = Math.random() * 6.28, r = 6 + Math.random() * 6; tx = pk.x + Math.cos(a) * r; tz = pk.z + Math.sin(a) * r; dest = nearestSW(tx, tz); }
+  else { tx = p.hx; tz = p.hz; dest = { l: p.home.l, t: p.home.t }; }
+  if (snap) { p.x = tx; p.z = tz; p.path = null; p.mode = 'arrived'; return; }
+  const from = nearestSW(p.x, p.z);
+  const r = route(from, dest);
+  p.path = [[p.x, p.z], ...r, [tx, tz]]; p.seg = 1; p.mode = 'walk';
+  if (goal === 'work' && p.job.act === 'carry') p.courierLeg = 0;
+}
+function poseWalk(h, ph, amt, run) {
+  const s = Math.sin(ph), c = Math.cos(ph), A = (run ? 0.75 : 0.5) * amt;
+  h.legs[0].th.rotation.x = s * A; h.legs[1].th.rotation.x = -s * A;
+  h.legs[0].kn.rotation.x = Math.max(0, -c) * 0.9 * amt; h.legs[1].kn.rotation.x = Math.max(0, c) * 0.9 * amt;
+  h.arms[0].sh.rotation.x = -s * A * 0.8; h.arms[1].sh.rotation.x = s * A * 0.8;
+  h.arms[0].sh.rotation.z = -0.08; h.arms[1].sh.rotation.z = 0.08;
+  h.arms[0].el.rotation.x = -0.25 - Math.max(0, s) * 0.3 * amt; h.arms[1].el.rotation.x = -0.25 - Math.max(0, -s) * 0.3 * amt;
+  h.hips.position.y = 0.94 + Math.abs(c) * 0.035 * amt - 0.01;
+  h.torso.rotation.y = s * 0.08 * amt; h.torso.rotation.x = run ? 0.12 : 0.03 * amt; h.head.rotation.y = -s * 0.05 * amt;
+}
+function poseAct(h, act, t, ph) {
+  poseWalk(h, 0, 0, false);
+  const a = h.arms, s = Math.sin(t), f = Math.sin(t * 2.2);
+  h.hips.position.y = 0.94 + Math.sin(t * 0.8) * 0.005; h.torso.rotation.x = 0; h.head.rotation.y = Math.sin(t * 0.3 + ph) * 0.25;
+  switch (act) {
+    case 'hammer': a[1].sh.rotation.x = -1.4 - Math.max(0, Math.sin(t * 5)) * 0.9; a[1].el.rotation.x = -0.6; a[0].sh.rotation.x = -0.7; a[0].el.rotation.x = -0.8; h.torso.rotation.x = 0.25; break;
+    case 'sweep': a[0].sh.rotation.x = a[1].sh.rotation.x = -0.6; a[0].sh.rotation.z = -0.2; a[1].el.rotation.x = -0.4; h.torso.rotation.y = Math.sin(t * 2.4) * 0.45; h.torso.rotation.x = 0.2; break;
+    case 'serve': a[0].sh.rotation.x = -0.6 - Math.max(0, f) * 0.5; a[0].el.rotation.x = -0.9; a[1].sh.rotation.x = -0.5; a[1].el.rotation.x = -1.1 - Math.max(0, Math.sin(t * 1.7)) * 0.4; break;
+    case 'phone': a[1].sh.rotation.x = -0.4; a[1].sh.rotation.z = 0.5; a[1].el.rotation.x = -2.4; a[0].sh.rotation.x = Math.sin(t * 1.3) * 0.25 - 0.3; a[0].el.rotation.x = -0.9; h.head.rotation.z = 0.12; break;
+    case 'direct': a[1].sh.rotation.z = 1.5 + Math.sin(t * 3) * 0.15; a[1].sh.rotation.x = 0; a[1].el.rotation.x = 0; a[0].sh.rotation.x = -0.3 - Math.max(0, Math.sin(t * 2)) * 1.1; a[0].el.rotation.x = -0.4; h.torso.rotation.y = Math.sin(t * 0.25) * 0.6; break;
+    case 'cook': a[1].sh.rotation.x = -0.8 + Math.sin(t * 4) * 0.15; a[1].sh.rotation.z = 0.15 + Math.cos(t * 4) * 0.12; a[1].el.rotation.x = -1.0; a[0].sh.rotation.x = -0.7; a[0].el.rotation.x = -1.2; h.torso.rotation.x = 0.15; break;
+    case 'paint': a[1].sh.rotation.x = -1.8 - Math.sin(t * 2.5) * 0.7; a[1].el.rotation.x = -0.3; a[0].sh.rotation.x = -0.2; break;
+    case 'play': a[0].sh.rotation.x = -0.9; a[0].sh.rotation.z = -0.5; a[0].el.rotation.x = -1.4; a[1].sh.rotation.x = -0.5; a[1].el.rotation.x = -1.2 - Math.sin(t * 9) * 0.25; h.hips.position.y = 0.94 + Math.abs(Math.sin(t * 4)) * 0.03; h.head.rotation.x = Math.sin(t * 4) * 0.08; break;
+    case 'carry': a[0].sh.rotation.x = a[1].sh.rotation.x = -1.0; a[0].el.rotation.x = a[1].el.rotation.x = -0.6; break;
+    case 'chat': a[0].sh.rotation.x = Math.sin(t * 1.6 + ph) * 0.3 - 0.2; a[0].el.rotation.x = -0.9; a[1].sh.rotation.x = 0.05; break;
+  }
+}
+function updatePeople(dt, t) {
+  const hr = T * 24, jump = tLast >= 0 && Math.abs(hr - tLast) > 1.2 && Math.abs(hr - tLast) < 22.8; tLast = hr;
+  const cx = cam.position.x, cy = cam.position.y, cz = cam.position.z;
+  for (const p of people) {
+    let goal = goalAt(p, hr);
+    if (goal === 'sleep') goal = 'home';
+    if (goal !== p.goal) setGoal(p, goal, jump || p.goal === '');
+    else if (jump) setGoal(p, goal, true);
+    const h = p.h; let moving = false;
+    if (p.mode === 'walk' && p.path) {
+      const late = goal === 'work' && hr > p.start; const sp = p.speed * (late ? 1.6 : 1);
+      let step = sp * dt;
+      while (step > 0 && p.seg < p.path.length) {
+        const [tx, tz] = p.path[p.seg], dx = tx - p.x, dz = tz - p.z, d = Math.hypot(dx, dz);
+        if (d <= step) { p.x = tx; p.z = tz; step -= d; p.seg++; }
+        else { p.x += dx / d * step; p.z += dz / d * step; const ty = Math.atan2(dx, dz); let dy = ty - p.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); p.yaw += dy * Math.min(1, dt * 8); step = 0; }
+      }
+      if (p.seg >= p.path.length) { p.mode = 'arrived'; p.path = null; }
+      moving = p.mode === 'walk'; p.ph += dt * sp * 4.2;
+      p.run = late;
+    }
+    if (p.mode === 'arrived' && p.goal === 'park') {
+      p.wt = (p.wt || 0) - dt;
+      if (p.wt <= 0) { const pk = anim.park, a = Math.random() * 6.28, r = 6 + Math.random() * 6; p.wander = [pk.x + Math.cos(a) * r, pk.z + Math.sin(a) * r]; p.wt = 4 + Math.random() * 6; }
+      if (p.wander) { const dx = p.wander[0] - p.x, dz = p.wander[1] - p.z, d = Math.hypot(dx, dz); if (d > 0.3) { p.x += dx / d * 1.0 * dt; p.z += dz / d * 1.0 * dt; let dy = Math.atan2(dx, dz) - p.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); p.yaw += dy * Math.min(1, dt * 5); moving = true; p.ph += dt * 4.2; p.run = false; } }
+    }
+    if (p.mode === 'arrived' && p.goal === 'work' && p.job.act === 'carry' && p.work.l) { // courier: deliver along the street
+      p.ct = (p.ct || 0) - dt;
+      if (p.ct <= 0) { const l = p.work.l, tt = Math.max(-l.half + 3, Math.min(l.half - 3, p.work.t + (Math.random() * 2 - 1) * 25)); p.wander = swPoint(l, tt); p.ct = 8 + Math.random() * 6; }
+      if (p.wander) { const dx = p.wander[0] - p.x, dz = p.wander[1] - p.z, d = Math.hypot(dx, dz); if (d > 0.3) { p.x += dx / d * 1.7 * dt; p.z += dz / d * 1.7 * dt; p.yaw = Math.atan2(dx, dz); moving = true; p.ph += dt * 7; p.run = false; } }
+    }
+    const home = p.goal === 'home' && p.mode === 'arrived', asleep = home && (hr < ROUTINE.wake || hr >= ROUTINE.sleep);
+    const d = Math.hypot(p.x - cx, CITY.y + 1 - cy, p.z - cz);
+    const vis = !asleep && d < 220;
+    h.g.visible = vis;
+    if (p.tag) p.tag.visible = false;
+    if (!vis) continue;
+    h.g.position.set(p.x, CITY.y + 0.3, p.z);
+    if (!moving && p.mode === 'arrived' && p.goal === 'work') { let dy = p.wyaw - p.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); p.yaw += dy * Math.min(1, dt * 4); }
+    h.g.rotation.y = p.yaw;
+    if (d < 120) {
+      if (moving) poseWalk(h, p.ph, 1, p.run && p.job.act !== 'carry');
+      else poseAct(h, p.goal === 'work' && p.mode === 'arrived' ? p.job.act : p.goal === 'park' ? 'chat' : 'idle', t + p.ph, p.ph);
+      if (p.job.act === 'carry' && h.prop) { h.arms[0].sh.rotation.x = h.arms[1].sh.rotation.x = -1.0; h.arms[0].el.rotation.x = h.arms[1].el.rotation.x = -0.6; }
+    }
+    if (p.tag) {
+      const a = 1 - ss(70, 160, d);
+      p.tag.visible = a > 0.02;
+      if (p.tag.visible) {
+        const hg = 0.32 * Math.max(1, d / 10);
+        p.tag.scale.set(hg * p.tag.userData.k, hg, 1);
+        p.tag.position.set(p.x, CITY.y + 0.3 + 2.15 * h.tall + 0.35 + hg * 0.6, p.z);
+        p.tag.material.opacity = a;
+      }
+    }
+  }
+}
+/* ---------- traffic: cars with wheels, lights, braking and signals ---------- */
+const NCMAX = 80;
+const carMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3, metalness: 0.55 });
+const carBody = new THREE.InstancedMesh(geoB, carMat, NCMAX);
+const carTop = new THREE.InstancedMesh(geoB, carMat, NCMAX);
+const carGlass = new THREE.InstancedMesh(geoB, M(0x1b232b, { roughness: 0.08, metalness: 0.8 }), NCMAX);
+const wheelGeo = new THREE.CylinderGeometry(0.34, 0.34, 0.24, 14).rotateZ(Math.PI / 2);
+const carWheel = new THREE.InstancedMesh(wheelGeo, M(0x161616, { roughness: 0.8 }), NCMAX * 4);
+const carHub = new THREE.InstancedMesh(new THREE.BoxGeometry(0.26, 0.5, 0.1), M(0xb8bcc2, { metalness: 0.9, roughness: 0.3 }), NCMAX * 4);
+const headMat = new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false });
+const carHead = new THREE.InstancedMesh(geoB, headMat, NCMAX * 2);
+const carTail = new THREE.InstancedMesh(geoB, new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }), NCMAX * 2);
+for (const m of [carBody, carTop, carGlass, carWheel, carHub, carHead, carTail]) { m.castShadow = m !== carHead && m !== carTail && m !== carHub; m.frustumCulled = false; scene.add(m); }
+const sigPole = new THREE.InstancedMesh(geoCyl, M(0x2b2f35, { metalness: 0.5 }), 200);
+const sigBox = new THREE.InstancedMesh(geoB, M(0x1d1f22), 200);
+const sigLamp = new THREE.InstancedMesh(geoS, new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }), 200);
+for (const m of [sigPole, sigBox, sigLamp]) { m.frustumCulled = false; scene.add(m); }
+const signals = [];
+let sigT = 0;
+const SIGC = 22; // seconds per full cycle
+function sigState(ax) { // 'g', 'y' or 'r' for cars driving along axis ax
+  const u = (sigT % SIGC) / SIGC, xs = u < 0.42 ? 'g' : u < 0.48 ? 'y' : 'r', zs = u >= 0.5 && u < 0.92 ? 'g' : u >= 0.92 && u < 0.98 ? 'y' : 'r';
+  return ax === 'x' ? xs : zs;
+}
+function buildTraffic(rnd) {
+  anim.cars.length = 0;
+  const NC = coarse ? 36 : 60;
+  const CC = [0xb8202a, 0xf2f2f2, 0x1a1d22, 0x2b5ea8, 0x9aa1a8, 0xe5b52b, 0x1f6b4a, 0x6d2e7a, 0xd9d4c8].map(L);
+  for (let i = 0; i < NC; i++) {
+    const r = roads[Math.floor(rnd() * roads.length)], dir = rnd() < 0.5 ? 1 : -1, kind = rnd() < 0.2 ? 'van' : rnd() < 0.25 ? 'taxi' : 'car';
+    anim.cars.push({ r, dir, s: (rnd() * 2 - 1) * (r.half - 8), v: 6 + rnd() * 4, vmax: 9 + rnd() * 4, acc: 0, pitch: 0, spin: 0, kind, brake: false });
+    const c = kind === 'taxi' ? L(0xf2c014) : kind === 'van' ? L(0xe8e8e4) : CC[Math.floor(rnd() * CC.length)];
+    carBody.setColorAt(i, c); carTop.setColorAt(i, c);
+  }
+  carBody.count = carTop.count = carGlass.count = NC; carWheel.count = carHub.count = NC * 4; carHead.count = carTail.count = NC * 2;
+  carBody.instanceColor.needsUpdate = carTop.instanceColor.needsUpdate = true;
+  // signals at every crossing inside the city
+  signals.length = 0;
+  const xs = roads.filter(r => r.ax === 'x'), zs = roads.filter(r => r.ax === 'z');
+  let k = 0;
+  for (const a of xs) for (const b of zs) {
+    const x = b.f, z = a.f;
+    if (Math.abs(x - a.c) > a.half - 8 || Math.abs(z - b.c) > b.half - 8) continue;
+    for (const [sx, sz, ax] of [[1, 1, 'x'], [-1, -1, 'x'], [1, -1, 'z'], [-1, 1, 'z']]) {
+      const px = x + sx * 6.4, pz = z + sz * 6.4;
+      dummy.rotation.set(0, 0, 0);
+      dummy.position.set(px, CITY.y + 1.8, pz); dummy.scale.set(0.08, 3.6, 0.08); dummy.updateMatrix(); sigPole.setMatrixAt(k, dummy.matrix);
+      dummy.position.set(px, CITY.y + 3.7, pz); dummy.scale.set(0.3, 0.75, 0.3); dummy.updateMatrix(); sigBox.setMatrixAt(k, dummy.matrix);
+      dummy.position.set(px, CITY.y + 3.7, pz); dummy.scale.set(0.17, 0.17, 0.17); dummy.updateMatrix(); sigLamp.setMatrixAt(k, dummy.matrix);
+      signals.push({ k, ax, px, pz }); k++;
+    }
+  }
+  sigPole.count = sigBox.count = sigLamp.count = k;
+  for (const m of [sigPole, sigBox, sigLamp]) m.instanceMatrix.needsUpdate = true;
+  // stop lines for each road: crossing positions along the road
+  for (const r of roads) r.cross = roads.filter(o => o.ax !== r.ax).map(o => o.f - r.c).filter(t => Math.abs(t) < r.half - 8);
+}
+const SIGCOL = { g: new THREE.Color(0.2, 1.6, 0.5), y: new THREE.Color(1.8, 1.2, 0.1), r: new THREE.Color(1.8, 0.12, 0.1) };
+const TAILC = { on: new THREE.Color(2.2, 0.1, 0.08), off: new THREE.Color(0.5, 0.03, 0.03) }, HEADC = { on: new THREE.Color(2.4, 2.3, 2.0), off: new THREE.Color(0.75, 0.75, 0.7) };
+const mA = new THREE.Matrix4(), mB = new THREE.Matrix4(), qA = new THREE.Quaternion(), vS = new THREE.Vector3(), vP = new THREE.Vector3(), eA = new THREE.Euler();
+function carPart(mesh, i, car, ox, oy, oz, sx, sy, sz, rotX = 0) {
+  // car frame: position + yaw + suspension pitch
+  vP.set(ox, oy, oz).applyEuler(eA.set(car.pitch, 0, 0)).applyAxisAngle(THREE.Object3D.DefaultUp, car.yaw);
+  dummy.position.set(car.x + vP.x, CITY.y + 0.1 + vP.y, car.z + vP.z);
+  dummy.rotation.set(0, 0, 0); dummy.rotateY(car.yaw); dummy.rotateX(car.pitch + rotX);
+  dummy.scale.set(sx, sy, sz); dummy.updateMatrix(); mesh.setMatrixAt(i, dummy.matrix);
+}
+function updateTraffic(dt) {
+  sigT += dt;
+  const cars = anim.cars, night = nightK;
+  for (const s of signals) sigLamp.setColorAt(s.k, SIGCOL[sigState(s.ax)]);
+  if (sigLamp.instanceColor) sigLamp.instanceColor.needsUpdate = true;
+  cars.forEach((c, i) => {
+    // leader in the same lane
+    let gap = 1e9;
+    for (const o of cars) if (o !== c && o.r === c.r && o.dir === c.dir) { const g = (o.s - c.s) * c.dir; if (g > 0 && g < gap) gap = g; }
+    gap -= 5.5;
+    // red light ahead
+    const st = sigState(c.r.ax);
+    if (st !== 'g') for (const t of c.r.cross) { const stop = t - c.dir * 8.5, g = (stop - c.s) * c.dir; if (g > -0.5 && g < 45) { if (st === 'r' || g > c.v * 0.8) gap = Math.min(gap, g); } }
+    // end of road: slow down and turn around
+    const endG = (c.r.half - 5) - c.s * c.dir;
+    let vt = Math.min(c.vmax, Math.sqrt(2 * 5 * Math.max(0, gap - 1.5)), Math.max(2.5, Math.sqrt(2 * 4 * Math.max(0, endG))));
+    const a = Math.max(-7, Math.min(2.6, (vt - c.v) * 1.5));
+    c.v = Math.max(0, c.v + a * dt); c.acc += (a - c.acc) * Math.min(1, dt * 4);
+    c.brake = a < -0.8 || c.v < 0.3;
+    c.s += c.dir * c.v * dt;
+    if (endG < 0.5) { c.dir *= -1; c.v = 2; }
+    c.pitch += (-c.acc * 0.012 - c.pitch) * Math.min(1, dt * 6); c.spin += c.v * dt / 0.34;
+    const lane = c.dir * 2.6;
+    c.x = c.r.ax === 'x' ? c.r.c + c.s : c.r.f + lane; c.z = c.r.ax === 'x' ? c.r.f - lane : c.r.c + c.s;
+    c.yaw = c.r.ax === 'x' ? (c.dir > 0 ? Math.PI / 2 : -Math.PI / 2) : (c.dir > 0 ? 0 : Math.PI);
+    const van = c.kind === 'van', L2 = van ? 2.35 : 2.2;
+    carPart(carBody, i, c, 0, 0.62, 0, 1.86, 0.62, L2 * 2);
+    carPart(carTop, i, c, 0, van ? 1.45 : 1.18, van ? -0.2 : -0.25, 1.7, van ? 1.0 : 0.5, van ? 3.6 : 2.3);
+    carPart(carGlass, i, c, 0, van ? 1.5 : 1.2, van ? -0.15 : -0.25, 1.74, van ? 0.55 : 0.42, van ? 3.4 : 2.1);
+    let w = 0;
+    for (const [wx, wz] of [[-0.86, 1.35], [0.86, 1.35], [-0.86, -1.4], [0.86, -1.4]]) {
+      carPart(carWheel, i * 4 + w, c, wx, 0.24, wz, 1, 1, 1, c.spin);
+      carPart(carHub, i * 4 + w, c, wx * 1.12, 0.24, wz, 1, 1, 1, c.spin); w++;
+    }
+    for (const sx of [-0.62, 0.62]) {
+      carPart(carHead, i * 2 + (sx > 0 ? 1 : 0), c, sx, 0.72, L2 + 0.01, 0.38, 0.14, 0.04);
+      carPart(carTail, i * 2 + (sx > 0 ? 1 : 0), c, sx, 0.76, -L2 - 0.01, 0.38, 0.13, 0.04);
+      carHead.setColorAt(i * 2 + (sx > 0 ? 1 : 0), night > 0.3 ? HEADC.on : HEADC.off);
+      carTail.setColorAt(i * 2 + (sx > 0 ? 1 : 0), c.brake || night > 0.3 ? TAILC.on : TAILC.off);
+    }
+  });
+  for (const m of [carBody, carTop, carGlass, carWheel, carHub, carHead, carTail]) m.instanceMatrix.needsUpdate = true;
+  carHead.instanceColor.needsUpdate = carTail.instanceColor.needsUpdate = true;
+}
+
 function buildCity(rnd) {
   const C = CITY, P = 44, BH = 16, Rr = C.r * 0.98;
   roads.length = 0;
@@ -574,7 +974,10 @@ function buildCity(rnd) {
   const slabs = new THREE.InstancedMesh(geoB, M(0x9b978e, { roughness: 0.9 }), 30);
   const bld = new THREE.InstancedMesh(geoB, bldMat, 260);
   const poles = new THREE.InstancedMesh(geoCyl, M(0x353a40, { metalness: 0.6 }), 140), heads = new THREE.InstancedMesh(geoS, lampMat, 140);
-  let ns = 0, nb = 0, nl = 0;
+  let ns = 0, nb = 0, nl = 0, na = 0;
+  const awn = new THREE.InstancedMesh(geoB, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85 }), 240);
+  const ACOL = [0xb3262d, 0x2f6b8f, 0x1f6b4a, 0xe5b52b, 0x6d2e7a, 0xd35400].map(L);
+  const addAwn = (x, z, ax, sgn, len, col) => { dummy.position.set(ax === 'x' ? x + sgn * 0.75 : x, C.y + 3.05, ax === 'x' ? z : z + sgn * 0.75); dummy.rotation.set(ax === 'x' ? 0 : sgn * 0.28, 0, ax === 'x' ? -sgn * 0.28 : 0); dummy.scale.set(ax === 'x' ? 1.6 : len, 0.07, ax === 'x' ? len : 1.6); dummy.updateMatrix(); awn.setMatrixAt(na, dummy.matrix); awn.setColorAt(na++, col); };
   const addB = (x, z, w, h, d, c, y0 = C.y) => { dummy.position.set(x, y0 + h / 2, z); dummy.rotation.set(0, 0, 0); dummy.scale.set(w, h, d); dummy.updateMatrix(); bld.setMatrixAt(nb, dummy.matrix); bld.setColorAt(nb++, c); };
   for (let bi = -2; bi <= 2; bi++) for (let bj = -2; bj <= 2; bj++) {
     const bx = C.x + bi * P, bz = C.z + bj * P, dc = Math.hypot(bi * P, bj * P);
@@ -600,11 +1003,12 @@ function buildCity(rnd) {
       const w = 10 + rnd() * 4.5, d = 10 + rnd() * 4.5, h = hb * (0.4 + rnd() * 0.8) + rnd() * 6, c = BCOL[Math.floor(rnd() * BCOL.length)];
       const x = bx + sx * 7.6, z = bz + sz * 7.6;
       addB(x, z, w, h, d, c);
+      if (na < 236 && rnd() < 0.6) { const col = ACOL[Math.floor(rnd() * ACOL.length)]; addAwn(x + sx * w / 2, z, 'x', sx, d * 0.6, col); addAwn(x, z + sz * d / 2, 'z', sz, w * 0.6, col); }
       if (h > 35 && rnd() < 0.5) addB(x, z, w * 0.7, h * 0.22, d * 0.7, c, C.y + h);
       else if (rnd() < 0.5) addB(x + (rnd() - 0.5) * 3, z + (rnd() - 0.5) * 3, 2.5, 1.6, 2.5, L(0x8c9196), C.y + h);
     }
   }
-  slabs.count = ns; bld.count = nb; poles.count = heads.count = nl;
+  slabs.count = ns; bld.count = nb; poles.count = heads.count = nl; awn.count = na; awn.castShadow = true; awn.receiveShadow = true; if (awn.instanceColor) awn.instanceColor.needsUpdate = true; dyn.add(awn);
   for (const m of [slabs, bld, poles, heads]) { m.castShadow = true; m.receiveShadow = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; dyn.add(m); }
   // fountain in the park
   const pk = anim.park;
@@ -612,52 +1016,36 @@ function buildCity(rnd) {
   mk(dyn, geoCyl, new THREE.MeshStandardMaterial({ color: L(0x4a8fb0), roughness: 0.05, metalness: 0.3 }), 3.6, 0.1, 3.6, pk.x, C.y + 0.95, pk.z, false);
   mk(dyn, geoCyl, M(0xbab4a6), 0.4, 3, 0.4, pk.x, C.y + 2, pk.z);
   mk(dyn, geoS, new THREE.MeshStandardMaterial({ color: 0xdff2ff, transparent: true, opacity: 0.55, roughness: 0.1 }), 1.1, 0.6, 1.1, pk.x, C.y + 3.6, pk.z, false);
-  // cars
-  anim.cars.length = 0;
-  const NC = coarse ? 40 : 70;
-  for (let i = 0; i < NC; i++) {
-    const r = roads[Math.floor(rnd() * roads.length)], dir = rnd() < 0.5 ? 1 : -1;
-    anim.cars.push({ r, dir, s: (rnd() * 2 - 1) * r.half, v: 7 + rnd() * 6 });
-    carBody.setColorAt(i, [L(0xb8202a), L(0xf2f2f2), L(0x1a1d22), L(0x2b5ea8), L(0x9aa1a8), L(0xe5b52b), L(0x1f6b4a)][Math.floor(rnd() * 7)]);
-  }
-  carBody.count = carTop.count = NC; if (carBody.instanceColor) carBody.instanceColor.needsUpdate = true;
-  // pedestrians on sidewalks
-  anim.peds.length = 0;
-  const NP = coarse ? 70 : 130;
-  for (let i = 0; i < NP; i++) {
-    const r = roads[Math.floor(rnd() * roads.length)];
-    anim.peds.push({ r, side: rnd() < 0.5 ? -1 : 1, dir: rnd() < 0.5 ? 1 : -1, s: (rnd() * 2 - 1) * r.half, v: 1.1 + rnd() * 0.6, ph: rnd() * 6, h: 0.9 + rnd() * 0.2 });
-    pedBody.setColorAt(i, [L(0xc0392b), L(0x2c3e50), L(0xecf0f1), L(0x27ae60), L(0x8e44ad), L(0xd68910), L(0x5d6d7e)][Math.floor(rnd() * 7)]);
-  }
-  pedLeg.count = pedBody.count = pedHead.count = NP; if (pedBody.instanceColor) pedBody.instanceColor.needsUpdate = true;
-  buildNameTags();
+  buildTraffic(rnd);
+  buildPeople(rnd);
 }
 /* ---------- follower name tags over walkers ---------- */
-let NAMES = (window.CODEWORLD_NAMES || []).slice();
-const TAGMAX = coarse ? 40 : 80;
-function tagSprite(text) {
-  const c = document.createElement('canvas'), x = c.getContext('2d'), fs = 44;
-  x.font = `700 ${fs}px Sora, system-ui, sans-serif`;
-  const w = Math.ceil(x.measureText(text).width) + 36, h = fs + 24;
+function tagSprite(text, sub) {
+  const c = document.createElement('canvas'), x = c.getContext('2d'), fs = 44, fs2 = 28;
+  x.font = `700 ${fs}px Sora, system-ui, sans-serif`; const w1 = x.measureText(text).width;
+  x.font = `500 ${fs2}px Sora, system-ui, sans-serif`; const w2 = sub ? x.measureText(sub).width : 0;
+  const w = Math.ceil(Math.max(w1, w2)) + 44, h = fs + 26 + (sub ? fs2 + 6 : 0);
   c.width = w; c.height = h;
-  x.font = `700 ${fs}px Sora, system-ui, sans-serif`;
-  x.fillStyle = 'rgba(10,14,22,0.72)';
-  const r = h / 2; x.beginPath(); x.moveTo(r, 0); x.arcTo(w, 0, w, h, r); x.arcTo(w, h, 0, h, r); x.arcTo(0, h, 0, 0, r); x.arcTo(0, 0, w, 0, r); x.fill();
-  x.fillStyle = '#ffffff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, w / 2, h / 2 + 2);
+  x.fillStyle = 'rgba(10,14,22,0.74)';
+  const r = Math.min(h / 2, 34); x.beginPath(); x.moveTo(r, 0); x.arcTo(w, 0, w, h, r); x.arcTo(w, h, 0, h, r); x.arcTo(0, h, 0, 0, r); x.arcTo(0, 0, w, 0, r); x.fill();
+  x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.font = `700 ${fs}px Sora, system-ui, sans-serif`; x.fillStyle = '#ffffff'; x.fillText(text, w / 2, 13 + fs / 2 + 2);
+  if (sub) { x.font = `500 ${fs2}px Sora, system-ui, sans-serif`; x.fillStyle = '#ffd36b'; x.fillText(sub, w / 2, 13 + fs + 6 + fs2 / 2); }
   const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4;
   const m = new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, fog: false });
   const sp = new THREE.Sprite(m); sp.userData.k = w / h; sp.renderOrder = 5; return sp;
 }
+let NAMES = (window.CODEWORLD_NAMES || []).slice();
 function buildNameTags() {
-  for (const p of anim.peds) p.tag = null;
-  if (!NAMES.length) return;
-  const n = Math.min(TAGMAX, anim.peds.length, NAMES.length);
-  for (let i = 0; i < n; i++) {
-    const sp = tagSprite(NAMES[i % NAMES.length]); dyn.add(sp); anim.peds[i].tag = sp;
-  }
+  for (const p of people) { p.name = NAMES[people.indexOf(p) % Math.max(1, NAMES.length)] || p.name; const sp = tagSprite(p.name, p.job.label); sp.visible = false; dyn.add(sp); p.tag = sp; }
 }
+const rng = s => () => (s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296;
 fetch('names.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(a => {
-  if (Array.isArray(a) && a.length) { NAMES = a.map(String).filter(Boolean).slice(0, 500); if (anim.peds.length) buildNameTags(); }
+  if (!Array.isArray(a) || !a.length) return;
+  const nn = a.map(String).filter(Boolean).slice(0, 500), same = nn.length === NAMES.length && nn.every((v, i) => v === NAMES[i]);
+  NAMES = nn; if (same || !people.length) return;
+  for (const p of people) { if (p.tag) dyn.remove(p.tag); dyn.remove(p.h.g); }
+  buildPeople(rng(777));
 }).catch(() => {});
 
 /* ---------- landmarks: lighthouse, wind turbines ---------- */
@@ -760,14 +1148,7 @@ function buildCreatures(rnd) {
   }
   // park life: owners with dogs, cats lounging
   const pk = anim.park, inPark = (x, z) => Math.hypot(x - pk.x, z - pk.z) < pk.r * 1.25 && Math.hypot(x - pk.x, z - pk.z) > 4.5;
-  for (let i = 0; i < 4; i++) {
-    const p = person([0xc0392b, 0x2c3e50, 0x27ae60, 0xd68910][i]);
-    const a = rnd() * 6.28, x = pk.x + Math.cos(a) * 9, z = pk.z + Math.sin(a) * 9;
-    p.g.position.set(x, CITY.y + 0.3, z); dyn.add(p.g);
-    const ow = { p, x, z, yaw: 0, tx: x, tz: z, t: 0, ph: rnd() * 6 };
-    anim.owners.push(ow);
-    const d = addAnimal('dog', x + 1, z + 1, [pk.x, pk.z], pk.r, inPark); d.owner = ow;
-  }
+  for (let i = 0; i < 3; i++) { const a = rnd() * 6.28; addAnimal('dog', pk.x + Math.cos(a) * 9, pk.z + Math.sin(a) * 9, [pk.x, pk.z], pk.r, inPark); }
   for (let i = 0; i < 3; i++) { const a = rnd() * 6.28; addAnimal('cat', pk.x + Math.cos(a) * 8, pk.z + Math.sin(a) * 8, [pk.x, pk.z], pk.r, inPark); }
   for (const a of anim.animals) if (a.kind === 'dog' || a.kind === 'cat') a.yOff = CITY.y + 0.3;
   // seagull flocks
@@ -1076,40 +1457,10 @@ function updateCreatures(dt, t) {
     } else { d.g.visible = false; d.a += dt * 0.25; }
   }
   const nearCity = Math.hypot(cx - CITY.x, cz - CITY.z) < 650;
-  carBody.visible = carTop.visible = pedLeg.visible = pedBody.visible = pedHead.visible = nearCity;
-  if (!nearCity) { for (const p of anim.peds) if (p.tag) p.tag.visible = false; for (const tb of anim.turbines) tb.rot.rotation.z += tb.sp * dt; for (const b of anim.beams) b.rotation.y += dt * 0.9; return; }
-  // cars
-  anim.cars.forEach((c, i) => {
-    c.s += c.dir * c.v * dt;
-    if (c.s > c.r.half - 4) { c.s = c.r.half - 4; c.dir = -1; } else if (c.s < -c.r.half + 4) { c.s = -c.r.half + 4; c.dir = 1; }
-    const lane = c.dir * 2.6, x = c.r.ax === 'x' ? c.r.c + c.s : c.r.f + lane, z = c.r.ax === 'x' ? c.r.f - lane : c.r.c + c.s;
-    const ry = c.r.ax === 'x' ? (c.dir > 0 ? Math.PI / 2 : -Math.PI / 2) : (c.dir > 0 ? 0 : Math.PI);
-    dummy.rotation.set(0, ry, 0);
-    dummy.position.set(x, CITY.y + 0.65, z); dummy.scale.set(1.85, 0.8, 4.3); dummy.updateMatrix(); carBody.setMatrixAt(i, dummy.matrix);
-    dummy.position.set(x, CITY.y + 1.3, z); dummy.scale.set(1.6, 0.6, 2.2); dummy.updateMatrix(); carTop.setMatrixAt(i, dummy.matrix);
-  });
-  carBody.instanceMatrix.needsUpdate = carTop.instanceMatrix.needsUpdate = true;
-  anim.peds.forEach((p, i) => {
-    p.s += p.dir * p.v * dt; if (Math.abs(p.s) > p.r.half - 2) { p.dir *= -1; p.s = Math.sign(p.s) * (p.r.half - 2.1); }
-    p.ph += dt * 8;
-    const off = p.side * 8.5, x = p.r.ax === 'x' ? p.r.c + p.s : p.r.f + off, z = p.r.ax === 'x' ? p.r.f + off : p.r.c + p.s, y = CITY.y + 0.3 + Math.abs(Math.sin(p.ph)) * 0.04;
-    dummy.rotation.set(0, 0, 0);
-    dummy.position.set(x, y + 0.45 * p.h, z); dummy.scale.set(0.2, 0.9 * p.h, 0.2); dummy.updateMatrix(); pedLeg.setMatrixAt(i, dummy.matrix);
-    dummy.position.set(x, y + 1.25 * p.h, z); dummy.scale.set(0.23, 0.68 * p.h, 0.23); dummy.updateMatrix(); pedBody.setMatrixAt(i, dummy.matrix);
-    dummy.position.set(x, y + 1.75 * p.h, z); dummy.scale.set(0.14, 0.16, 0.14); dummy.updateMatrix(); pedHead.setMatrixAt(i, dummy.matrix);
-    if (p.tag) {
-      const d = Math.hypot(x - cam.position.x, y - cam.position.y, z - cam.position.z);
-      const a = 1 - ss(70, 160, d);
-      p.tag.visible = a > 0.02;
-      if (p.tag.visible) {
-        const hgt = 0.32 * Math.max(1, d / 10);
-        p.tag.scale.set(hgt * p.tag.userData.k, hgt, 1);
-        p.tag.position.set(x, y + 2.0 * p.h + hgt * 0.6, z);
-        p.tag.material.opacity = a;
-      }
-    }
-  });
-  pedLeg.instanceMatrix.needsUpdate = pedBody.instanceMatrix.needsUpdate = pedHead.instanceMatrix.needsUpdate = true;
+  for (const m of [carBody, carTop, carGlass, carWheel, carHub, carHead, carTail, sigPole, sigBox, sigLamp]) m.visible = nearCity;
+  if (!nearCity) { for (const p of people) { p.h.g.visible = false; if (p.tag) p.tag.visible = false; } for (const tb of anim.turbines) tb.rot.rotation.z += tb.sp * dt; for (const b of anim.beams) b.rotation.y += dt * 0.9; return; }
+  updateTraffic(dt);
+  updatePeople(dt, t);
   for (const tb of anim.turbines) tb.rot.rotation.z += tb.sp * dt;
   for (const b of anim.beams) b.rotation.y += dt * 0.9;
 }
@@ -1397,7 +1748,7 @@ function tick(dt) {
 
   const cx = cam.position.x, cz = cam.position.z;
   if (Math.hypot(cx - gc.x, cz - gc.z) > GRAD * 0.35 && cam.position.y - ground < 40) placeGrass(cx, cz);
-  gTime.value = clock;
+  gTime.value = clock; windT.value = clock;
   water.material.uniforms.time.value += dt * 0.6;
   cloudU.uTime.value = clock; cloudU.uCam.value.copy(cam.position);
   cloudLayer.position.x = cx; cloudLayer.position.z = cz;
@@ -1432,7 +1783,7 @@ function frame(now) {
 }
 document.addEventListener('visibilitychange', () => { last = performance.now(); Q.acc = 0; Q.frames = 0; Q.cool = 2; });
 
-window.__w = { P, train, cam, PV0, get T() { return T; }, set T(v) { T = v; }, startCine, stopCine, tick: d => tick(d), setPlanet: v => { planetMode = v; }, snap: () => cv.toDataURL('image/jpeg', 0.93), get cine() { return cine; } };
+window.__w = { people, anim, CITY, P, train, cam, PV0, get T() { return T; }, set T(v) { T = v; }, startCine, stopCine, tick: d => tick(d), setPlanet: v => { planetMode = v; }, snap: () => cv.toDataURL('image/jpeg', 0.93), get cine() { return cine; } };
 setTimeout(() => {
   build(Math.floor(Math.random() * 99999) + 1);
   lighting();
