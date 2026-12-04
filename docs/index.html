@@ -73,6 +73,9 @@ input[type=range]{width:100%;accent-color:#ffd36b;height:28px}
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/Sky.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/Water.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/BufferGeometryUtils.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/SkeletonUtils.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
@@ -124,7 +127,7 @@ const moonLight = new THREE.DirectionalLight(L(0x9db4ff), 0); scene.add(moonLigh
 /* ---------- sky ---------- */
 const sky = new THREE.Sky(); sky.scale.setScalar(4000); scene.add(sky);
 const su = sky.material.uniforms;
-su.turbidity.value = 4; su.rayleigh.value = 2.4; su.mieCoefficient.value = 0.003; su.mieDirectionalG.value = 0.82;
+su.turbidity.value = 2.2; su.rayleigh.value = 2.0; su.mieCoefficient.value = 0.0025; su.mieDirectionalG.value = 0.82;
 
 /* ---------- seeded noise ---------- */
 let perm = new Uint8Array(512);
@@ -253,7 +256,7 @@ const starMat = new THREE.PointsMaterial({ color: 0xffffff, size: 1.6, sizeAtten
 const stars = new THREE.Points(starGeo, starMat); scene.add(stars);
 
 /* ---------- volumetric-looking cloud layer ---------- */
-const cloudU = { uTime: { value: 0 }, uSun: { value: new THREE.Vector3() }, uSunCol: { value: new THREE.Color() }, uAmb: { value: new THREE.Color() }, uCover: { value: 0.5 }, uCam: { value: new THREE.Vector3() } };
+const cloudU = { uTime: { value: 0 }, uSun: { value: new THREE.Vector3() }, uSunCol: { value: new THREE.Color() }, uAmb: { value: new THREE.Color() }, uCover: { value: 0.6 }, uCam: { value: new THREE.Vector3() } };
 const cloudLayer = new THREE.Mesh(new THREE.PlaneGeometry(14000, 14000).rotateX(Math.PI / 2), new THREE.ShaderMaterial({
   uniforms: cloudU, transparent: true, depthWrite: false, side: THREE.DoubleSide,
   vertexShader: `varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
@@ -319,18 +322,42 @@ function lumpy(g, amt) {
 }
 const pineGeo = merge([[2.9,3.6,3.6],[2.6,3.4,5.0],[2.2,3.2,6.4],[1.8,3.0,7.7],[1.35,2.7,8.9],[0.9,2.4,10.0],[0.45,2.0,11.0]]
   .map(([r, h, y], i) => lumpy(new THREE.ConeGeometry(r, h, 14, 2, true).rotateY(i * 0.7).translate(0, y, 0), 0.22)));
-const leafGeo = merge([[2.4,0,5.6,0],[1.9,1.8,4.8,0.7],[2.0,-1.5,5.0,-1.1],[1.7,0.4,7.2,0.5],[1.6,-0.9,6.6,1.4],[1.5,1.3,6.4,-1.3],[1.4,-2.0,4.4,0.9]]
-  .map(([r, x, y, z]) => lumpy(new THREE.IcosahedronGeometry(r, 2).translate(x, y, z), 0.28)));
+function softN(g, cx, cy, cz) { // round normals so a leaf cluster shades like a soft ball, not facets
+  const p = g.attributes.position, n = g.attributes.normal, v = new THREE.Vector3();
+  for (let i = 0; i < p.count; i++) { v.set(p.getX(i) - cx, p.getY(i) - cy, p.getZ(i) - cz).normalize(); n.setXYZ(i, v.x, v.y, v.z); }
+  return g;
+}
+// broadleaf crown: clusters at the tips of the branches plus a fuller top, so the outline breaks up like a real tree
+const BR = [[0, 3.0, 2.4, 0.75], [2.1, 3.4, 2.2, 0.8], [4.2, 3.2, 2.3, 0.7], [1.0, 4.3, 1.8, 0.55], [3.2, 4.4, 1.9, 0.6], [5.3, 4.2, 1.7, 0.5]];
+const tipOf = ([a, y0, len, tilt]) => [Math.cos(a) * Math.sin(tilt) * len, y0 + Math.cos(tilt) * len, Math.sin(a) * Math.sin(tilt) * len];
+const leafGeo = merge([...BR.map(b => { const t = tipOf(b); return [1.45 + (b[1] % 1) * 0.3, t[0] * 1.08, t[1] + 0.5, t[2] * 1.08]; }),
+  [1.9, 0, 6.6, 0], [1.6, 0.6, 7.8, -0.3], [1.3, -0.7, 8.3, 0.4], [1.5, 0.9, 5.6, 1.0], [1.4, -1.1, 5.4, -0.8]]
+  .map(([r, x, y, z], i) => softN(lumpy(new THREE.IcosahedronGeometry(r, 2).rotateY(i).translate(x, y, z), 0.34), x, y - r * 0.3, z)));
+// trunk with a flared base and real branches reaching into the crown
+const trunkGeo = merge([lumpy(new THREE.CylinderGeometry(0.17, 0.4, 5.6, 10, 6).translate(0, 2.8, 0), 0.08),
+  new THREE.CylinderGeometry(0.4, 0.62, 0.5, 10).translate(0, 0.25, 0),
+  ...BR.map(([a, y0, len, tilt]) => { const g = new THREE.CylinderGeometry(0.05, 0.12, len, 6).translate(0, len / 2, 0); g.rotateZ(-tilt); g.rotateY(-a); return g.translate(0, y0, 0); })]);
 const MAXT = coarse ? 2600 : 5000;
 const windT = { value: 0 };
 const leafMat = () => { const m = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85, side: THREE.DoubleSide });
-  m.onBeforeCompile = s => { s.uniforms.uWind = windT; s.vertexShader = 'uniform float uWind;\n' + s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+  m.onBeforeCompile = s => { s.uniforms.uWind = windT;
+    s.fragmentShader = 'varying vec3 vLP;\nfloat lh(vec3 p){ return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }\nfloat ln(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);\n return mix(mix(mix(lh(i), lh(i + vec3(1,0,0)), f.x), mix(lh(i + vec3(0,1,0)), lh(i + vec3(1,1,0)), f.x), f.y), mix(mix(lh(i + vec3(0,0,1)), lh(i + vec3(1,0,1)), f.x), mix(lh(i + vec3(0,1,1)), lh(i + vec3(1,1,1)), f.x), f.y), f.z); }\n'
+      + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+      float lf = ln(vLP * 5.0) * 0.45 + ln(vLP * 13.0) * 0.35 + ln(vLP * 31.0) * 0.2; if (lf < 0.3) discard;
+      diffuseColor.rgb *= 0.35 + 1.1 * lf * lf * 1.4; diffuseColor.rgb *= gl_FrontFacing ? 1.0 : 0.55;`);
+    s.vertexShader = 'uniform float uWind;\nvarying vec3 vLP;\n' + s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+    vLP = position;
     vec3 ip = vec3(instanceMatrix[3][0], 0.0, instanceMatrix[3][2]);
     float hh = max(0.0, position.y - 2.5) / 9.0;
     float w = sin(uWind * 1.3 + ip.x * 0.05 + ip.z * 0.03) * 0.6 + sin(uWind * 2.7 + ip.z * 0.11) * 0.25 + sin(uWind * 7.0 + position.x * 2.0 + position.z) * 0.06;
     transformed.x += w * 0.35 * hh * hh; transformed.z += cos(uWind * 1.1 + ip.x * 0.07) * 0.18 * hh * hh;`); };
   return m; };
-const trunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.2, 0.42, 5.5, 9).translate(0, 2.7, 0), new THREE.MeshStandardMaterial({ color: L(0x5a4634), roughness: 1 }), MAXT);
+const barkMat = new THREE.MeshStandardMaterial({ color: L(0x5a4634), roughness: 1 });
+barkMat.onBeforeCompile = s => { s.vertexShader = 'varying vec3 vBP;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vBP = position;');
+  s.fragmentShader = 'varying vec3 vBP;\n' + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+    float ang = atan(vBP.z, vBP.x); float fur = sin(ang * 14.0 + sin(vBP.y * 3.1) * 1.5) * 0.5 + 0.5; float cr = fract(sin(dot(floor(vec2(ang * 5.0, vBP.y * 4.0)), vec2(12.99, 78.23))) * 43758.5);
+    diffuseColor.rgb *= mix(0.62, 1.12, fur * 0.7 + cr * 0.3) * (0.85 + 0.15 * smoothstep(0.0, 1.2, vBP.y));`); };
+const trunks = new THREE.InstancedMesh(trunkGeo, barkMat, MAXT);
 const pines = new THREE.InstancedMesh(pineGeo, leafMat(), MAXT);
 const broad = new THREE.InstancedMesh(leafGeo, leafMat(), MAXT);
 const rocks = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1.3, 1), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95, flatShading: true }), 900);
@@ -599,17 +626,83 @@ bldMat.onBeforeCompile = s => {
 const BCOL = [0xc9c3b6, 0xa8b4bd, 0x8c96a0, 0xd8cfc0, 0x9c6b55, 0x7d8a96, 0xe2ddd3, 0x5f6b77, 0xb7a58c].map(L);
 const lampMat = glowMat(0xfff1c8, 0xffcf7a, 3.5);
 const roads = [];
+/* ---------- building details: balconies, rooftop water tanks, AC units (Poly Haven CC0 model) ---------- */
+const AC = { geo: null, mat: null, loading: null };
+function loadAC() {
+  if (AC.loading) return AC.loading;
+  if (!THREE.GLTFLoader || location.protocol === 'file:') return AC.loading = Promise.resolve(false);
+  return AC.loading = new Promise(res => new THREE.GLTFLoader().load(QP.base + 'aircon_unit.glb', gl => {
+    let m = null; gl.scene.traverse(o => { if (o.isMesh && !m && !/rust/i.test(o.name)) m = o; });
+    if (!m) return res(false);
+    m.updateMatrixWorld(true); AC.geo = m.geometry.clone().applyMatrix4(m.matrixWorld); AC.geo.computeBoundingBox(); AC.mat = m.material; res(true);
+  }, undefined, () => res(false)));
+}
+function buildDetails(rnd) {
+  const C = CITY, balc = [], tanks = [], acs = [];
+  for (const b of anim.bdet) {
+    const top = C.y + b.h;
+    if (b.h > 12 && rnd() < 0.5) tanks.push([b.x - b.sx * b.w * 0.2, top, b.z - b.sz * b.d * 0.2, 1.0 + rnd() * 0.5, rnd() < 0.5]);
+    for (let k = 0, n = 1 + Math.floor(rnd() * (b.tower ? 5 : 3)); k < n; k++) acs.push([b.x + (rnd() - 0.5) * b.w * 0.55, top, b.z + (rnd() - 0.5) * b.d * 0.55, Math.floor(rnd() * 4) * Math.PI / 2, 0.62]);
+    if (b.tower || b.h > 48) continue;
+    const res = rnd() < 0.6, pick = Math.floor(rnd() * 2);
+    for (const ax of ['x', 'z']) {
+      const sg = ax === 'x' ? b.sx : b.sz, face = ax === 'x' ? b.x + sg * b.w / 2 : b.z + sg * b.d / 2, along = ax === 'x' ? b.z : b.x, half = (ax === 'x' ? b.d : b.w) / 2 - 1.7;
+      for (let n = Math.ceil((along - half) / 3 - 0.5); n <= Math.floor((along + half) / 3 - 0.5); n++) {
+        const cp = 3 * (n + 0.5);
+        for (let f = 1; C.y + 3.6 * (f + 1) < top - 0.8; f++) {
+          const fy = C.y + 3.6 * f;
+          if (res && (n + pick) % 2 === 0) balc.push([ax, face, fy + 0.85, cp, sg]);
+          else if (rnd() < 0.1) acs.push(ax === 'x' ? [face + sg * 0.28, fy + 0.25, cp + 0.9, sg > 0 ? Math.PI / 2 : -Math.PI / 2, 0.5] : [cp + 0.9, fy + 0.25, face + sg * 0.28, sg > 0 ? 0 : Math.PI, 0.5]);
+        }
+      }
+    }
+  }
+  // balconies: concrete slab, glass panels, steel top rail
+  const NB = Math.min(balc.length, coarse ? 700 : 1600);
+  const slab = new THREE.InstancedMesh(geoB, M(0xb9b4aa, { roughness: 0.85 }), NB), rail = new THREE.InstancedMesh(geoB, M(0x3b4046, { metalness: 0.8, roughness: 0.35 }), NB * 3);
+  const glass = new THREE.InstancedMesh(geoB, new THREE.MeshStandardMaterial({ color: L(0x9fb9c6), roughness: 0.05, metalness: 0.3, transparent: true, opacity: 0.38, depthWrite: false }), NB * 3);
+  const put = (m, i, x, y, z, sx, sy, sz) => { dummy.position.set(x, y, z); dummy.rotation.set(0, 0, 0); dummy.scale.set(sx, sy, sz); dummy.updateMatrix(); m.setMatrixAt(i, dummy.matrix); };
+  for (let i = 0; i < NB; i++) {
+    const [ax, f, y, c, sg] = balc[i], X = ax === 'x';
+    const P3 = (o, a) => X ? [f + sg * o, a] : [a, f + sg * o]; // (out, along) -> (x, z)
+    let q = P3(0.6, c); put(slab, i, q[0], y, q[1], X ? 1.2 : 2.5, 0.16, X ? 2.5 : 1.2);
+    q = P3(1.18, c); put(glass, i * 3, q[0], y + 0.55, q[1], X ? 0.03 : 2.4, 0.9, X ? 2.4 : 0.03); put(rail, i * 3, q[0], y + 1.02, q[1], X ? 0.07 : 2.5, 0.06, X ? 2.5 : 0.07);
+    for (const e of [-1, 1]) { q = P3(0.6, c + e * 1.2); put(glass, i * 3 + (e > 0 ? 2 : 1), q[0], y + 0.55, q[1], X ? 1.15 : 0.03, 0.9, X ? 0.03 : 1.15); put(rail, i * 3 + (e > 0 ? 2 : 1), q[0], y + 1.02, q[1], X ? 1.2 : 0.07, 0.06, X ? 0.07 : 1.2); }
+  }
+  slab.castShadow = rail.castShadow = true; slab.receiveShadow = true; glass.renderOrder = 2;
+  for (const m of [slab, rail, glass]) { m.instanceMatrix.needsUpdate = true; dyn.add(m); }
+  // rooftop water tanks on legs with a conical lid
+  const NT = tanks.length, tb = new THREE.InstancedMesh(new THREE.CylinderGeometry(1, 1, 1, 20), M(0xffffff, { roughness: 0.7 }), NT), tl = new THREE.InstancedMesh(geoCone, M(0x5b5f63, { roughness: 0.6, metalness: 0.4 }), NT), tg = new THREE.InstancedMesh(geoB, M(0x3a3d40, { metalness: 0.7, roughness: 0.4 }), NT * 4);
+  tanks.forEach(([x, y, z, r, wood], i) => {
+    put(tb, i, x, y + 1.6 + r, z, r, r * 2, r); tb.setColorAt(i, L(wood ? 0x7a5a3e : 0xa9b0b5));
+    put(tl, i, x, y + 1.6 + r * 2 + 0.35, z, r * 1.08, 0.7, r * 1.08);
+    for (let k = 0; k < 4; k++) put(tg, i * 4 + k, x + Math.cos(k * 1.571 + 0.785) * r * 0.8, y + 0.8, z + Math.sin(k * 1.571 + 0.785) * r * 0.8, 0.14, 1.6, 0.14);
+  });
+  for (const m of [tb, tl, tg]) { m.castShadow = true; m.receiveShadow = true; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; dyn.add(m); }
+  // AC units: real model when it loads, simple boxes until then
+  const acList = acs.slice(0, coarse ? 160 : 420), buildAC = (geo, mat, real) => {
+    const m = new THREE.InstancedMesh(geo, mat, acList.length), bb = real ? AC.geo.boundingBox : null;
+    acList.forEach(([x, y, z, ry, s], i) => {
+      dummy.position.set(x, y + (real ? -bb.min.y * s : s * 0.35), z); dummy.rotation.set(0, ry, 0);
+      if (real) dummy.scale.setScalar(s); else dummy.scale.set(s * 1.6, s * 0.7, s * 0.7);
+      dummy.updateMatrix(); m.setMatrixAt(i, dummy.matrix);
+    });
+    m.castShadow = true; m.receiveShadow = true; dyn.add(m); return m;
+  };
+  const tmp = buildAC(geoB, M(0xc9ccce, { roughness: 0.6 }), false);
+  loadAC().then(ok => { if (!ok || tmp.parent !== dyn) return; dyn.remove(tmp); buildAC(AC.geo, AC.mat, true); });
+}
 /* ---------- followers: detailed people with jobs and daily routines ---------- */
 const SW = 6.7; // sidewalk line offset from road centre
 const JOBS = [
-  { id: 'barista', label: 'Barista', act: 'serve', shirt: 0x6b3e26, pants: 0x2b2f3a, hat: null, apron: 0xe8dcc8, stall: 'cafe' },
+  { id: 'barista', label: 'Barista', act: 'serve', shirt: 0x24465a, pants: 0x2b2f3a, hat: null, apron: 0x5a3a24, stall: 'cafe' },
   { id: 'builder', label: 'Builder', act: 'hammer', shirt: 0xf28c28, pants: 0x34495e, hat: 0xf5c400, apron: null, stall: 'site' },
   { id: 'office', label: 'Office worker', act: 'phone', shirt: 0xdfe6ee, pants: 0x1f2a38, hat: null, apron: null, stall: 'bench', tie: 0x8e2a2a },
   { id: 'florist', label: 'Florist', act: 'serve', shirt: 0xf3b6c8, pants: 0x3b3b3b, hat: null, apron: 0x3f7f4a, stall: 'flowers' },
   { id: 'keeper', label: 'Park keeper', act: 'sweep', shirt: 0x2e7d32, pants: 0x4e4a3a, hat: 0x2e5d32, apron: null, stall: 'park' },
   { id: 'police', label: 'Police officer', act: 'direct', shirt: 0x1c2c5a, pants: 0x101a33, hat: 0x101a33, apron: null, stall: 'cross' },
   { id: 'chef', label: 'Street chef', act: 'cook', shirt: 0xf7f7f2, pants: 0x2b2b2b, hat: 0xffffff, apron: 0xffffff, stall: 'food' },
-  { id: 'painter', label: 'Painter', act: 'paint', shirt: 0xeae6dc, pants: 0xd9d4c5, hat: 0xffffff, apron: null, stall: 'wall' },
+  { id: 'painter', label: 'Painter', act: 'paint', shirt: 0xeae6dc, pants: 0x7d93a8, hat: 0xffffff, apron: null, stall: 'wall' },
   { id: 'courier', label: 'Courier', act: 'carry', shirt: 0xd32f2f, pants: 0x222222, hat: 0xd32f2f, apron: null, stall: 'route' },
   { id: 'musician', label: 'Street musician', act: 'play', shirt: 0x6a3d9a, pants: 0x1c1c1c, hat: null, apron: null, stall: 'stage' }
 ];
@@ -766,6 +859,7 @@ function buildPeople(rnd) {
   }
   buildNameTags();
   tLast = -1;
+  loadQ().then(ok => { if (ok) upgradePeople(); });
 }
 function placeOf(p, goal) {
   if (goal === 'home') return { l: p.home.l, t: p.home.t };
@@ -790,6 +884,92 @@ function setGoal(p, goal, snap) {
   const r = route(from, dest);
   p.path = [[p.x, p.z], ...r, [tx, tz]]; p.seg = 1; p.mode = 'walk';
   if (goal === 'work' && p.job.act === 'carry') p.courierLeg = 0;
+}
+/* ---------- realistic people: Quaternius CC0 bodies, hair and animation library (assets/q) ---------- */
+const QP = { ready: false, loading: null, base: 'assets/q/' };
+function loadQ() {
+  if (QP.loading) return QP.loading;
+  if (!THREE.GLTFLoader || !THREE.SkeletonUtils || location.protocol === 'file:') return QP.loading = Promise.resolve(false);
+  const LD = new THREE.GLTFLoader(), ld = n => new Promise((res, rej) => LD.load(QP.base + n + '.glb', res, undefined, rej));
+  return QP.loading = Promise.all(['body_m', 'body_f', 'hair_buzzed', 'hair_simpleparted', 'hair_long', 'hair_buns', 'hair_beard', 'anims'].map(ld)).then(a => {
+    [QP.bm, QP.bf, QP.hb, QP.hs, QP.hl, QP.hn, QP.hbd, QP.an] = a; QP.clips = {}; for (const c of QP.an.animations) QP.clips[c.name] = c; QP.ready = true; return true;
+  }).catch(e => { console.warn('people assets not loaded, keeping simple people', e); return false; });
+}
+function clothe(mat, o, key) {
+  const Lc = h => new THREE.Color(h).convertSRGBToLinear();
+  mat.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, { cShirt: { value: Lc(o.shirt) }, cPants: { value: Lc(o.pants) }, cShoe: { value: Lc(o.shoes) }, cSkin: { value: Lc(o.skin) }, uSleeve: { value: o.sleeve } });
+    sh.vertexShader = 'varying vec3 vRest;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vRest = position;');
+    sh.fragmentShader = 'varying vec3 vRest; uniform vec3 cShirt, cPants, cShoe, cSkin; uniform float uSleeve;\nfloat chh(vec3 p){return fract(sin(dot(p,vec3(12.9,78.2,37.7)))*43758.5);}\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+      vec3 rp = vRest; float ax = abs(rp.x);
+      float arm = step(0.22, ax) * step(1.15, rp.y);
+      float torso = (1.0 - arm) * step(0.93, rp.y) * (step(rp.y, 1.535) + step(0.085, ax) * step(rp.y, 1.575) * (1.0 - step(rp.y, 1.535)));
+      float shirt = max(torso, arm * step(ax, uSleeve));
+      float pants = step(0.13, rp.y) * step(rp.y, 0.95) * (1.0 - arm);
+      float shoe = step(rp.y, 0.13);
+      float cloth = max(max(shirt, pants), shoe);
+      float nn = 0.9 + 0.1 * chh(floor(rp * 220.0));
+      vec3 cc = shirt * cShirt + pants * (1.0 - shirt) * cPants + shoe * cShoe;
+      diffuseColor.rgb = mix(diffuseColor.rgb * cSkin, cc * nn, cloth);`)
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(roughnessFactor, 0.88, step(vRest.y, 1.5) * (1.0 - step(0.22, abs(vRest.x)) * step(uSleeve, abs(vRest.x))));');
+  };
+  mat.customProgramCacheKey = () => 'qc' + key;
+  return mat;
+}
+const QSKIN = [0xffffff, 0xf3d6c0, 0xe0b08c, 0xb98058, 0x8d5c3c, 0x6b4430], QHAIR = [0x2a1d14, 0x0f0d0c, 0x5a3a22, 0x1a1410, 0x7a5a3a, 0x3a2a1e];
+function onBone(bone, obj, wx, wy, wz) { // place obj at a rest-pose world point, then parent it to a bone
+  obj.position.set(wx, wy, wz); obj.updateMatrix(); obj.applyMatrix4(new THREE.Matrix4().copy(bone.matrixWorld).invert()); bone.add(obj); return obj;
+}
+const geoApron = new THREE.CylinderGeometry(1, 1.18, 1, 18, 1, true, -1.2, 2.4);
+function makeReal(p, i) {
+  const job = p.job, fem = i % 2 === 1, g = THREE.SkeletonUtils.clone((fem ? QP.bf : QP.bm).scene), B = {};
+  g.traverse(o => { if (o.isBone) B[o.name] = o; });
+  const look = { shirt: job.shirt, pants: job.pants, shoes: [0x161616, 0x2b1d14, 0x3a3a3a][i % 3], skin: QSKIN[(i * 7) % 6], sleeve: ['office', 'chef', 'police', 'painter'].includes(job.id) ? 0.8 : 0.5 };
+  g.traverse(o => { if (o.isSkinnedMesh) { o.frustumCulled = false; o.castShadow = true; o.receiveShadow = false; if (/hero/i.test(o.name)) o.material = clothe(o.material.clone(), look, i); } });
+  g.updateMatrixWorld(true);
+  const head = B.Head, H = fem ? 1.68 : 1.76;
+  if (!job.hat) {
+    const src = fem ? [QP.hl, QP.hn][(i >> 1) % 2] : [QP.hb, QP.hs, QP.hbd][(i >> 1) % 3], hair = src.scene.children[0].clone();
+    hair.material = hair.material.clone(); hair.material.color = new THREE.Color(QHAIR[i % 6]).convertSRGBToLinear().multiplyScalar(2.2);
+    hair.updateMatrix(); hair.applyMatrix4(new THREE.Matrix4().copy(head.matrixWorld).invert()); head.add(hair); hair.castShadow = true;
+  } else {
+    const hm = M(job.hat, { roughness: 0.55 }), hat = new THREE.Group();
+    if (job.id === 'chef') { mk(hat, geoCyl, hm, 0.1, 0.2, 0.1, 0, 0.1, 0); mk(hat, geoS, hm, 0.13, 0.08, 0.13, 0, 0.2, 0); }
+    else if (job.id === 'builder' || job.id === 'painter') { mk(hat, geoS, hm, 0.125, 0.09, 0.14, 0, 0.0, 0); mk(hat, geoB, hm, 0.27, 0.012, 0.3, 0, -0.02, 0.02); }
+    else { mk(hat, geoS, hm, 0.118, 0.07, 0.125, 0, 0.0, 0); mk(hat, geoB, hm, 0.17, 0.012, 0.12, 0, -0.03, 0.12); }
+    onBone(head, hat, 0, H + 0.03, -0.005);
+  }
+  // work clothes on top of the base layer
+  const chest = B.spine_03, pel = B.pelvis;
+  if (job.apron) onBone(pel, mk(new THREE.Group(), geoApron, M(job.apron, { roughness: 0.9, side: THREE.DoubleSide }), fem ? 0.185 : 0.175, 0.52, fem ? 0.14 : 0.135, 0, 0, 0), 0, 0.8, 0.005);
+  if (['builder', 'police', 'chef'].includes(job.id)) {
+    const vc = job.id === 'builder' ? 0xe8f22a : job.id === 'police' ? 0x16224a : 0xf7f7f2;
+    onBone(chest, mk(new THREE.Group(), geoCyl, M(vc, { roughness: 0.8 }), fem ? 0.19 : 0.215, 0.44, fem ? 0.145 : 0.15, 0, 0, 0), 0, 1.27, 0.005);
+    if (job.id === 'builder') for (const yy of [1.17, 1.3]) onBone(chest, mk(new THREE.Group(), geoCyl, M(0xd8d8d8, { roughness: 0.3, metalness: 0.4 }), fem ? 0.195 : 0.22, 0.03, fem ? 0.15 : 0.155, 0, 0, 0), 0, yy, 0.005);
+  }
+  if (job.tie) onBone(chest, mk(new THREE.Group(), geoB, M(job.tie), 0.05, 0.34, 0.015, 0, 0, 0), 0, 1.32, fem ? 0.13 : 0.14);
+  // hand tools
+  const hand = B.hand_r, hp = hand.getWorldPosition(new THREE.Vector3());
+  if (job.act === 'hammer') { const t2 = new THREE.Group(); mk(t2, geoCyl, M(0x7a5a3a), 0.015, 0.3, 0.015, 0, -0.1, 0); mk(t2, geoB, M(0x555b61, { metalness: 0.7 }), 0.1, 0.04, 0.04, 0, -0.25, 0); onBone(hand, t2, hp.x + 0.08, hp.y, hp.z); }
+  if (job.act === 'sweep') { const t2 = new THREE.Group(); mk(t2, geoCyl, M(0x8a6a44), 0.015, 1.4, 0.015, 0, -0.4, 0); mk(t2, geoB, M(0xc9a24a), 0.3, 0.14, 0.06, 0, -1.1, 0); onBone(hand, t2, hp.x + 0.08, hp.y, hp.z); }
+  if (job.act === 'paint') { const t2 = new THREE.Group(); mk(t2, geoCyl, M(0x444444), 0.012, 0.5, 0.012, 0, 0.22, 0); mk(t2, geoCyl, M(0xf0f0f0), 0.045, 0.22, 0.045, 0, 0.47, 0).rotation.z = Math.PI / 2; onBone(hand, t2, hp.x + 0.08, hp.y, hp.z); }
+  if (job.act === 'phone') onBone(hand, mk(new THREE.Group(), geoB, M(0x111111, { metalness: 0.5, roughness: 0.3 }), 0.07, 0.14, 0.012, 0, 0, 0), hp.x + 0.07, hp.y, hp.z + 0.03);
+  if (job.act === 'carry') onBone(chest, mk(new THREE.Group(), geoB, M(0xb08850, { roughness: 0.95 }), 0.4, 0.3, 0.3, 0, 0, 0), 0, 1.12, 0.32);
+  if (job.act === 'play') { const gt = new THREE.Group(); mk(gt, geoS, M(0x8a5a2b, { roughness: 0.5 }), 0.18, 0.22, 0.06, 0, 0, 0); mk(gt, geoB, M(0x3a2414), 0.05, 0.5, 0.025, 0.05, 0.32, 0).rotation.z = -0.3; gt.rotation.z = 0.9; onBone(chest, gt, -0.05, 1.12, 0.2); }
+  const blob = new THREE.Mesh(geoBlob, blobMat); blob.scale.set(0.9, 1, 0.9); blob.position.y = 0.015; blob.renderOrder = 1; g.add(blob);
+  const mixer = new THREE.AnimationMixer(g), acts = {};
+  const h = { g, real: true, mixer, cur: null, tall: 0.88, blob, acc: 0, play(name, ts = 1) {
+    const c = QP.clips[name] || QP.clips.Idle_Loop; if (!acts[c.name]) acts[c.name] = mixer.clipAction(c);
+    const a = acts[c.name]; a.timeScale = ts; if (h.cur === a) return;
+    a.reset().play(); if (h.cur) a.crossFadeFrom(h.cur, 0.35, false); h.cur = a;
+  } };
+  h.play('Idle_Loop'); mixer.update(i * 0.37);
+  return h;
+}
+const QACT = { serve: 'Idle_Talking_Loop', hammer: 'Fixing_Kneeling', phone: 'Idle_Loop', sweep: 'Push_Loop', direct: 'Idle_Torch_Loop', cook: 'Interact', paint: 'Interact', carry: 'Idle_Loop', play: 'Idle_Talking_Loop', chat: 'Idle_Talking_Loop', idle: 'Idle_Loop' };
+function upgradePeople() {
+  if (!QP.ready) return;
+  people.forEach((p, i) => { if (p.h.real) return; const old = p.h, h = makeReal(p, i); h.g.position.copy(old.g.position); h.g.rotation.copy(old.g.rotation); h.g.visible = old.g.visible; dyn.remove(old.g); dyn.add(h.g); p.h = h; });
 }
 function poseWalk(h, ph, amt, run) {
   const s = Math.sin(ph), c = Math.cos(ph), A = (run ? 0.75 : 0.5) * amt;
@@ -871,7 +1051,12 @@ function updatePeople(dt, t) {
     h.g.position.set(rx, p.gy, rz);
     if (!moving && p.mode === 'arrived' && p.goal === 'work') { let dy = p.wyaw - p.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); p.yaw += dy * Math.min(1, dt * 4); }
     h.g.rotation.y = p.yaw;
-    if (d < 120) {
+    if (h.real) {
+      const act = moving ? (p.run && p.job.act !== 'carry' ? 'Jog_Fwd_Loop' : p.job.id === 'office' ? 'Walk_Formal_Loop' : 'Walk_Loop') : QACT[p.goal === 'work' && p.mode === 'arrived' ? p.job.act : p.goal === 'park' ? 'chat' : 'idle'];
+      h.play(act, moving ? (p.run ? 1 : Math.min(1.3, p.speed / 1.35)) : 1);
+      h.acc += dt; const every = d < 40 ? 0 : d < 90 ? 0.06 : 0.2;
+      if (h.acc >= every) { h.mixer.update(h.acc); h.acc = 0; }
+    } else if (d < 120) {
       if (moving) poseWalk(h, p.ph, 1, p.run && p.job.act !== 'carry');
       else poseAct(h, p.goal === 'work' && p.mode === 'arrived' ? p.job.act : p.goal === 'park' ? 'chat' : 'idle', t + p.ph, p.ph);
       if (p.job.act === 'carry' && h.prop) { h.arms[0].sh.rotation.x = h.arms[1].sh.rotation.x = -1.0; h.arms[0].el.rotation.x = h.arms[1].el.rotation.x = -0.6; }
@@ -967,12 +1152,28 @@ function updateHero(dt, t) {
 /* ---------- traffic: cars with wheels, lights, braking and signals ---------- */
 const NCMAX = 80;
 const carMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3, metalness: 0.55 });
-const carBody = new THREE.InstancedMesh(geoB, carMat, NCMAX);
-const carTop = new THREE.InstancedMesh(geoB, carMat, NCMAX);
-const carGlass = new THREE.InstancedMesh(geoB, M(0x1b232b, { roughness: 0.08, metalness: 0.8 }), NCMAX);
-const wheelGeo = new THREE.CylinderGeometry(0.34, 0.34, 0.24, 14).rotateZ(Math.PI / 2);
-const carWheel = new THREE.InstancedMesh(wheelGeo, M(0x161616, { roughness: 0.8 }), NCMAX * 4);
-const carHub = new THREE.InstancedMesh(new THREE.BoxGeometry(0.26, 0.5, 0.1), M(0xb8bcc2, { metalness: 0.9, roughness: 0.3 }), NCMAX * 4);
+// car shapes: side profiles extruded with rounded (bevelled) edges, normalised to a unit box so instances scale them
+function profileGeo(pts, arches, width, bevel) {
+  const sh = new THREE.Shape(); sh.moveTo(pts[0][0], pts[0][1]);
+  for (let k = 1; k < pts.length; k++) { const q = pts[k]; if (q === 'A') { const a = arches.shift(); sh.lineTo(a[0] + a[2], a[1] + 0.07); sh.absarc(a[0], a[1], a[2], 0.16, Math.PI - 0.16, false); } else sh.lineTo(q[0], q[1]); }
+  const g = new THREE.ExtrudeGeometry(sh, { depth: width - bevel * 2, bevelEnabled: true, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 3, curveSegments: 12 });
+  g.rotateY(-Math.PI / 2); g.computeBoundingBox(); const bb = g.boundingBox, c = bb.getCenter(new THREE.Vector3()), sz = bb.getSize(new THREE.Vector3());
+  g.translate(-c.x, -c.y, -c.z); g.scale(1 / sz.x, 1 / sz.y, 1 / sz.z); g.computeVertexNormals(); g.userData.size = sz; g.userData.c = c; return g;
+}
+// body: real metres along the car (z forward), wheel arches cut out over both axles
+const bodyGeo = profileGeo([[-2.18, -0.22], [-2.24, 0.02], [-2.16, 0.2], [-1.75, 0.31], [1.0, 0.31], [1.9, 0.2], [2.22, 0.06], [2.24, -0.16], [2.1, -0.31], 'A', [-1.0, -0.31], 'A', [-2.1, -0.31]],
+  [[1.35, -0.38, 0.45], [-1.4, -0.38, 0.45]].map(a => a).reverse().reverse(), 1.86, 0.09);
+const glassGeo = profileGeo([[-1.08, 0], [1.08, 0], [0.42, 0.52], [-0.62, 0.52], [-0.95, 0.12]], [], 1.62, 0.07);
+const carBody = new THREE.InstancedMesh(bodyGeo, carMat, NCMAX);
+const carTop = new THREE.InstancedMesh(profileGeo([[-0.66, 0], [0.48, 0], [0.42, 0.05], [-0.62, 0.05]], [], 1.66, 0.025), carMat, NCMAX);
+const carGlass = new THREE.InstancedMesh(glassGeo, M(0x24313d, { roughness: 0.06, metalness: 0.7 }), NCMAX);
+const wheelGeo = new THREE.CylinderGeometry(0.34, 0.34, 0.24, 20).rotateZ(Math.PI / 2);
+const carWheel = new THREE.InstancedMesh(wheelGeo, M(0x161616, { roughness: 0.85 }), NCMAX * 4);
+const rimGeo = (() => { const parts = [new THREE.CylinderGeometry(0.22, 0.22, 0.03, 18).rotateZ(Math.PI / 2)]; for (let k = 0; k < 5; k++) parts.push(new THREE.BoxGeometry(0.035, 0.4, 0.06).rotateX(k * Math.PI / 5).translate(0.02, 0, 0)); return THREE.BufferGeometryUtils ? THREE.BufferGeometryUtils.mergeBufferGeometries(parts) : parts[0]; })();
+const carHub = new THREE.InstancedMesh(rimGeo, M(0x9ca2a9, { metalness: 0.95, roughness: 0.3 }), NCMAX * 4);
+const carMirror = new THREE.InstancedMesh(geoB, carMat, NCMAX * 2);
+const carPlate = new THREE.InstancedMesh(geoB, M(0xf2f0e6, { roughness: 0.6 }), NCMAX * 2);
+const carGrille = new THREE.InstancedMesh(geoB, M(0x15181b, { roughness: 0.5, metalness: 0.6 }), NCMAX);
 const headMat = new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false });
 const carHead = new THREE.InstancedMesh(geoB, headMat, NCMAX * 2);
 const blobTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 4, 32, 32, 32); g.addColorStop(0, 'rgba(0,0,0,0.75)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
@@ -980,7 +1181,7 @@ const blobMat = new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, d
 const geoBlob = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
 const carShadow = new THREE.InstancedMesh(geoBlob, blobMat, NCMAX); carShadow.frustumCulled = false; carShadow.renderOrder = 1;
 const carTail = new THREE.InstancedMesh(geoB, new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }), NCMAX * 2);
-for (const m of [carBody, carTop, carGlass, carWheel, carHub, carHead, carTail]) { m.castShadow = m !== carHead && m !== carTail && m !== carHub; m.frustumCulled = false; scene.add(m); }
+for (const m of [carBody, carTop, carGlass, carWheel, carHub, carHead, carTail, carMirror, carPlate, carGrille]) { m.castShadow = m !== carHead && m !== carTail && m !== carHub; m.frustumCulled = false; scene.add(m); }
 scene.add(carShadow);
 const sigPole = new THREE.InstancedMesh(geoCyl, M(0x2b2f35, { metalness: 0.5 }), 200);
 const sigBox = new THREE.InstancedMesh(geoB, M(0x1d1f22), 200);
@@ -1005,9 +1206,9 @@ function buildTraffic(rnd) {
     if (!okS) { i--; if (anim.cars.length && rnd() < 0.02) break; continue; }
     anim.cars.push({ r, dir, s: s0, v: 0, vmax: 9 + rnd() * 4, acc: 0, pitch: 0, spin: 0, kind, brake: false });
     const c = kind === 'taxi' ? L(0xf2c014) : kind === 'van' ? L(0xe8e8e4) : CC[Math.floor(rnd() * CC.length)];
-    carBody.setColorAt(i, c); carTop.setColorAt(i, c);
+    carBody.setColorAt(i, c); carTop.setColorAt(i, c); carMirror.setColorAt(i * 2, c); carMirror.setColorAt(i * 2 + 1, c);
   }
-  carBody.count = carTop.count = carGlass.count = carShadow.count = NC; carWheel.count = carHub.count = NC * 4; carHead.count = carTail.count = NC * 2;
+  carBody.count = carTop.count = carGlass.count = carShadow.count = carGrille.count = NC; carMirror.count = carPlate.count = NC * 2; carWheel.count = carHub.count = NC * 4; carHead.count = carTail.count = NC * 2;
   carBody.instanceColor.needsUpdate = carTop.instanceColor.needsUpdate = true;
   // signals at every crossing inside the city
   signals.length = 0;
@@ -1075,30 +1276,37 @@ function updateTraffic(dt) {
     c.x = c.r.ax === 'x' ? c.r.c + c.s : c.r.f + lane; c.z = c.r.ax === 'x' ? c.r.f - lane : c.r.c + c.s;
     c.yaw = c.r.ax === 'x' ? (c.dir > 0 ? Math.PI / 2 : -Math.PI / 2) : (c.dir > 0 ? 0 : Math.PI);
     const van = c.kind === 'van', L2 = van ? 2.35 : 2.2;
-    carPart(carBody, i, c, 0, 0.62, 0, 1.86, 0.62, L2 * 2);
-    carPart(carShadow, i, c, 0, 0.012, 0, 2.6, 1, L2 * 2 + 1.2);
-    carPart(carTop, i, c, 0, van ? 1.45 : 1.18, van ? -0.2 : -0.25, 1.7, van ? 1.0 : 0.5, van ? 3.6 : 2.3);
-    carPart(carGlass, i, c, 0, van ? 1.5 : 1.2, van ? -0.15 : -0.25, 1.74, van ? 0.55 : 0.42, van ? 3.4 : 2.1);
+    const BS = bodyGeo.userData.size, FZ = 2.27, RZ = -2.27;
+    carPart(carBody, i, c, 0, van ? 0.84 : 0.62, 0, BS.x, BS.y * (van ? 1.55 : 1), BS.z);
+    carPart(carShadow, i, c, 0, 0.012, 0, 2.6, 1, 5.8);
+    carPart(carGlass, i, c, 0, van ? 1.62 : 1.22, van ? -0.3 : -0.18, 1.76, van ? 0.46 : 0.5, van ? 3.4 : 2.35);
+    carPart(carTop, i, c, 0, van ? 1.86 : 1.48, van ? -0.45 : -0.3, 1.7, 0.06, van ? 2.5 : 1.15);
+    carPart(carGrille, i, c, 0, 0.6, FZ - 0.01, 0.95, 0.15, 0.06);
     let w = 0;
     for (const [wx, wz] of [[-0.86, 1.35], [0.86, 1.35], [-0.86, -1.4], [0.86, -1.4]]) {
       carPart(carWheel, i * 4 + w, c, wx, 0.24, wz, 1, 1, 1, c.spin);
-      carPart(carHub, i * 4 + w, c, wx * 1.12, 0.24, wz, 1, 1, 1, c.spin); w++;
+      carPart(carHub, i * 4 + w, c, wx * 1.13, 0.24, wz, 1, 1, 1, c.spin); w++;
     }
-    for (const sx of [-0.62, 0.62]) {
-      carPart(carHead, i * 2 + (sx > 0 ? 1 : 0), c, sx, 0.72, L2 + 0.01, 0.38, 0.14, 0.04);
-      carPart(carTail, i * 2 + (sx > 0 ? 1 : 0), c, sx, 0.76, -L2 - 0.01, 0.38, 0.13, 0.04);
+    for (let k = 0; k < 2; k++) {
+      const sx = k ? 1 : -1;
+      carPart(carMirror, i * 2 + k, c, sx * 1.0, van ? 1.4 : 1.0, van ? 0.95 : 0.72, 0.2, 0.11, 0.1);
+      carPart(carPlate, i * 2 + k, c, 0, 0.42, k ? FZ + 0.02 : RZ - 0.02, 0.52, 0.12, 0.02);
+    }
+    for (const sx of [-0.64, 0.64]) {
+      carPart(carHead, i * 2 + (sx > 0 ? 1 : 0), c, sx, 0.74, FZ - 0.04, 0.36, 0.12, 0.06);
+      carPart(carTail, i * 2 + (sx > 0 ? 1 : 0), c, sx, 0.8, RZ + 0.04, 0.34, 0.12, 0.06);
       carHead.setColorAt(i * 2 + (sx > 0 ? 1 : 0), night > 0.3 ? HEADC.on : HEADC.off);
       carTail.setColorAt(i * 2 + (sx > 0 ? 1 : 0), c.brake || night > 0.3 ? TAILC.on : TAILC.off);
     }
   });
-  for (const m of [carBody, carTop, carGlass, carWheel, carHub, carHead, carTail, carShadow]) m.instanceMatrix.needsUpdate = true;
+  for (const m of [carBody, carTop, carGlass, carWheel, carHub, carHead, carTail, carShadow, carMirror, carPlate, carGrille]) m.instanceMatrix.needsUpdate = true;
   carHead.instanceColor.needsUpdate = carTail.instanceColor.needsUpdate = true;
 }
 
 function buildCity(rnd) {
   const C = CITY, P = 44, BH = 16, Rr = C.r * 0.98;
   roads.length = 0;
-  anim.posts = []; anim.blds = [];
+  anim.posts = []; anim.blds = []; anim.bdet = [];
   // road strips
   const rs = new THREE.InstancedMesh(geoB, ROADMAT, 12), dash = [];
   let ri = 0;
@@ -1149,7 +1357,7 @@ function buildCity(rnd) {
     const hb = 8 + 85 * Math.exp(-Math.pow(dc / 55, 2));
     if (dc < 70 && rnd() < 0.3) {
       const h = hb * (0.8 + rnd() * 0.5), w = 22 + rnd() * 6, c = BCOL[Math.floor(rnd() * BCOL.length)];
-      addB(bx, bz, w, h, w, c);
+      addB(bx, bz, w, h, w, c); anim.bdet.push({ x: bx, z: bz, w, d: w, h, sx: 1, sz: 1, tower: true });
       addB(bx, bz, w * 0.68, h * 0.28, w * 0.68, c, C.y + h);
       if (rnd() < 0.6) addB(bx, bz, 1.2, 14, 1.2, L(0x9aa0a6), C.y + h * 1.28);
       continue;
@@ -1158,7 +1366,7 @@ function buildCity(rnd) {
       if (rnd() < 0.1) continue;
       const w = 10 + rnd() * 4.5, d = 10 + rnd() * 4.5, h = hb * (0.4 + rnd() * 0.8) + rnd() * 6, c = BCOL[Math.floor(rnd() * BCOL.length)];
       const x = bx + sx * 7.6, z = bz + sz * 7.6;
-      addB(x, z, w, h, d, c);
+      addB(x, z, w, h, d, c); anim.bdet.push({ x, z, w, d, h, sx, sz, tower: false });
       if (na < 236 && rnd() < 0.6) { const col = ACOL[Math.floor(rnd() * ACOL.length)]; addAwn(x + sx * w / 2, z, 'x', sx, d * 0.6, col); addAwn(x, z + sz * d / 2, 'z', sz, w * 0.6, col); }
       if (h > 35 && rnd() < 0.5) addB(x, z, w * 0.7, h * 0.22, d * 0.7, c, C.y + h);
       else if (rnd() < 0.5) addB(x + (rnd() - 0.5) * 3, z + (rnd() - 0.5) * 3, 2.5, 1.6, 2.5, L(0x8c9196), C.y + h);
@@ -1166,6 +1374,7 @@ function buildCity(rnd) {
   }
   slabs.count = ns; bld.count = nb; poles.count = heads.count = nl; awn.count = na; awn.castShadow = true; awn.receiveShadow = true; if (awn.instanceColor) awn.instanceColor.needsUpdate = true; dyn.add(awn);
   for (const m of [slabs, bld, poles, heads]) { m.castShadow = true; m.receiveShadow = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; dyn.add(m); }
+  buildDetails(rng(anim.bdet.length * 7919 + Math.floor((anim.bdet[0] ? anim.bdet[0].h : 1) * 1000))); // own random stream, so traffic and people stay the same per seed
   // fountain in the park
   const pk = anim.park;
   mk(dyn, geoCyl, M(0xbab4a6), 4, 0.8, 4, pk.x, C.y + 0.6, pk.z);
@@ -1614,7 +1823,7 @@ function updateCreatures(dt, t) {
     } else { d.g.visible = false; d.a += dt * 0.25; }
   }
   const nearCity = Math.hypot(cx - CITY.x, cz - CITY.z) < 650;
-  for (const m of [carBody, carTop, carGlass, carWheel, carHub, carHead, carTail, carShadow, sigPole, sigBox, sigLamp]) m.visible = nearCity;
+  for (const m of [carBody, carTop, carGlass, carWheel, carHub, carHead, carTail, carShadow, carMirror, carPlate, carGrille, sigPole, sigBox, sigLamp]) m.visible = nearCity;
   if (!nearCity) { if (hero.h) { hero.h.g.visible = hero.web.visible = hero.tag.visible = false; } for (const p of people) { p.h.g.visible = false; if (p.tag) p.tag.visible = false; } for (const tb of anim.turbines) tb.rot.rotation.z += tb.sp * dt; for (const b of anim.beams) b.rotation.y += dt * 0.9; return; }
   updateTraffic(dt);
   updatePeople(dt, t);
@@ -1669,7 +1878,7 @@ function lighting() {
   su.sunPosition.value.copy(sunDir);
   scene.fog.color.copy(FOG.night).lerp(FOG.day, day).lerp(FOG.dusk, dusk * 0.5);
   sun.intensity = 2.3 * day;
-  sun.color.copy(white).lerp(warm, dusk * 0.8);
+  sun.color.copy(white).lerp(warm, 0.12 + dusk * 0.7);
   hemi.intensity = 0.3 + 0.45 * day;
   moonLight.intensity = 0.9 * night;
   moonLight.position.copy(sunDir).multiplyScalar(-100);
